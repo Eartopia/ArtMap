@@ -82,13 +82,21 @@ public class ProtocolLibReceiver extends PacketReceiver {
         public void onPacketReceiving(PacketEvent event) {
             ArtistHandler handler = ArtMap.instance().getArtistHandler();
             try {
-                if (!handler.containsPlayer(event.getPlayer()))
+                /*
+                 * ProtocolLib invokes this listener off-thread and interaction cancellation must
+                 * happen before the callback returns. Keep this boundary to immutable packet
+                 * fields plus ConcurrentHashMap session membership; all live player/session
+                 * mutation is handed back to the player entity scheduler below.
+                 */
+                Player player = event.getPlayer();
+                if (!handler.containsPlayer(player.getUniqueId()))
                     return;
                 ArtistPacket packet = getPacketType(event.getPacket());
                 if (packet == null)
                     return;
-                if (!onPacketPlayIn(handler, event.getPlayer(), packet))
+                if (packet.getType() == me.Fupery.ArtMap.IO.Protocol.In.Packet.PacketType.INTERACT)
                     event.setCancelled(true);
+                ArtMap.instance().getScheduler().runEntity(player, () -> onPacketPlayIn(handler, player, packet));
             } catch (UnsupportedOperationException e) {
                 //ProtocolLib sometimes passes a fake player here.  Do nothing if that happens.
             }

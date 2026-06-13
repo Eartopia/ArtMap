@@ -2,10 +2,8 @@ package me.Fupery.ArtMap.Command;
 
 import java.util.logging.Level;
 
-import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.api.Config.Lang;
@@ -14,10 +12,9 @@ import me.Fupery.ArtMap.api.Exception.DuplicateArtworkException;
 import me.Fupery.ArtMap.api.Exception.PermissionException;
 import me.Fupery.ArtMap.Easel.Canvas;
 import me.Fupery.ArtMap.Easel.Easel;
-import me.Fupery.ArtMap.Easel.EaselEffect;
-import me.Fupery.ArtMap.IO.MapArt;
+import me.Fupery.ArtMap.IO.Database.Database.SaveResult;
 import me.Fupery.ArtMap.IO.TitleFilter;
-import me.Fupery.ArtMap.Utils.ItemUtils;
+import me.Fupery.ArtMap.Painting.ArtSession;
 
 class CommandSave extends AsyncCommand {
 
@@ -48,33 +45,54 @@ class CommandSave extends AsyncCommand {
             return;
         }
 
-        if (!ArtMap.instance().getArtistHandler().containsPlayer(player)) {
-            Lang.NOT_RIDING_EASEL.send(player);
-            return;
-        }
+        ArtMap.instance().getScheduler().runEntity(player, () -> {
+            if (!ArtMap.instance().getArtistHandler().containsPlayer(player)) {
+                Lang.NOT_RIDING_EASEL.send(player);
+                return;
+            }
 
-        ArtMap.instance().getScheduler().SYNC.run(() -> {
-            Easel easel = null;
-            easel = ArtMap.instance().getArtistHandler().getEasel(player);
+            Easel easel = ArtMap.instance().getArtistHandler().getEasel(player);
 
             if (easel == null) {
                 Lang.NOT_RIDING_EASEL.send(player);
                 return;
             }
             try {
+                ArtSession session = ArtMap.instance().getArtistHandler().getCurrentSession(player);
+                if (session == null) {
+                    Lang.NOT_RIDING_EASEL.send(player);
+                    return;
+                }
                 Canvas canvas = Canvas.getCanvas(easel.getItem()).orElseThrow(()-> new ArtMapException("Could not retrieve canvas!"));
-                MapArt art1 = ArtMap.instance().getArtDatabase().saveArtwork(canvas, title, player);
-                easel.playEffect(EaselEffect.SAVE_ARTWORK);
-                ArtMap.instance().getArtistHandler().removePlayer(player);
-                easel.setItem(new ItemStack(Material.AIR));
-                ItemUtils.giveItem(player, art1.getMapItem());
-                player.sendMessage(String.format(Lang.PREFIX + Lang.SAVE_SUCCESS.get(), title));
-            } catch (DuplicateArtworkException | PermissionException e) {
-                player.sendMessage(e.getMessage());
+                int mapId = canvas.getMapId();
+                Integer originalId = canvas instanceof Canvas.CanvasCopy
+                        ? ((Canvas.CanvasCopy) canvas).getOriginalId()
+                        : null;
+                byte[] mapData = ArtMap.instance().getReflection().getMap(ArtMap.getMap(mapId));
+                boolean adminAllowed = player.isOp() || player.hasPermission("artmap.admin");
+                java.util.UUID playerId = player.getUniqueId();
+                String playerName = player.getName();
+
+                ArtMap.instance().getScheduler().ASYNC.run(() -> saveSnapshot(player, playerId, session, easel, title, mapId,
+                        originalId, mapData, adminAllowed, playerName));
             } catch (Exception e) {
-                msg.message = String.format(Lang.PREFIX + Lang.SAVE_FAILURE.get(), title);
+                Lang.SAVE_FAILURE.send(player, title);
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
             }
         });
+    }
+
+    private void saveSnapshot(Player player, java.util.UUID playerId, ArtSession session, Easel easel, String title,
+            int mapId, Integer originalId, byte[] mapData, boolean adminAllowed, String playerName) {
+        try {
+            SaveResult result = ArtMap.instance().getArtDatabase().saveArtworkSnapshot(mapId, originalId, title, playerId,
+                    playerName, adminAllowed, mapData);
+            ArtMap.instance().getArtistHandler().finishSavedArtwork(player, playerId, session, easel, title, mapData, result);
+        } catch (DuplicateArtworkException | PermissionException e) {
+            ReturnMessage.send(player, e.getMessage());
+        } catch (Exception e) {
+            Lang.SAVE_FAILURE.send(player, title);
+            ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
+        }
     }
 }

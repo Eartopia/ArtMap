@@ -182,7 +182,7 @@ public class Easel {
     public void breakEasel() {
         if (!spawned.getAndSet(false)) return;
 
-        ArtMap.instance().getScheduler().SYNC.run(() -> {
+        ArtMap.instance().getScheduler().runRegion(location, () -> {
             try {
                 final Collection<Entity> entities = getNearbyEntities();
                 if (frame.exists(entities)) {

@@ -18,19 +18,19 @@ class CommandDelete extends AsyncCommand {
 
     @Override
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
-		if (ArtMap.instance().getConfiguration().FORCE_GUI) {
-			sender.sendMessage("Please use the Paint Brush to access the artwork for delete.");
+        if (ArtMap.instance().getConfiguration().FORCE_GUI) {
+			Lang.SAVE_ARTWORK_2.send(sender);
 			return;
 		}
         if (args.length<2) {
-           msg.message = String.format(Lang.MISSING_TITLE.get(), args[1]);
+           msg.message = Lang.MISSING_TITLE.get();
             return;
         }
         try {
             Optional<MapArt> art = ArtMap.instance().getArtDatabase().getArtwork(args[1]);
 
             if (!art.isPresent()) {
-                msg.message = String.format(Lang.MAP_NOT_FOUND.get(), args[1]);
+                msg.message = Lang.MAP_NOT_FOUND.format(sender, args[1]);
                 return;
             }
             if (sender instanceof Player
@@ -40,9 +40,9 @@ class CommandDelete extends AsyncCommand {
                 return;
             }
             ArtMap.instance().getArtDatabase().deleteArtwork(art.get());
-            msg.message = String.format(Lang.DELETED.get(), args[1]);
+            msg.message = Lang.DELETED.format(sender, args[1]);
         } catch(Exception e) {
-            sender.sendMessage("Failure deleting art! Check logs for details.");
+            Lang.GENERIC_ERROR.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure deleting art!", e);
         } 
     }

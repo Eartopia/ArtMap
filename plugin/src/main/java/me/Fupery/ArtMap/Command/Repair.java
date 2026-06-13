@@ -2,6 +2,7 @@ package me.Fupery.ArtMap.Command;
 
 import java.io.FileNotFoundException;
 import java.sql.SQLException;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -10,6 +11,8 @@ import org.bukkit.command.CommandSender;
 
 import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.api.Config.Lang;
+import me.Fupery.ArtMap.IO.Database.Database.RestorePlan;
+import me.Fupery.ArtMap.IO.Database.Map;
 import me.Fupery.ArtMap.IO.MapArt;
 
 public class Repair extends AsyncCommand {
@@ -37,29 +40,29 @@ public class Repair extends AsyncCommand {
         switch (args[1]) {
             case "-scan":
                 if(all) {
-                    msg.message = "Scan will be run asynchronously check the logs for progress.";
+                    msg.message = Lang.REPAIR_SCAN_QUEUED.get(sender);
                     repairAll(false);
                     return;
                 }
-                msg.message = repair(args[2], false);
+                msg.message = repair(args[2], false, sender);
                 break;
             case "-repair":
                 if(all) {
-                    msg.message = "Scan will be run asynchronously check the logs for progress.";
+                    msg.message = Lang.REPAIR_REPAIR_QUEUED.get(sender);
                     repairAll(true);
                     return;  
                 }
-                msg.message = repair(args[2], true);
+                msg.message = repair(args[2], true, sender);
                 break;
             default:
-                msg.message = Lang.COMMAND_EXPORT.get();
+                msg.message = Lang.REPAIR_USAGE.get(sender);
                 return;
         }
 
     }
 
 
-    private String repair(String input, boolean repair) {
+    private String repair(String input, boolean repair, CommandSender sender) {
         Integer id = null;
         try {
             id = Integer.parseInt(input);
@@ -69,69 +72,65 @@ public class Repair extends AsyncCommand {
             try {
                 art = ArtMap.instance().getArtDatabase().getArtwork(input);
             } catch (SQLException e) {
-                return e.getMessage();
+                ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork!", e);
+                return Lang.GENERIC_ERROR.get(sender);
             }
             if(!art.isPresent()) {
-                return "No artwork found with this name: " + input;
+                return Lang.MAP_NOT_FOUND.format(sender, input);
             }
             id = art.get().getMapId();
         }
         try {
             boolean repaired = this.repairArtwork(id, repair);
             if(repair) {
-                return repaired ? "Artwork repaired." : "Artwork repair failed check the logs.";
+                return repaired ? Lang.REPAIR_ARTWORK_REPAIRED.get(sender) : Lang.REPAIR_ARTWORK_FAILED.get(sender);
             } else {
-                return repaired ? "Artwork is corrupted." : "Artwork is in a good state.";
+                return repaired ? Lang.REPAIR_ARTWORK_CORRUPTED.get(sender) : Lang.REPAIR_ARTWORK_OK.get(sender);
             }
             
         } catch (FileNotFoundException e) {
-            return e.getMessage();
+            return Lang.MAP_NOT_FOUND.format(sender, input);
         }
         
     }
 
     private void repairAll(boolean repair) {
-        ArtMap.instance().getScheduler().ASYNC.run(()-> {
-            try {
-                List<MapArt> arts = ArtMap.instance().getArtDatabase().listMapArt();
-                final int total = arts.size();
-                int good = 0;
-                int repaired = 0;
-                int failed = 0;
-                int completed = 0;
-                long lastUpdate = Long.MIN_VALUE;
-                final long UPDATE_INTERVAL = 30 * 1000; //30 seconds
-                ArtMap.instance().getLogger().info("Beginning scan of " + total + " artworks");
-                for(MapArt art : arts) {
-                    boolean result;
-                    try {
-                        result = this.repairArtwork(art.getMapId(), repair);
-                        if(result) {
-                            repaired++;
-                        } else {
-                            good++;
-                        }
-                    } catch (FileNotFoundException e) {
-                        ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork! :: " + art.getMapId());
-                        failed++;
-                    }
-                    completed++;
-                    if(lastUpdate + UPDATE_INTERVAL < System.currentTimeMillis()) {
-                        lastUpdate = System.currentTimeMillis();
-                        String output = repair ? "Repaired" : "Corrupted";
-                        ArtMap.instance().getLogger().info("Scan progress: Completed: " + completed + " Good: " + good + " " + output + ":" + repaired + " Failed: " + failed);
-                    }
-                    Thread.sleep(100); //sleep 100 
-                }
-                String output = repair ? "Repaired" : "Corrupted";
-                ArtMap.instance().getLogger().info("Scan Complete: Completed: " + completed + " Good: " + good + " " + output + ": " + repaired + " Failed: " + failed);
-            } catch (SQLException e) {
-                ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork!", e);
-            } catch (InterruptedException e) {
-                ArtMap.instance().getLogger().log(Level.SEVERE, "Scan interruped!", e);
-            }
-        });
+        try {
+            List<MapArt> arts = ArtMap.instance().getArtDatabase().listMapArt();
+            RepairProgress progress = new RepairProgress(arts.size(), repair);
+            ArtMap.instance().getLogger().info("Beginning scan of " + progress.total + " artworks");
+            repairNext(arts.iterator(), progress);
+        } catch (SQLException e) {
+            ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork!", e);
+        }
 
+    }
+
+    private void repairNext(Iterator<MapArt> iterator, RepairProgress progress) {
+        if (!iterator.hasNext()) {
+            String output = progress.repair ? "Repaired" : "Corrupted";
+            ArtMap.instance().getLogger().info("Scan Complete: Completed: " + progress.completed + " Good: " + progress.good + " " + output + ": " + progress.repaired + " Failed: " + progress.failed);
+            return;
+        }
+        MapArt art = iterator.next();
+        try {
+            boolean result = this.repairArtwork(art.getMapId(), progress.repair);
+            if(result) {
+                progress.repaired++;
+            } else {
+                progress.good++;
+            }
+        } catch (FileNotFoundException e) {
+            ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork! :: " + art.getMapId());
+            progress.failed++;
+        }
+        progress.completed++;
+        if(progress.lastUpdate + RepairProgress.UPDATE_INTERVAL < System.currentTimeMillis()) {
+            progress.lastUpdate = System.currentTimeMillis();
+            String output = progress.repair ? "Repaired" : "Corrupted";
+            ArtMap.instance().getLogger().info("Scan progress: Completed: " + progress.completed + " Good: " + progress.good + " " + output + ":" + progress.repaired + " Failed: " + progress.failed);
+        }
+        ArtMap.instance().getScheduler().ASYNC.runLater(() -> repairNext(iterator, progress), 2);
     }
 
     /**
@@ -153,7 +152,38 @@ public class Repair extends AsyncCommand {
         if(!art.isPresent()) {
             throw new FileNotFoundException("Artwork with the provided ID does not exist. :: " + id);
         }
-        return ArtMap.instance().getArtDatabase().restoreMap(art.get().getMap(), repair, repair);
+        Map map = art.get().getMap();
+        byte[] currentData = ArtMap.instance().getScheduler().callSync(map::readData);
+        if (currentData == null) {
+            return false;
+        }
+        try {
+            RestorePlan plan = ArtMap.instance().getArtDatabase().planMapRestore(map, currentData, repair);
+            if (plan.getRepairData() != null) {
+                Boolean applied = ArtMap.instance().getScheduler().callSync(() -> ArtMap.instance().getArtDatabase().applyRestorePlan(map, plan));
+                return applied != null && applied;
+            }
+            return plan.isCorrupted();
+        } catch (SQLException e) {
+            ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to inspect artwork!", e);
+            return false;
+        }
+    }
+
+    private static final class RepairProgress {
+        private static final long UPDATE_INTERVAL = 30 * 1000;
+        private final int total;
+        private final boolean repair;
+        private int good;
+        private int repaired;
+        private int failed;
+        private int completed;
+        private long lastUpdate = Long.MIN_VALUE;
+
+        private RepairProgress(int total, boolean repair) {
+            this.total = total;
+            this.repair = repair;
+        }
     }
 
 }

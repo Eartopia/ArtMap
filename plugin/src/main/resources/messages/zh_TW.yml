@@ -1,0 +1,317 @@
+prefix: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> '
+COMMAND_SAVE: save
+COMMAND_DELETE: delete
+COMMAND_PREVIEW: preview
+COMMAND_RESTORE: restore
+COMMAND_BACKUP: backup
+COMMAND_LOOKUP: lookup
+COMMAND_EXPORT: export
+COMMAND_IMPORT: import
+COMMAND_REPAIR: repair
+COMMAND_CLEAR: clear
+HELP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>使用 /art help 開啟 Eartopia Art 工具。</gradient>
+SAVE_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>使用 /art save \<標題> 儲存作品。</gradient>
+SAVE_SUCCESS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>已儲存「<arg0>」。</gradient>
+SAVE_FAILURE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>無法儲存「<arg0>」。請使用唯一標題。</gradient>
+EASEL_HELP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>右鍵開始繪畫；蹲下右鍵移除畫架。</gradient>
+REPAIR_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Use /art repair \<-scan|-repair> [ID|Name|-all] to attempt to repair blank artwork.</gradient>
+PAINTING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>使用染料和工具在畫布上繪畫。</gradient>
+DELETED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>已刪除「<arg0>」。</gradient>
+DELETE_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>使用 /art delete \<標題> 刪除作品。</gradient>
+PREVIEWING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>正在預覽「<arg0>」。</gradient>
+NO_CONSOLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>此指令只能由玩家使用。</gradient>
+PLAYER_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>找不到玩家「<arg0>」。</gradient>
+INVALID_POS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>這裡不能放置畫架。</gradient>
+NO_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>你沒有權限執行此操作。</gradient>
+NO_PERM_ACTION: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>你沒有權限執行此操作。</gradient>
+ELSE_USING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>其他玩家正在使用這塊畫布。</gradient>
+PAINTBRUSH_GROUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>You shouldn't throw your brush on the ground like that!</gradient>
+NOT_RIDING_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>請先坐到畫架前。</gradient>
+NEED_CANVAS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>需要先把畫布放到畫架上。輸入 /art 查看說明。</gradient>
+NOT_YOUR_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>You cannot destroy <arg0>'s artwork!</gradient>
+BREAK_CANVAS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Use /art break to break your easel and clear the artwork.</gradient>
+MAP_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>找不到作品「<arg0>」。</gradient>
+NO_ARTWORKS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>還沒有儲存的作品。</gradient>
+NO_EDIT_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>你不能編輯其他玩家的作品。</gradient>
+NO_CRAFT_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>You can't copy other players' artworks</gradient>
+BAD_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>標題需為 3-16 位英數字。</gradient>
+MISSING_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>請輸入標題。</gradient>
+TITLE_USED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>這個標題已被使用。</gradient>
+EMPTY_HAND_PREVIEW: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>請空手預覽作品。</gradient>
+INVALID_DATA_TABLES: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Invalid data tables, plugin cannot be initialized.</gradient>
+CANNOT_BUILD_DATABASE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Error building MapArt database - plugin will be disabled.</gradient>
+MAP_ID_MISSING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Map id missing, assigning new id!</gradient>
+RESTORED_SUCCESSFULY: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Successfully restored <arg0> with map ID <arg1>!</gradient>
+SAVE_ARTWORK: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Please save your artwork first!</gradient>
+SAVE_ARTWORK_2: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>or use '/art break' while seating at the easel if you are sure you want to destroy the artwork.</gradient>
+GENERIC_ERROR: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>發生問題，請聯絡管理員。</gradient>
+EXPORT_START: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>正在匯出 <arg0> 件作品。</gradient>
+EXPORT_COMPLETE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>已匯出 <arg0> 件作品。</gradient>
+EXPORT_EXISTS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>已存在同名匯出檔案，請換一個名稱。</gradient>
+EXPORT_MISSING_MAP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D><arg0> 沒有已儲存的地圖資料，已略過。</gradient>
+IMPORT_FILE_MISSING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>找不到匯入檔案。</gradient>
+IMPORT_AVAILABLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>有 <arg0> 件作品可匯入。</gradient>
+IMPORT_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>匯入已加入佇列。單件作品錯誤請查看主控台。</gradient>
+CONVERT_FLAT_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>需要轉換舊版 flat 資料庫。</gradient>
+CONVERT_V2_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>需要轉換舊版 V2 資料庫。</gradient>
+CONVERT_FLAT_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>正在強制匯出 flat 資料庫。</gradient>
+CONVERT_V2_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>正在強制匯出 V2 資料庫。</gradient>
+CONVERT_IMPORT_HINT: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>請使用上方顯示的匯出檔名執行 /art import -all <filename>。</gradient>
+CONVERT_NOT_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>不需要轉換，或轉換失敗。如有異常請查看主控台。</gradient>
+CONVERT_UPGRADE_NOTICE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>舊版 ArtMap 資料庫需要轉換。請使用 /art convert。</gradient>
+REPAIR_SCAN_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>作品掃描已加入佇列。進度請查看日誌。</gradient>
+REPAIR_REPAIR_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>作品修復已加入佇列。進度請查看日誌。</gradient>
+REPAIR_ARTWORK_REPAIRED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>作品已修復。</gradient>
+REPAIR_ARTWORK_FAILED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>作品修復失敗，請查看日誌。</gradient>
+REPAIR_ARTWORK_CORRUPTED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>作品資料已損壞。</gradient>
+REPAIR_ARTWORK_OK: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>作品狀態正常。</gradient>
+PAGE_SYNTAX_INVALID: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>頁面連結不完整，請重新搜尋。</gradient>
+PAGE_FORMAT_INVALID: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>頁面連結無效，請重新搜尋。</gradient>
+PAGE_PLAYER_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>開啟此搜尋的玩家已不在線上。</gradient>
+PAGE_EXPIRED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>搜尋頁面已過期，請重新搜尋。</gradient>
+GIVE_UNSAVED_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>不存在該 ID 的未儲存作品。</gradient>
+ARTIST_HEADS_LOADING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>仍有 <arg0> 個作者頭像在載入，可能暫時顯示占位圖示。</gradient>
+ERROR_ON_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>A broken map is on the easel.  Please break the easel to allow painting again.</gradient>
+PAINTBRUSH_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>此操作請使用畫筆。</gradient>
+PAINTBRUSH_DISABLED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>畫筆儲存已停用，請使用 /art save。</gradient>
+SEARCH_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>使用 /art search [--mine|--player \<玩家>] \<標題>。</gradient>
+SEARCH_PREVIEW_BUTTON: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>預覽</gradient>
+SEARCH_PREVIEW_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to preview the artwork.</gradient>
+SEARCH_GIVE_BUTTON: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>取得</gradient>
+SEARCH_GIVE_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to receive a copy of the artwork.</gradient>
+SEARCH_ARTIST_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to search artist.</gradient>
+SEARCH_ARTISTS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>作者</gradient>
+SEARCH_ARTWORKS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>作品</gradient>
+SEARCH_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>作品搜尋</gradient>
+SEARCH_PAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>頁</gradient>
+SEARCH_PAGE_SEPERATOR: ' of '
+SEARCH_BY: ' 作者 '
+MENU_HEADER: <gradient:#8FC7FF:#B8E6C9>[Art]</gradient>
+MENU_RECIPE: <gradient:#8FC7FF:#B8E6C9>Choose a Recipe</gradient>
+MENU_ARTIST: <gradient:#8FC7FF:#B8E6C9>Click an Artist</gradient>
+MENU_ARTWORKS: <gradient:#8FC7FF:#B8E6C9><arg0>'s Art</gradient>
+MENU_ARTWORK: <gradient:#8FC7FF:#B8E6C9>Artwork <arg0></gradient>
+RECIPE_HEADER: <gradient:#8FC7FF:#B8E6C9>Recipe for [<arg0>]</gradient>
+MENU_DYES: <gradient:#8FC7FF:#B8E6C9>Dyes for painting</gradient>
+MENU_HELP: <gradient:#D6B56D:#C8D6E5>選擇說明主題</gradient>
+MENU_TOOLS: <gradient:#8FC7FF:#B8E6C9>工具指南</gradient>
+MENU_DELETE: <gradient:#8FC7FF:#B8E6C9>Confirm Delete</gradient>
+BUTTON_CLICK: <gradient:#8FC7FF:#B8E6C9>Click to View</gradient>
+BUTTON_DELETE_NAME: <gradient:#8FC7FF:#B8E6C9>Delete</gradient>
+BUTTON_DELETE_TEXT: <gradient:#8FC7FF:#B8E6C9>Clicking this will delete every copy of the artwork in the world!</gradient>
+BUTTON_RENAME_NAME: <gradient:#8FC7FF:#B8E6C9>Rename</gradient>
+BUTTON_RENAME_TEXT: <gradient:#8FC7FF:#B8E6C9>Click to Rename</gradient>
+BUTTON_ACCEPT_NAME: <gradient:#8FC7FF:#B8E6C9>Accept</gradient>
+BUTTON_ACCEPT_TEXT: <gradient:#8FC7FF:#B8E6C9>Click to Accept</gradient>
+TITLE_QUESTION: <gradient:#8FC7FF:#B8E6C9>Title?</gradient>
+RENAMED: <gradient:#8FC7FF:#B8E6C9>Renamed</gradient>
+BUTTON_CLOSE: <gradient:#8FC7FF:#B8E6C9>關閉</gradient>
+BUTTON_BACK: <gradient:#8FC7FF:#B8E6C9>返回</gradient>
+RECIPE_BUTTON: <gradient:#8FC7FF:#B8E6C9>Left-Click to view Recipe</gradient>
+ADMIN_RECIPE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Right-Click to get Item</gradient>
+RECIPE_PLAYER_MAP_COPY: <gradient:#8FC7FF:#B8E6C9>Right click to get item.  Will use one empty map!</gradient>
+RECIPE_PLAYER_MAP_COPY_MISSING: <gradient:#D98C8C:#D6B56D>You do not have an empty map to create a copy!</gradient>
+RECIPE_HELP: <gradient:#D6B56D:#C8D6E5>/art for help</gradient>
+RECIPE_EASEL_NAME: <gradient:#8FC7FF:#B8E6C9>畫架</gradient>
+RECIPE_CANVAS_NAME: <gradient:#8FC7FF:#B8E6C9>畫布</gradient>
+RECIPE_PAINT_BRUSH_NAME: <gradient:#8FC7FF:#B8E6C9>儲存畫筆</gradient>
+RECIPE_ARTWORK_ARTIST: <gradient:#8FC7FF:#B8E6C9>by <arg0></gradient>
+ITEM_NAME_PAINTBUCKET: <gradient:#8FC7FF:#B8E6C9>填滿</gradient>
+ITEM_NAME_COMPASS: <gradient:#8FC7FF:#B8E6C9>旋轉</gradient>
+ITEM_NAME_FEATHER: <gradient:#8FC7FF:#B8E6C9>提亮</gradient>
+ITEM_NAME_COAL: <gradient:#8FC7FF:#B8E6C9>加深</gradient>
+ITEM_NAKE_FEATHER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Feather</gradient>
+ITEM_NAME_SPONGE: <gradient:#8FC7FF:#B8E6C9>取色器</gradient>
+ITEM_SPONGE_MESSAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Picked up Dye colour</gradient>
+ARTKIT_NEXT: <gradient:#8FC7FF:#B8E6C9>下一頁</gradient>
+ARTKIT_PREV: <gradient:#8FC7FF:#B8E6C9>上一頁</gradient>
+HELP_GETTING_STARTED: "<gradient:#D6B56D:#C8D6E5>⊱Getting Started⊰\n❉Welcome to Eartopia Art!❉\n\n1. Craft yourself an Easel,\n    Canvas,  and Paint Brush .\n2. Place the Easel and use your Canvas on it.\n3. Click the Canvas with Dyes &\n   Tools to paint.\n4. When you're finished,\n   use the Paint Brush to save.\n   or you can use /art save to save.\n\nLook at the other tabs in this menu to see more\ninformation on Recipes, Tools, and Dye Colours.</gradient>"
+HELP_RECIPES: '<gradient:#D6B56D:#C8D6E5>⊱Recipes⊰
+
+  View the crafting recipes for all
+
+  the items you will need to paint.
+
+  ✸Click to View✸</gradient>'
+HELP_TOOLS: '<gradient:#D6B56D:#C8D6E5>⊱Tools⊰
+
+  View all the tools that you
+
+  can use to help you paint.
+
+  ✸Click to View✸</gradient>'
+HELP_DYES: '<gradient:#D6B56D:#C8D6E5>⊱Dyes⊰
+
+  View all the dye colours
+
+  that you can paint with.
+
+  ✸Click to View✸</gradient>'
+HELP_LIST: '<gradient:#D6B56D:#C8D6E5>⊱Artworks⊰
+
+  ✺View Player Art✺
+
+  View your artwork or view other
+
+  players'' work grouped by artist.
+
+  ✸Click to view✸</gradient>'
+HELP_CLOSE: '<gradient:#D6B56D:#C8D6E5>⊱Back⊰
+
+  ﴾Close Menu﴿</gradient>'
+INFO_DYES: '<gradient:#8FC7FF:#B8E6C9>⊱Dye Colours⊰
+
+  Click your canvas with any of these
+
+  dyes to paint.
+
+
+  • Left-Click to draw pixels
+
+  • Right-Click to draw lines
+
+
+  Hover items for more info.</gradient>'
+INFO_RECIPES: '<gradient:#8FC7FF:#B8E6C9>⊱Recipe Help⊰
+
+  Craft any artwork with a blank map
+
+  to create a copy. Only the original
+
+  author of an artwork will be able to
+
+  make copies.
+
+  Hover items to view info.</gradient>'
+INFO_TOOLS: '<gradient:#8FC7FF:#B8E6C9>⊱Tool Help⊰
+
+  You can use these items along with
+
+  Dyes to help you paint.
+
+  Hover items to view info.</gradient>'
+TOOL_DYE: "<gradient:#8FC7FF:#B8E6C9>⊱Dyes⊰\n Left-Click to draw pixels\n Right-Click to draw lines\n✸Click to view✸</gradient>"
+TOOL_PAINTBUCKET: '<gradient:#8FC7FF:#B8E6C9>Bucket
+
+  Left-Click to fill an area of
+
+  the canvas with the dye in your
+
+  offhand.
+
+  Right-Click to undo last fill.</gradient>'
+TOOL_COAL: '<gradient:#8FC7FF:#B8E6C9>Coal
+
+  Left-Click to darken pixels.
+
+  Right-Click to darken lines.</gradient>'
+TOOL_FEATHER: '<gradient:#8FC7FF:#B8E6C9>Feather
+
+  Left-Click to lighten pixels.
+
+  Right-Click to lighten lines.</gradient>'
+TOOL_COMPASS: '<gradient:#8FC7FF:#B8E6C9>Compass
+
+  Left-Click to flip horizontally.
+
+  Right-Click to flip vertically.</gradient>'
+TOOL_SPONGE: '<gradient:#8FC7FF:#B8E6C9>Sponge
+
+  Left-Click to grab a colour.
+
+  Right-Click to paint with the colour.</gradient>'
+RECIPE_EASEL: '<gradient:#8FC7FF:#B8E6C9>Sit at me!
+
+  Use to edit artworks
+
+  Right click to place
+
+  /art break to break
+
+  Breaking the easel deletes
+
+  any painting on it.
+
+  Save first!</gradient>'
+RECIPE_CANVAS: '<gradient:#8FC7FF:#B8E6C9>Paint on me!
+
+  Use on an Easel
+
+  to start painting.</gradient>'
+RECIPE_PAINT_BRUSH: '<gradient:#8FC7FF:#B8E6C9>Paint Brush
+
+  Sit at an Easel and
+
+  Canvas to save a painting.</gradient>'
+CONSOLE_HELP: '<gradient:#D6B56D:#C8D6E5>---------------------------------[Eartopia Art] Console Commands:---------------------------------
+
+  Use /art  to access the help GUI.
+
+  Use /art save \<title>  to save an artwork.
+
+  Use /art search [--mine|--player \<playername>] \<title> to search for artwork.</gradient>'
+DYE_BLACK: <gradient:#8FC7FF:#B8E6C9>Black</gradient>
+DYE_RED: <gradient:#8FC7FF:#B8E6C9>Red</gradient>
+DYE_GREEN: <gradient:#8FC7FF:#B8E6C9>Green</gradient>
+DYE_BROWN: <gradient:#8FC7FF:#B8E6C9>Brown</gradient>
+DYE_BLUE: <gradient:#8FC7FF:#B8E6C9>Blue</gradient>
+DYE_PURPLE: <gradient:#8FC7FF:#B8E6C9>Purple</gradient>
+DYE_CYAN: <gradient:#8FC7FF:#B8E6C9>Cyan</gradient>
+DYE_SILVER: <gradient:#8FC7FF:#B8E6C9>Silver</gradient>
+DYE_GRAY: <gradient:#8FC7FF:#B8E6C9>Gray</gradient>
+DYE_PINK: <gradient:#8FC7FF:#B8E6C9>Pink</gradient>
+DYE_LIME: <gradient:#8FC7FF:#B8E6C9>Lime</gradient>
+DYE_YELLOW: <gradient:#8FC7FF:#B8E6C9>Yellow</gradient>
+DYE_LIGHT_BLUE: <gradient:#8FC7FF:#B8E6C9>Light Blue</gradient>
+DYE_MAGENTA: <gradient:#8FC7FF:#B8E6C9>Magenta</gradient>
+DYE_ORANGE: <gradient:#8FC7FF:#B8E6C9>Orange</gradient>
+DYE_WHITE: <gradient:#8FC7FF:#B8E6C9>White</gradient>
+DYE_CREAM: <gradient:#8FC7FF:#B8E6C9>Cream</gradient>
+DYE_COFFEE: <gradient:#8FC7FF:#B8E6C9>Coffee</gradient>
+DYE_GRAPHITE: <gradient:#8FC7FF:#B8E6C9>Graphite</gradient>
+DYE_GUNPOWDER: <gradient:#8FC7FF:#B8E6C9>Gunpowder</gradient>
+DYE_MAROON: <gradient:#8FC7FF:#B8E6C9>Maroon</gradient>
+DYE_AQUA: <gradient:#8FC7FF:#B8E6C9>Aqua</gradient>
+DYE_GRASS: <gradient:#8FC7FF:#B8E6C9>Grass</gradient>
+DYE_GOLD: <gradient:#8FC7FF:#B8E6C9>Gold</gradient>
+DYE_VOID: <gradient:#8FC7FF:#B8E6C9>Transparent</gradient>
+DYE_COAL: <gradient:#8FC7FF:#B8E6C9>Shade</gradient>
+DYE_FEATHER: <gradient:#8FC7FF:#B8E6C9>Tint</gradient>
+DYE_ICE: <gradient:#8FC7FF:#B8E6C9>Ice-Blue</gradient>
+DYE_LEAVES: <gradient:#8FC7FF:#B8E6C9>Leaf-Green</gradient>
+DYE_SNOW: <gradient:#8FC7FF:#B8E6C9>Snow-White</gradient>
+DYE_LIGHT_GRAY: <gradient:#8FC7FF:#B8E6C9>Light Gray</gradient>
+DYE_STONE: <gradient:#8FC7FF:#B8E6C9>Ghast-Gray</gradient>
+DYE_BRICK: <gradient:#8FC7FF:#B8E6C9>Brick-Red</gradient>
+DYE_LAPIS: <gradient:#8FC7FF:#B8E6C9>Deep-Blue</gradient>
+DYE_EMERALD: <gradient:#8FC7FF:#B8E6C9>Emerald-Green</gradient>
+DYE_LIGHT_WOOD: <gradient:#8FC7FF:#B8E6C9>Caramel Brown</gradient>
+DYE_WATER: <gradient:#8FC7FF:#B8E6C9>Water-Blue</gradient>
+DYE_DARK_WOOD: <gradient:#8FC7FF:#B8E6C9>Wood-Brown</gradient>
+DYE_WHITE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Egg-White</gradient>
+DYE_ORANGE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Burnt Orange</gradient>
+DYE_MAGENTA_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Beet-Red</gradient>
+DYE_LIGHT_BLUE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Lavender Purple</gradient>
+DYE_YELLOW_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Glowstone Yellow</gradient>
+DYE_LIME_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Slime Green</gradient>
+DYE_PINK_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Brown-Brick Red</gradient>
+DYE_GRAY_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Dark-Chocolate Brown</gradient>
+DYE_LIGHT_GRAY_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Mushroom-brown</gradient>
+DYE_CYAN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Iron-gray</gradient>
+DYE_PURPLE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Chrous Fruit Purple</gradient>
+DYE_BLUE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Plum Purple</gradient>
+DYE_BROWN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Podzol Brown</gradient>
+DYE_GREEN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Mold Green</gradient>
+DYE_RED_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Apple Red</gradient>
+DYE_BLACK_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Almost-Black Brown</gradient>
+DYE_CRIMSON_NYLIUM: <gradient:#8FC7FF:#B8E6C9>Crimson Nylium</gradient>
+DYE_CRIMSON_STEM: <gradient:#8FC7FF:#B8E6C9>Crimson Stem</gradient>
+DYE_CRIMSON_HYPHAE: <gradient:#8FC7FF:#B8E6C9>Crimson Gyphae</gradient>
+DYE_WARPNED_NYLIUM: <gradient:#8FC7FF:#B8E6C9>Warped Nylium</gradient>
+DYE_WARPED_STEM: <gradient:#8FC7FF:#B8E6C9>Warped Stem</gradient>
+DYE_WARPED_HYPHAE: <gradient:#8FC7FF:#B8E6C9>Warped Hyphae</gradient>
+DYE_WARPED_WART_BLOCK: <gradient:#8FC7FF:#B8E6C9>Warped Wart</gradient>
+DYE_DEEPSLATE: <gradient:#8FC7FF:#B8E6C9>Cobbled Deepslate</gradient>
+DYE_RAW_IRON: <gradient:#8FC7FF:#B8E6C9>Raw Iron</gradient>
+DYE_GLOW_LICHEN: <gradient:#8FC7FF:#B8E6C9>Glow Lichen</gradient>
+ILLEGAL_EXPRESSIONS: ''

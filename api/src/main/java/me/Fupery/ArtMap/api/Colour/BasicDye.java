@@ -12,8 +12,12 @@ public class BasicDye extends ArtDye {
     /**
      * Durability value of -1 indicates that items of any durability will be accepted
      */
-	public BasicDye(String localizedName, String englishName, int colour, ChatColor chatColor, Material material) {
-		super(localizedName, englishName, chatColor, material);
+    public BasicDye(String localizedName, String englishName, int colour, ChatColor chatColor, Material material) {
+        this(localizedName, englishName, colour, chatColor, material, (Material[]) null);
+    }
+
+	public BasicDye(String localizedName, String englishName, int colour, ChatColor chatColor, Material material, Material... aliases) {
+		super(localizedName, englishName, chatColor, material, aliases);
         this.colour = (byte) colour;
 
     }

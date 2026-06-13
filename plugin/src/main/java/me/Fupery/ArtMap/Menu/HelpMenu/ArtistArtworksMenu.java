@@ -2,10 +2,11 @@ package me.Fupery.ArtMap.Menu.HelpMenu;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
-import java.util.concurrent.FutureTask;
 import java.util.logging.Level;
 
 import org.bukkit.ChatColor;
@@ -32,6 +33,7 @@ public class ArtistArtworksMenu extends ListMenu implements ChildMenu {
     private final String artistName;
     private ArtistMenu parent;
     private boolean adminViewing;
+    private volatile List<MapArt> loadedArtworks = Collections.emptyList();
 
     public ArtistArtworksMenu(ArtistMenu parent, UUID artist, String artistName, boolean adminViewing, int page) {
         super(processTitle(artistName), page);
@@ -71,31 +73,25 @@ public class ArtistArtworksMenu extends ListMenu implements ChildMenu {
 
     @Override
     protected Future<List<Button>> getListItems() {
-        FutureTask<List<Button>> task = new FutureTask<> (()-> {
-            List<MapArt> artworks = new ArrayList<>();
-            try {
-                artworks = ArtMap.instance().getArtDatabase().listMapArt(this.artist);
-            } catch (SQLException e) {
-                ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-                return new ArrayList<>();
+        List<Button> buttons = new ArrayList<>();
+
+        for (MapArt art : loadedArtworks) {
+            if(art.getArtistName() == null) {
+               art = art.setAristName(this.artistName);
             }
-            List<Button> buttons = new ArrayList<>();
+            buttons.add(new PreviewButton(this, art, adminViewing));
+        }
+        return CompletableFuture.completedFuture(buttons);
+    }
 
-            if (!artworks.isEmpty()) {
-                buttons = new ArrayList<>();
-
-                for (MapArt art : artworks) {
-                    if(art.getArtistName() == null) {
-                       art = art.setAristName(this.artistName);
-                    }
-                    buttons.add(new PreviewButton(this, art, adminViewing));
-                }
-
-            }
-            return buttons;
-        });
-        ArtMap.instance().getScheduler().SYNC.run(task);
-        return task;
+    @Override
+    protected void preload(Player player) {
+        try {
+            loadedArtworks = ArtMap.instance().getArtDatabase().listMapArt(this.artist);
+        } catch (SQLException e) {
+            loadedArtworks = Collections.emptyList();
+            ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
+        }
     }
 
     private class PreviewButton extends Button {

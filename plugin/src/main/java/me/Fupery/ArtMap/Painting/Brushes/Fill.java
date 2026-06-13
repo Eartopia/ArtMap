@@ -1,6 +1,7 @@
 package me.Fupery.ArtMap.Painting.Brushes;
 
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.List;
 
 import org.bukkit.Material;
@@ -48,7 +49,11 @@ public class Fill extends Brush {
             }
 
         } else if (lastFill.size() > 0) {
-            for (CachedPixel cachedPixel : lastFill) {
+            List<CachedPixel> undo;
+            synchronized (lastFill) {
+                undo = new ArrayList<>(lastFill);
+            }
+            for (CachedPixel cachedPixel : undo) {
                 addPixel(cachedPixel.x, cachedPixel.y, cachedPixel.dye);
             }
         }
@@ -92,27 +97,34 @@ public class Fill extends Brush {
     }
 
     private void fillBucket(boolean[][] coloured, int x, int y, byte sourceColour, byte newColour) {
-        if (x < 0 || y < 0) {
+        if (sourceColour == newColour) {
             return;
         }
-        if (x >= axisLength || y >= axisLength) {
-            return;
+        byte[][] pixels = getPixelBuffer();
+        ArrayDeque<int[]> queue = new ArrayDeque<>();
+        ArrayList<CachedPixel> filled = new ArrayList<>(axisLength * axisLength);
+        queue.add(new int[] {x, y});
+        while (!queue.isEmpty()) {
+            int[] current = queue.removeFirst();
+            int px = current[0];
+            int py = current[1];
+            if (px < 0 || py < 0 || px >= axisLength || py >= axisLength || coloured[px][py]) {
+                continue;
+            }
+            if (pixels[px][py] != sourceColour) {
+                continue;
+            }
+            coloured[px][py] = true;
+            addPixel(px, py, newColour);
+            filled.add(new CachedPixel(px, py, sourceColour));
+            queue.add(new int[] {px - 1, py});
+            queue.add(new int[] {px + 1, py});
+            queue.add(new int[] {px, py - 1});
+            queue.add(new int[] {px, py + 1});
         }
-
-        if (coloured[x][y]) {
-            return;
+        synchronized (lastFill) {
+            lastFill.clear();
+            lastFill.addAll(filled);
         }
-
-        if (getPixelBuffer()[x][y] != sourceColour) {
-            return;
-        }
-        addPixel(x, y, newColour);
-        coloured[x][y] = true;
-        lastFill.add(new CachedPixel(x, y, sourceColour));
-
-        fillBucket(coloured, x - 1, y, sourceColour, newColour);
-        fillBucket(coloured, x + 1, y, sourceColour, newColour);
-        fillBucket(coloured, x, y - 1, sourceColour, newColour);
-        fillBucket(coloured, x, y + 1, sourceColour, newColour);
     }
 }

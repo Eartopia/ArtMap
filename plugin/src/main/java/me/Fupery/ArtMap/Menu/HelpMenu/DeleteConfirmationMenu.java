@@ -79,14 +79,14 @@ public class DeleteConfirmationMenu extends ListMenu implements ChildMenu {
 					if (this.artwork.getArtist().equals(player.getUniqueId()) || player.hasPermission("artmap.admin")) {
 						try {
 							ArtMap.instance().getArtDatabase().deleteArtwork(this.artwork);
-							player.sendMessage(String.format(Lang.DELETED.get(), this.artwork.getTitle()));
+							player.sendMessage(Lang.DELETED.format(player, this.artwork.getTitle()));
 						} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
 							ArtMap.instance().getLogger().log(Level.SEVERE, "Error deleting artwork!!", e);
-							player.sendMessage("Error deleting Artwork check logs.");
+							Lang.GENERIC_ERROR.send(player);
 							return; 
 						}
 					} else {
-						player.sendMessage(Lang.NO_PERM.get());
+						Lang.NO_PERM.send(player);
 						return;
 					}
 					ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu);

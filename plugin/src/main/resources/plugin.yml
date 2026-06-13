@@ -1,23 +1,25 @@
 name: ${project.name}
 main: me.Fupery.ArtMap.ArtMap
 version: ${project.version}
-description: ${project.description}
-depend: [ProtocolLib]
+description: Eartopia pixel art studio for easels, canvases, previews, and shared galleries.
+depend: [ProtocolLib, EartopiaI18n]
 softdepend: [WorldGuard, Factions, Denizen, GriefPrevention, RedProtect, Landlord, iDisguise, ASkyBlock, Residence, MarriageMaster, PlotSquared, Essentials, BentoBox, CMI, GriefDefender]
 author: [Wispoffates,(Original) Fupery]
-api-version: 1.13
+api-version: 1.21
+folia-supported: true
+prefix: EartopiaArt
 
 commands:
   art:
       aliases: artmap
+      description: Open and manage Eartopia art tools.
       usage:  |
-        <command> save <title> : Save your artwork
-        <command> clear : Reset the artwork on an easel 
-        <command> delete <title> : Remove your artwork
-        <command> preview <title> : Preview an artwork
-        <command> help : Display help
-        <command> reload : Reloads the config
-        <command> give <player> <easel|canvas|artwork:<title>> <amount> : Give a player ArtMap item(s)
+        /art help
+        /art save <title>
+        /art search [--mine|--player <player>] <title>
+        /art preview <title>
+        /art delete <title>
+        /art give <player> <easel|canvas|paintbrush|artwork:<title>> [amount]
 
 permissions:
   artmap.region.member:

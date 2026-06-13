@@ -14,6 +14,7 @@ import org.bukkit.command.CommandSender;
 
 import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.Command.CommandExport.ArtworkExport;
+import me.Fupery.ArtMap.api.Config.Lang;
 
 public abstract class DatabaseConverter {
 
@@ -30,7 +31,7 @@ public abstract class DatabaseConverter {
         try {
             return this.createExport(force);
         } catch (Exception e) {
-            this.sender.sendMessage("Failure creating export check logs for more info.");
+            this.sender.sendMessage(Lang.style("[Eartopia Art] Failure creating export. Check logs for more info."));
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure creating export!",e);
             return false;
         }
@@ -59,7 +60,7 @@ public abstract class DatabaseConverter {
 
     protected void sendMessage(String msg) {
         ArtMap.instance().getLogger().info(sender.getName() + " :: " + msg);
-        sender.sendMessage(msg);
+        sender.sendMessage(Lang.style("[Eartopia Art] " + msg));
     }
 
 }

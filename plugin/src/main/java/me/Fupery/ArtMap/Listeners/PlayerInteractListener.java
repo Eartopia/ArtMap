@@ -13,6 +13,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryCreativeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -60,7 +61,7 @@ class PlayerInteractListener implements RegisteredListener {
         // Don't place paint brushes in the world
         if (ArtMaterial.getCraftItemType(event.getItem()) == ArtMaterial.PAINT_BRUSH && (event.getAction() == Action.RIGHT_CLICK_BLOCK)) {
             event.setCancelled(true);
-            event.getPlayer().sendMessage(Lang.PAINTBRUSH_GROUND.get());
+            Lang.PAINTBRUSH_GROUND.send(event.getPlayer());
             return;
         }
 
@@ -135,30 +136,25 @@ class PlayerInteractListener implements RegisteredListener {
             return;
         }
 
+        ItemMeta meta = item.getItemMeta();
+        if (meta.hasLore()) {
+            return;
+        }
+        Player player = (Player) event.getWhoClicked();
+        Inventory inventory = event.getClickedInventory();
+        int slot = event.getSlot();
         ArtMap.instance().getScheduler().ASYNC.run(() -> {
-
-            ItemMeta meta = item.getItemMeta();
-
-            if (!meta.hasLore()) {
-
-                MapArt art = null;
-                try {
-                    art = ArtMap.instance().getArtDatabase().getArtwork(ItemUtils.getMapID(item)
-                        .orElseThrow(()-> new ArtMapException("Artwork does not have a mapview!")))
-                        .orElseThrow(()-> new ArtMapException("Art not found!"));
-                } catch (SQLException e) {
-                    ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-					event.getWhoClicked().sendMessage("Error Retrieving Artwork check logs.");
-            		return; 
-                } catch (ArtMapException e) {
-                    return; //some maps do not have mapviews and we don't want to spam about it here.
-                }
-
-                if (art != null) {
-
-                    ItemStack correctLore = art.getMapItem();
-                    event.getClickedInventory().setItem(event.getSlot(), correctLore);
-                }
+            try {
+                MapArt art = ArtMap.instance().getArtDatabase().getArtwork(ItemUtils.getMapID(item)
+                    .orElseThrow(()-> new ArtMapException("Artwork does not have a mapview!")))
+                    .orElseThrow(()-> new ArtMapException("Art not found!"));
+                ItemStack correctLore = art.getMapItem();
+                ArtMap.instance().getScheduler().runEntity(player, () -> inventory.setItem(slot, correctLore));
+            } catch (SQLException e) {
+                ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
+                ArtMap.instance().getScheduler().runEntity(player, () -> Lang.GENERIC_ERROR.send(player));
+            } catch (ArtMapException e) {
+                // Some maps do not have ArtMap data; creative inventory does not need noisy feedback.
             }
         });
     }

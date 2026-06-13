@@ -50,7 +50,7 @@ public enum ArtMaterial {
 
     public static ArtMaterial getCraftItemType(ItemStack item) {
         for (ArtMaterial material : values()) {
-            if (material.artItem.checkItem(item)) return material;
+            if (material.artItem != null && material.artItem.checkItem(item)) return material;
         }
         return null;
     }

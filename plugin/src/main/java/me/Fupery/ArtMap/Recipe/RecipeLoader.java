@@ -2,11 +2,13 @@ package me.Fupery.ArtMap.Recipe;
 
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.List;
 import java.util.Map.Entry;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.Recipe;
@@ -16,18 +18,26 @@ import me.Fupery.ArtMap.api.Config.Configuration;
 import me.Fupery.ArtMap.IO.YamlReader;
 
 public class RecipeLoader {
+    private static final String[] RECIPE_KEYS = {"EASEL", "CANVAS", "PAINT_BRUSH"};
+    private final ArtMap plugin;
     private final FileConfiguration recipeFile;
 
     public RecipeLoader(ArtMap plugin, Configuration configuration) {
+        this.plugin = plugin;
         YamlReader reader = new YamlReader(plugin, "recipe.yml");
         recipeFile = configuration.CUSTOM_RECIPES ? reader.tryDataFolder() : reader.readFromResources();
     }
 
     public void loadRecipes() {
+        unloadRecipes();
         ArtMaterial.setupRecipes();
     }
 
     public void unloadRecipes() {
+        for (String key : RECIPE_KEYS) {
+            Bukkit.getServer().removeRecipe(new NamespacedKey(plugin, key.toLowerCase(Locale.ROOT)));
+        }
+        // Clean up legacy ArtMap recipes whose exact key may predate namespaced recipe removal.
         Iterator<Recipe> i = Bukkit.getServer().recipeIterator();
         while (i.hasNext()) {
             if (ArtMaterial.getCraftItemType(i.next().getResult()) != null) i.remove();

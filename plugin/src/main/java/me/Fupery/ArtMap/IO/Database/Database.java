@@ -33,12 +33,12 @@ import me.Fupery.ArtMap.IO.MapArt;
  * Database entry point for interacting with saved artwork.
  */
 public final class Database implements IDatabase {
+    private final SQLiteDatabase database;
     private final ArtTable artworks;
     private final MapTable maps;
     private BukkitTask autosaveTask;
 
     public Database(Plugin plugin) throws SQLException {
-        SQLiteDatabase database;
         database = new SQLiteDatabase(new File(plugin.getDataFolder(), "Art.db"));
         artworks = new ArtTable(database);
         maps = new MapTable(database);
@@ -149,9 +149,61 @@ public final class Database implements IDatabase {
 		} else {
 			maps.addMap(map);
 		}
-		return artwork;
+			return artwork;
     }
-    
+
+    public SaveResult saveArtworkSnapshot(int canvasMapId, Integer originalMapId, String title, UUID playerId,
+            String playerName, boolean adminAllowed, byte[] mapData) throws DuplicateArtworkException,
+            PermissionException, SQLException, IOException, NoSuchFieldException, IllegalAccessException {
+        Optional<MapArt> mapArt = this.getArtwork(title);
+        if (mapArt.isPresent()) {
+            if (originalMapId != null && originalMapId == mapArt.get().getMapId()) {
+                if (mapArt.get().getArtist().equals(playerId) || adminAllowed) {
+                    CompressedMap map = CompressedMap.compress(originalMapId, mapData);
+                    maps.updateMap(map);
+                    this.deleteInProgressArt(new Map(canvasMapId));
+                    return new SaveResult(mapArt.get(), true, originalMapId);
+                }
+                throw new PermissionException(Lang.NO_PERM.get());
+            }
+            throw new DuplicateArtworkException(Lang.TITLE_USED.get());
+        }
+
+        MapArt artwork = new MapArt(canvasMapId, title, playerId, playerName, new Date());
+        CompressedMap map = CompressedMap.compress(canvasMapId, mapData);
+        artworks.addArtwork(artwork);
+        if (maps.containsMap(map.getId())) {
+            maps.updateMap(map);
+        } else {
+            maps.addMap(map);
+        }
+        return new SaveResult(artwork, false, canvasMapId);
+    }
+
+    public static final class SaveResult {
+        private final MapArt artwork;
+        private final boolean updatedExisting;
+        private final int liveMapId;
+
+        private SaveResult(MapArt artwork, boolean updatedExisting, int liveMapId) {
+            this.artwork = artwork;
+            this.updatedExisting = updatedExisting;
+            this.liveMapId = liveMapId;
+        }
+
+        public MapArt getArtwork() {
+            return artwork;
+        }
+
+        public boolean isUpdatedExisting() {
+            return updatedExisting;
+        }
+
+        public int getLiveMapId() {
+            return liveMapId;
+        }
+    }
+
     /**
      * Save artwork but fail if all ready present. This method is used when
      * importing artwork.
@@ -297,7 +349,10 @@ public final class Database implements IDatabase {
      */
     @Override
     public void close() {
-        this.autosaveTask.cancel();
+        if (this.autosaveTask != null) {
+            this.autosaveTask.cancel();
+        }
+        this.database.close();
     }
 
     //Not assuming that createMap is threadsafe
@@ -430,5 +485,57 @@ public final class Database implements IDatabase {
                 return true;
             }
             return false;
+    }
+
+    public RestorePlan planMapRestore(Map map, byte[] currentData, boolean repair) throws SQLException {
+        int oldMapHash = Arrays.hashCode(currentData);
+        if (!maps.containsMap(map.getMapId()) || maps.getHash(map.getMapId()) == oldMapHash) {
+            return RestorePlan.clean();
+        }
+        ArtMap.instance().getLogger().warning("Map ID:" + map.getMapId() + " is corrupted! ");
+        if (!repair) {
+            return RestorePlan.corrupted(null);
+        }
+        ArtMap.instance().getLogger().warning("Repair flag set attempting to repair.");
+        Optional<CompressedMap> cMap = maps.getMap(map.getMapId());
+        if (!cMap.isPresent()) {
+            ArtMap.instance().getLogger().warning("Failed to repair map data compressed map was not available.");
+            return RestorePlan.corrupted(null);
+        }
+        return RestorePlan.corrupted(cMap.get().decompressMap());
+    }
+
+    public boolean applyRestorePlan(Map map, RestorePlan plan) throws NoSuchFieldException, IllegalAccessException {
+        if (plan.getRepairData() != null) {
+            map.setMap(plan.getRepairData(), true);
+        }
+        return plan.isCorrupted();
+    }
+
+    public static final class RestorePlan {
+        private static final RestorePlan CLEAN = new RestorePlan(false, null);
+        private final boolean corrupted;
+        private final byte[] repairData;
+
+        private RestorePlan(boolean corrupted, byte[] repairData) {
+            this.corrupted = corrupted;
+            this.repairData = repairData == null ? null : Arrays.copyOf(repairData, repairData.length);
+        }
+
+        private static RestorePlan clean() {
+            return CLEAN;
+        }
+
+        private static RestorePlan corrupted(byte[] repairData) {
+            return new RestorePlan(true, repairData);
+        }
+
+        public boolean isCorrupted() {
+            return corrupted;
+        }
+
+        public byte[] getRepairData() {
+            return repairData == null ? null : Arrays.copyOf(repairData, repairData.length);
+        }
     }
 }

@@ -7,8 +7,8 @@ import me.Fupery.ArtMap.Menu.Button.Button;
 import me.Fupery.ArtMap.Menu.Button.StaticButton;
 import me.Fupery.ArtMap.Recipe.ArtMaterial;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
-import java.util.concurrent.FutureTask;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -31,16 +31,12 @@ public class RecipePreview extends BasicMenu {
 
     @Override
     public Future<Button[]> getButtons() {
-        FutureTask<Button[]> task = new FutureTask<> (()->{
-            ItemStack[] preview = recipe.getPreview();
-            Button[] buttons = new Button[preview.length];
+        ItemStack[] preview = recipe.getPreview();
+        Button[] buttons = new Button[preview.length];
 
-            for (int i = 0; i < preview.length; i++) {
-                buttons[i] = preview[i] != null ? new StaticButton(preview[i]) : null;
-            }
-            return buttons;
-        });
-        ArtMap.instance().getScheduler().ASYNC.run(task);
-        return task;
+        for (int i = 0; i < preview.length; i++) {
+            buttons[i] = preview[i] != null ? new StaticButton(preview[i]) : null;
+        }
+        return CompletableFuture.completedFuture(buttons);
     }
 }

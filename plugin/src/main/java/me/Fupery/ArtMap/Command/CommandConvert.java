@@ -3,6 +3,7 @@ package me.Fupery.ArtMap.Command;
 import org.bukkit.command.CommandSender;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.api.Config.Lang;
 import me.Fupery.ArtMap.IO.Legacy.DatabaseConverter;
 import me.Fupery.ArtMap.IO.Legacy.FlatDatabaseConverter;
 import me.Fupery.ArtMap.IO.Legacy.V2DatabaseConverter;
@@ -25,25 +26,25 @@ class CommandConvert extends AsyncCommand {
         DatabaseConverter flat = new FlatDatabaseConverter(ArtMap.instance());
         DatabaseConverter v2 = new V2DatabaseConverter(ArtMap.instance());
         if(flat.isNeeded()) {
-            sender.sendMessage("Artmap: Flat DB conversion needed.");
+            ReturnMessage.send(sender, Lang.CONVERT_FLAT_NEEDED.get(sender));
             conversionDone = flat.createExport(sender, false);
         }
         if(v2.isNeeded()) {
-            sender.sendMessage("Artmap: V2 DB conversion needed.");
+            ReturnMessage.send(sender, Lang.CONVERT_V2_NEEDED.get(sender));
             conversionDone = v2.createExport(sender, false);
         }
         if(isForced && flat.canBeForced()) {
-            sender.sendMessage("Artmap: Flat DB conversion being forced.");
+            ReturnMessage.send(sender, Lang.CONVERT_FLAT_FORCED.get(sender));
             conversionDone = flat.createExport(sender, true);
         }
         if(isForced && v2.canBeForced()) {
-            sender.sendMessage("Artmap: V2 DB conversion being forced.");
+            ReturnMessage.send(sender, Lang.CONVERT_V2_FORCED.get(sender));
             conversionDone = v2.createExport(sender, true);
         }
         if(conversionDone) {
-            sender.sendMessage("Artmap: Run '/artmap import -all <filename>' replace <filename> with the filename of the export printed above. ");
+            ReturnMessage.send(sender, Lang.CONVERT_IMPORT_HINT.get(sender));
         } else {
-            sender.sendMessage("Artmap: Conversion not needed or failed.");
+            ReturnMessage.send(sender, Lang.CONVERT_NOT_NEEDED.get(sender));
         }
     }
 }

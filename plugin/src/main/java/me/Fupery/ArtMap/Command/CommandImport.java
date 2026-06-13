@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.text.MessageFormat;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
@@ -38,7 +38,7 @@ class CommandImport extends AsyncCommand {
         // args[0] is export
         if (args.length < 3) {
             // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.message = Lang.COMMAND_IMPORT.get();
             return;
         }
 
@@ -54,14 +54,14 @@ class CommandImport extends AsyncCommand {
         case "-title":
             if (args.length < 4) {
                 // TODO: need usage
-                msg.message = Lang.COMMAND_EXPORT.get();
+                msg.message = Lang.COMMAND_IMPORT.get();
                 return;
             }
             importFilename = args[3];
             break;
         default:
             // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.message = Lang.COMMAND_IMPORT.get();
             return;
         }
 
@@ -72,21 +72,24 @@ class CommandImport extends AsyncCommand {
         //add .json and look again
         importFile = new File(ArtMap.instance().getDataFolder(), importFilename);
         if (!importFile.exists()) {
-            sender.sendMessage("Import file cannot be found!");
+            ReturnMessage.send(sender, Lang.IMPORT_FILE_MISSING.get(sender));
             return;
         }
-        try {
-            FileReader reader = new FileReader(importFile);
+        try (FileReader reader = new FileReader(importFile)) {
             Gson gson = ArtMap.instance().getGson(true);
             Type collectionType = new TypeToken<List<ArtworkExport>>() {
             }.getType();
             artToImport = gson.fromJson(reader, collectionType);
-            reader.close();
         } catch (IOException e) {
+            ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure reading import!", e);
+            return;
         }
 
-        sender.sendMessage(MessageFormat.format("{0} artworks available for import.", artToImport.size()));
+        if (artToImport == null) {
+            artToImport = new LinkedList<>();
+        }
+        ReturnMessage.send(sender, Lang.IMPORT_AVAILABLE.format(sender, artToImport.size()));
         switch (args[1]) {
         case "-all":
             this.delayedImport(sender,artToImport);
@@ -94,7 +97,7 @@ class CommandImport extends AsyncCommand {
         case "-artist":
             if (args.length < 4) {
                 // TODO: need usage
-                msg.message = Lang.COMMAND_EXPORT.get();
+                msg.message = Lang.COMMAND_IMPORT.get();
                 return;
             }
             List<ArtworkExport> byArtist = new LinkedList<>();
@@ -105,10 +108,10 @@ class CommandImport extends AsyncCommand {
                 }).collect(Collectors.toList());
             } catch (Exception exp) {
                 // its a name then
-                Player p = Bukkit.getPlayer(args[2]);
+                Player p = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[2]));
                 if(p==null) {
                     if(sender != null) {
-                        sender.sendMessage("Player not found! :: " + args[2]);
+                        ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[2]));
                         return;
                     }
                 }
@@ -121,7 +124,7 @@ class CommandImport extends AsyncCommand {
         case "-title":
             if (args.length < 4) {
                 // TODO: need usage
-                msg.message = Lang.COMMAND_EXPORT.get();
+                msg.message = Lang.COMMAND_IMPORT.get();
                 return;
             }
             String title = args[2];
@@ -132,10 +135,10 @@ class CommandImport extends AsyncCommand {
             break;
         default:
             // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.message = Lang.COMMAND_IMPORT.get();
             return;
         }
-        sender.sendMessage("Import complete. Check the console for errors.");
+        ReturnMessage.send(sender, Lang.IMPORT_QUEUED.get(sender));
     }
 
     //Slows the import down a bit to keep from lagging the main thread (10 per second)
@@ -144,15 +147,17 @@ class CommandImport extends AsyncCommand {
         ArtMap.instance().getLogger().info("Delay="+delayConfig);
         //0 if not set so move to 100 default
         final long delay = delayConfig<=0 ? 100 : delayConfig;
-        Bukkit.getScheduler().runTaskAsynchronously(ArtMap.instance(), () -> {
-            arts.forEach(art -> {
-                try {
-                    art.importArtwork(sender);
-                    Thread.sleep(delay);
-                } catch (InterruptedException e) {
-                    // don't care
-                }
-            });
-        });
+        int delayTicks = (int) Math.max(1L, (delay + 49L) / 50L);
+        scheduleImport(sender, arts.iterator(), delayTicks);
+    }
+
+    private void scheduleImport(CommandSender sender, Iterator<ArtworkExport> iterator, int delayTicks) {
+        if (!iterator.hasNext()) {
+            return;
+        }
+        iterator.next().importArtwork(sender);
+        if (iterator.hasNext()) {
+            ArtMap.instance().getScheduler().ASYNC.runLater(() -> scheduleImport(sender, iterator, delayTicks), delayTicks);
+        }
     }
 }

@@ -12,12 +12,13 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.text.MessageFormat;
-import java.util.Collections;
-import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
@@ -49,13 +50,14 @@ import me.Fupery.ArtMap.api.Exception.HeadFetchException;
 public class HeadsCache {
 	private static String					API_PROFILE_LINK	= "https://sessionserver.mojang.com/session/minecraft/profile/";
 
-	private static final Map<UUID, TextureData>	textureCache	= Collections.synchronizedMap( new HashMap<>());
+	private static final Map<UUID, TextureData>	textureCache	= new ConcurrentHashMap<>();
 	/** Map to convert names to UUIDs for players that have never logged in to the server.
 	 * This is temporary till DB schema update that adds names to db.
 	 */
-	private static final Map<String, UUID> nameToUUID = new HashMap<>();
+	private static final Map<String, UUID> nameToUUID = new ConcurrentHashMap<>();
 	private File						   cacheFile;
 	private ArtMap plugin;
+	private final AtomicBoolean cacheDirty = new AtomicBoolean(false);
 
 	/** Loads the cache from disk */
 	public HeadsCache(ArtMap plugin) {
@@ -72,8 +74,7 @@ public class HeadsCache {
 
 		//init the cache
 		if (prefetch) {
-			plugin.getServer().getScheduler().runTaskLaterAsynchronously(plugin, this::initHeadCache
-			, plugin.getConfiguration().HEAD_PREFETCH_DELAY);
+			plugin.getScheduler().ASYNC.runLater(this::initHeadCache, (int) plugin.getConfiguration().HEAD_PREFETCH_DELAY);
 		}
 		//int the nameToUUID
 		textureCache.entrySet().stream().forEach(entry -> 
@@ -86,55 +87,62 @@ public class HeadsCache {
 	}
 
 	private void initHeadCache() {
-		int cached = 0;
-		int mojang = 0;
-		int server = 0;
-		int failed = 0;
-		int artistsCount = 0;
 		try {
 			List<UUID> artists = plugin.getArtDatabase().listArtists(UUID.randomUUID());
-			artistsCount = artists.size();
 			plugin.getLogger().info(MessageFormat.format("Async load of {0} artists started. {1} retrieved from disk cache.", artists.size(), textureCache.size()));
-			// skip the first one since we dummied it
-			for (UUID artist : artists) {
-				//check cache
-				if(this.isHeadCached(artist)) {
-					cached++;
-				} else {
-					//Update the cache
-					HeadCacheResponeType response = this.updateTexture(artist);
-					switch (response) {
-						case MOJANG_API:
-							mojang++;
-							Thread.sleep(plugin.getConfiguration().HEAD_PREFETCH_PERIOD); //go real slow
-							break;
-						case CACHE:
-							// cached is counted above to prevent unnecessary loading
-							break;
-						case NONE:
-							failed++;
-							if(plugin.getConfiguration().HEAD_FETCH_MOJANG) {
-								//go slow if we failed an api call
-								Thread.sleep(plugin.getConfiguration().HEAD_PREFETCH_PERIOD); 
-							}
-							break;
-						case SERVER:
-							server++;
-							break;
-						default:
-							break;
-
-					}
-				}
-			}
+			processHeadPrefetch(artists.iterator(), new PrefetchStats(artists.size()));
 		} catch (Exception e) {
 			plugin.getLogger().log(Level.SEVERE, "Exception during prefetch!",e);
 		}
-		if((cached+mojang) == 0 && artistsCount>1) {
+	}
+
+	private void processHeadPrefetch(Iterator<UUID> artists, PrefetchStats stats) {
+		if (plugin == null || !plugin.isEnabled()) {
+			return;
+		}
+		while (artists.hasNext()) {
+			UUID artist = artists.next();
+			if (this.isHeadCached(artist)) {
+				stats.cached++;
+				continue;
+			}
+			HeadCacheResponeType response = this.updateTexture(artist);
+			switch (response) {
+				case MOJANG_API:
+					stats.mojang++;
+					scheduleNextPrefetch(artists, stats);
+					return;
+				case NONE:
+					stats.failed++;
+					if (plugin.getConfiguration().HEAD_FETCH_MOJANG) {
+						scheduleNextPrefetch(artists, stats);
+						return;
+					}
+					break;
+				case SERVER:
+					stats.server++;
+					break;
+				case CACHE:
+				default:
+					break;
+			}
+		}
+		finishHeadPrefetch(stats);
+	}
+
+	private void scheduleNextPrefetch(Iterator<UUID> artists, PrefetchStats stats) {
+		long periodMillis = plugin.getConfiguration().HEAD_PREFETCH_PERIOD;
+		int delayTicks = (int) Math.max(1L, (periodMillis + 49L) / 50L);
+		plugin.getScheduler().ASYNC.runLater(() -> processHeadPrefetch(artists, stats), delayTicks);
+	}
+
+	private void finishHeadPrefetch(PrefetchStats stats) {
+		flushCacheIfDirty();
+		if ((stats.cached + stats.mojang) == 0 && stats.artistsCount > 1) {
 			plugin.getLogger().warning("Could not preload any player heads! Is the server in offline mode and not behind a Bungeecord?");
 		} else {
-			plugin.getLogger().info(MessageFormat.format("Loaded {0} from disk cache, {1} from server, and {2} from mojang out of {3} artists with {4} failures", cached, server, mojang, artistsCount - 1, failed));
-			if(cached+mojang < artistsCount) {
+			plugin.getLogger().info(MessageFormat.format("Loaded {0} from disk cache, {1} from server, and {2} from mojang out of {3} artists with {4} failures", stats.cached, stats.server, stats.mojang, stats.artistsCount - 1, stats.failed));
+			if (stats.cached + stats.mojang < stats.artistsCount) {
 				plugin.getLogger().info("Remaining artists will be loaded when needed.");
 			}
 		}
@@ -184,11 +192,14 @@ public class HeadsCache {
 	 * @throws HeadFetchException 
 	 */
 	public ItemStack getHead(UUID playerId) throws HeadFetchException {
-		ItemStack head = new ItemStack(Material.PLAYER_HEAD, 1);
 		IHeadsRetriever headsRetriever = ArtMap.instance().getCompatManager().getHeadsRetriever();
+		if (headsRetriever == null) {
+			throw new HeadFetchException("Head retriever is not available for this server version.");
+		}
 		if(!this.isHeadCached(playerId)) {
 			this.updateTexture(playerId);
 		}
+		ItemStack head = new ItemStack(Material.PLAYER_HEAD, 1);
 		TextureData textureData = textureCache.get(playerId);
 		Optional<SkullMeta> meta = headsRetriever.getHeadMeta(playerId,textureData);
 		if (!meta.isPresent()) { //try loading it the normal way
@@ -254,7 +265,7 @@ public class HeadsCache {
 				Optional<TextureData> textData = headsRetriever.getTextureData(player);
 				if(textData.isPresent()) {
 					textureCache.put(playerId, textData.get());
-					this.saveCacheFile(cacheFile);
+					this.markCacheDirty();
 					nameToUUID.put(player.getName(), player.getUniqueId());
 					return HeadCacheResponeType.SERVER;
 				}
@@ -264,7 +275,7 @@ public class HeadsCache {
 				Optional<TextureData> data = getSkinUrl(playerId);
 				if(data.isPresent()) {
 					textureCache.put(playerId, data.get());
-					this.saveCacheFile(cacheFile);
+					this.markCacheDirty();
 					nameToUUID.put(data.get().name, playerId);
 					return HeadCacheResponeType.MOJANG_API;
 				}
@@ -282,6 +293,35 @@ public class HeadsCache {
 	 */
 	public int getCacheSize() {
 		return textureCache.size();
+	}
+
+	public void close() {
+		flushCacheIfDirty();
+		textureCache.clear();
+		nameToUUID.clear();
+		plugin = null;
+	}
+
+	private void markCacheDirty() {
+		cacheDirty.set(true);
+	}
+
+	private void flushCacheIfDirty() {
+		if (cacheFile != null && cacheDirty.getAndSet(false)) {
+			saveCacheFile(cacheFile);
+		}
+	}
+
+	private static final class PrefetchStats {
+		private final int artistsCount;
+		private int cached;
+		private int mojang;
+		private int server;
+		private int failed;
+
+		private PrefetchStats(int artistsCount) {
+			this.artistsCount = artistsCount;
+		}
 	}
 
 	/*

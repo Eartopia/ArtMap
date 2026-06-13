@@ -89,7 +89,7 @@ public class ArtSession implements IArtSession {
             map.setRenderer(canvas);
             persistMap(false);
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            player.sendMessage("Error restoring painting! Check server logs for more details!");
+            Lang.GENERIC_ERROR.send(player);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Error restoring painting on easel.", e);
             event.setCancelled(true);
             return false;
@@ -212,17 +212,29 @@ public class ArtSession implements IArtSession {
     public void end(Player player) throws SQLException, IOException {
         try {
             //player.leaveVehicle();
-			player.teleport(player.getLocation().add(0, 0.25, 0 ));
+				player.teleport(player.getLocation().add(0, 0.25, 0 ));
             removeKit(player);
             easel.removeUser();
             canvas.stop();
             persistMap(true);
             active = false;
         } catch (Exception e) {
-            player.sendMessage("Error saving painting on easel. Check logs for more details.");
+            Lang.GENERIC_ERROR.send(player);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Error saving painting on easel.", e);
         }
         // todo map renderer getting killed after save
+    }
+
+    public void finishSavedArtworkOnEasel() {
+        easel.removeUser();
+        canvas.stop();
+        dirty = false;
+        active = false;
+    }
+
+    public void finishSavedArtworkForPlayer(Player player) {
+        player.teleport(player.getLocation().add(0, 0.25, 0));
+        removeKit(player);
     }
 
     public void persistMap(boolean resetRenderer) throws SQLException, IOException, NoSuchFieldException,

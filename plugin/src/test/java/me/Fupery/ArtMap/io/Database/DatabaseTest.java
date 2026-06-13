@@ -180,13 +180,17 @@ public class DatabaseTest {
         Canvas mockCanvas = mocks.getRandomMockCanvases(1)[0];
         CanvasCopy mockCanvasCopy = mocks.mockCanvasCopy(mockCanvas);
         Player[] players = mocks.getRandomMockPlayers(2);
+        String title = "wrongPlayerTest_" + mockCanvas.getMapId();
+        when(players[1].isOp()).thenReturn(false);
+        when(players[1].hasPermission(any(String.class))).thenReturn(false);
 
-        MapArt savedArt = db.saveArtwork(mockCanvas, "test", players[0]);
+        Assert.assertNotEquals("Test requires two distinct players.", players[0].getUniqueId(), players[1].getUniqueId());
+        MapArt savedArt = db.saveArtwork(mockCanvas, title, players[0]);
         Assert.assertNotNull("Database save returned null!", savedArt);
         Assert.assertEquals("Artist name not saved correctly", players[0].getName(), savedArt.getArtistName());
         // This save should throw an exception
         Assert.assertThrows("Second save should have thrown a Permission Exception", PermissionException.class,() -> {
-            db.saveArtwork(mockCanvasCopy, "test", players[1]);
+            db.saveArtwork(mockCanvasCopy, title, players[1]);
         });
     }
 

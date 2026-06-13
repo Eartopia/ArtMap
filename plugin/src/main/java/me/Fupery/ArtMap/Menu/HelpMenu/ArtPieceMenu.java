@@ -2,8 +2,8 @@ package me.Fupery.ArtMap.Menu.HelpMenu;
 
 import java.sql.SQLException;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
-import java.util.concurrent.FutureTask;
 import java.util.logging.Level;
 
 import org.bukkit.ChatColor;
@@ -61,17 +61,13 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 
 	@Override
 	protected Future<List<Button>> getListItems() {
-		FutureTask<List<Button>> task = new FutureTask<> (()->{
-			List<Button> buttons = new ArrayList<>();
-			buttons.add(new PreviewButton(this, this.artwork, viewer));
-			if (this.viewer.hasPermission("artmap.admin") || this.artwork.getArtist().equals(this.viewer.getUniqueId())) {
-				buttons.add(new DeleteButton(this.parent, this.artwork));
-				buttons.add(new RenameButton(this.parent, this.artwork));
-			}
-			return buttons;
-		});
-		ArtMap.instance().getScheduler().SYNC.run(task);
-		return task;
+		List<Button> buttons = new ArrayList<>();
+		buttons.add(new PreviewButton(this, this.artwork, viewer));
+		if (this.viewer.hasPermission("artmap.admin") || this.artwork.getArtist().equals(this.viewer.getUniqueId())) {
+			buttons.add(new DeleteButton(this.parent, this.artwork));
+			buttons.add(new RenameButton(this.parent, this.artwork));
+		}
+		return CompletableFuture.completedFuture(buttons);
 	}
 
 	private static class PreviewButton extends Button {
@@ -120,7 +116,7 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 						map.setAmount(map.getAmount() - 1);
 						ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, artwork.getMapItem()));
 					} else {
-						player.sendMessage(Lang.RECIPE_PLAYER_MAP_COPY_MISSING.get());
+						player.sendMessage(Lang.RECIPE_PLAYER_MAP_COPY_MISSING.get(player));
 					}
 				} else {
 					Lang.NO_PERM.send(player);
@@ -193,11 +189,11 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 						ArtMap.instance().getScheduler().SYNC.run(() -> {
 							try {
 								ArtMap.instance().getArtDatabase().renameArtwork(this.artwork, snapshot.getText());
-								player.sendMessage(String.format(Lang.RENAMED.get(), this.artwork.getTitle()));
+								player.sendMessage(Lang.RENAMED.format(player, this.artwork.getTitle()));
 								ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu.getParent(player));
 							} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
 								ArtMap.instance().getLogger().log(Level.SEVERE, "Rename Artwork Failure!", e);
-								player.sendMessage("Error Renaming Artwork check logs.");
+								Lang.GENERIC_ERROR.send(player);
             					return; 
 							}
 						});
@@ -205,8 +201,7 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 					});
 					gui.open(player);
 				} else {
-					player.sendMessage(Lang.NO_PERM.get() + " " + this.artwork.getArtist().equals(player.getUniqueId())
-							+ " " + player.hasPermission("artmap.admin"));
+					Lang.NO_PERM.send(player);
 				}
 			}
 		}

@@ -50,22 +50,24 @@ public abstract class CacheableMenu implements MenuTemplate {
     Inventory open(Player player) {
         ArtMap.instance();
         Inventory inventory = this.type.createInventory(player, heading);
-		ArtMap.instance().getScheduler().ASYNC.run(() -> {
-			loadButtons(inventory);
-			ArtMap.instance().getScheduler().SYNC.run(() -> {
-				player.openInventory(inventory);
-				onMenuOpenEvent(player);
-				this.open = true;
-			});
-        });
+        ArtMap.instance().getScheduler().ASYNC.run(() -> {
+            preload(player);
+            ArtMap.instance().getScheduler().runEntity(player, () -> {
+                loadButtons(inventory);
+                player.openInventory(inventory);
+                onMenuOpenEvent(player);
+                this.open = true;
+            });
+	        });
         return inventory;
     }
 
     protected void refresh(Player player) {
         Inventory inventory = player.getOpenInventory().getTopInventory();
         ArtMap.instance().getScheduler().ASYNC.run(() -> {
-			loadButtons(inventory);
-			ArtMap.instance().getScheduler().SYNC.run(() -> {
+            preload(player);
+            ArtMap.instance().getScheduler().runEntity(player, () -> {
+                loadButtons(inventory);
                 player.updateInventory();
                 onMenuRefreshEvent(player);
             });
@@ -86,5 +88,8 @@ public abstract class CacheableMenu implements MenuTemplate {
 
     boolean isOpen() {
         return open;
+    }
+
+    protected void preload(Player player) {
     }
 }

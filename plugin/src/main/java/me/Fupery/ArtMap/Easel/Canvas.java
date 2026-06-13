@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import javax.validation.constraints.NotNull;
 
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.MapMeta;
@@ -96,10 +97,17 @@ public class Canvas {
 	 * @return The Artist name.
 	 */
 	public static Optional<String> parseArtist(List<String> meta) {
-		String key = Lang.RECIPE_ARTWORK_ARTIST.get().replace("%s", "").trim();
-		Optional<String> artistName = meta.stream().filter(s -> s.contains(key)).findFirst();
+		String key = ChatColor.stripColor(Lang.RECIPE_ARTWORK_ARTIST.get()).replace("%s", "").trim();
+		if (key.isEmpty() || key.contains("NOT FOUND")) {
+			key = "by";
+		}
+		final String artistKey = key;
+		Optional<String> artistName = meta.stream()
+				.map(ChatColor::stripColor)
+				.filter(s -> s.contains(artistKey))
+				.findFirst();
 		if(artistName.isPresent()) {
-			return Optional.of(artistName.get().replace(key, "").trim());
+			return Optional.of(artistName.get().replace(artistKey, "").trim());
 		}
 		return Optional.empty();
 	}

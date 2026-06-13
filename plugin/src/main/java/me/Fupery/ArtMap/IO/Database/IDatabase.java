@@ -85,6 +85,10 @@ public interface IDatabase {
     MapArt saveArtwork(Canvas art, String title, Player player) throws DuplicateArtworkException,
             PermissionException, SQLException, IOException, NoSuchFieldException, IllegalAccessException;
 
+    Database.SaveResult saveArtworkSnapshot(int canvasMapId, Integer originalMapId, String title, UUID playerId,
+            String playerName, boolean adminAllowed, byte[] mapData) throws DuplicateArtworkException,
+            PermissionException, SQLException, IOException, NoSuchFieldException, IllegalAccessException;
+
     /**
      * Save artwork but fail if all ready present. This method is used when
      * importing artwork.
@@ -231,4 +235,8 @@ public interface IDatabase {
      */
     boolean restoreMap(Map map, boolean softRepair, boolean hardRepair);
 
-}
+    Database.RestorePlan planMapRestore(Map map, byte[] currentData, boolean repair) throws SQLException;
+
+    boolean applyRestorePlan(Map map, Database.RestorePlan plan) throws NoSuchFieldException, IllegalAccessException;
+
+	}

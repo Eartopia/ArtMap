@@ -21,7 +21,7 @@ class CommandPreview extends AsyncCommand {
 
     private static boolean previewArtwork(final Player player, final MapArt art) {
         if (ArtMap.instance().getConfiguration().FORCE_GUI) {
-            player.sendMessage("Please use the Paint Brush to access previews.");
+            Lang.PAINTBRUSH_FORCED.send(player);
             return false;
         }
 
@@ -43,8 +43,7 @@ class CommandPreview extends AsyncCommand {
 
         // args[0] is preview
         if (args.length < 2) {
-            // TODO: need usage
-            msg.message = Lang.COMMAND_PREVIEW.get();
+            msg.message = "/art preview <title>";
             return;
         }
 
@@ -52,19 +51,21 @@ class CommandPreview extends AsyncCommand {
         try {
             art = ArtMap.instance().getArtDatabase().getArtwork(args[1]);
         } catch (SQLException e) {
-            sender.sendMessage("Error loading preview!");
+            Lang.GENERIC_ERROR.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE,"Error loading preview!",e);
             return;
         }
 
         if (!art.isPresent()) {
-            msg.message = String.format(Lang.MAP_NOT_FOUND.get(), args[1]);
+            msg.message = Lang.MAP_NOT_FOUND.format(sender, args[1]);
             return;
         }
-        if (!previewArtwork(player, art.get())) {
-            msg.message = Lang.EMPTY_HAND_PREVIEW.get();
-            return;
-        }
-        msg.message = String.format(Lang.PREVIEWING.get(), args[1]);
+        ArtMap.instance().getScheduler().runEntity(player, () -> {
+            if (!previewArtwork(player, art.get())) {
+                ReturnMessage.send(player, Lang.EMPTY_HAND_PREVIEW.get(player));
+                return;
+            }
+            ReturnMessage.send(player, Lang.PREVIEWING.format(player, args[1]));
+        });
     }
 }

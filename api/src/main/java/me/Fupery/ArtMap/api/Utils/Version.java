@@ -53,12 +53,16 @@ public class Version implements Comparable<Version> {
      */
     public static Version getBukkitVersion(String bukkit) {
         try {
-            
-            String[] ver = bukkit.substring(0, bukkit.indexOf('-')).split("\\.");
+            String versionPart = bukkit;
+            int dashIndex = bukkit.indexOf('-');
+            if (dashIndex >= 0) {
+                versionPart = bukkit.substring(0, dashIndex);
+            }
             //handle new paper builds with new version string 26.1.2.build.60-stable
             if(bukkit.contains("build")) {
-                ver = bukkit.substring(0, bukkit.indexOf(".build")).split("\\.");
+                versionPart = bukkit.substring(0, bukkit.indexOf(".build"));
             }
+            String[] ver = versionPart.split("\\.");
             List<Integer> verNumbers = new ArrayList<>();
             for (int i = 0; i < ver.length; i++) {
                 verNumbers.add(Integer.parseInt(ver[i]));

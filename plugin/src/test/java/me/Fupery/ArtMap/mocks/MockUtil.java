@@ -12,6 +12,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -171,7 +172,7 @@ public class MockUtil {
         Server mockServer = mock(Server.class);
 
         BukkitScheduler mockBukkitScheduler = mock(BukkitScheduler.class);
-        when(mockServer.getVersion()).thenReturn(version);
+        when(mockServer.getVersion()).thenReturn("git-Paper-1519 (MC: " + version.replaceFirst("-.*$", "") + ")");
         when(mockServer.getBukkitVersion()).thenReturn(version);
         when(mockServer.getLogger()).thenReturn(testLogger);
         when(mockServer.getScheduler()).thenReturn(mockBukkitScheduler);
@@ -217,7 +218,13 @@ public class MockUtil {
         try {
             Bukkit.setServer(mockServer);
         } catch ( UnsupportedOperationException e ) {
-            //eat this the server is all ready set.
+            try {
+                Field server = Bukkit.class.getDeclaredField("server");
+                server.setAccessible(true);
+                server.set(null, mockServer);
+            } catch (ReflectiveOperationException reflectionException) {
+                throw new IllegalStateException("Failed to replace Bukkit mock server", reflectionException);
+            }
         }
         return this;
     }
@@ -351,15 +358,12 @@ public class MockUtil {
     }
 
     public Player[] getRandomMockPlayers(int count) {
-        List<Player> players = new ArrayList<>();
-        int filled = 0;
-        while(filled<count) {
-            Player player = getRandomMockPlayer();
-            if(!players.contains(player)) {
-                players.add(player);
-                filled++;
-            }
-        }
+        List<Entry<UUID, Player>> playerEntries = mockPlayers.entrySet().stream().collect(Collectors.toList());
+        Collections.shuffle(playerEntries);
+        List<Player> players = playerEntries.stream()
+                .limit(count)
+                .map(Entry::getValue)
+                .collect(Collectors.toList());
         return players.toArray(new Player[count]);
     }
 

@@ -1,15 +1,20 @@
 package me.Fupery.ArtMap.Command;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.logging.Level;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.Command;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.MapMeta;
@@ -27,13 +32,17 @@ import me.Fupery.ArtMap.Recipe.ArtItem;
 import me.Fupery.ArtMap.Recipe.ArtMaterial;
 import me.Fupery.ArtMap.Utils.ItemUtils;
 
-public class CommandHandler implements CommandExecutor {
+public class CommandHandler implements CommandExecutor, TabCompleter {
 
     private final HashMap<String, AsyncCommand> commands;
+	private static final List<String> ROOT_COMMANDS = Arrays.asList(
+			"help", "save", "clear", "delete", "preview", "search", "page", "give", "palette",
+			"import", "export", "convert", "repair"
+	);
 
     public CommandHandler() {
         commands = new HashMap<>();
-        //Commands go here - note that they are run on an async thread
+        //Commands are dispatched through the sender's safe scheduler context.
 
 		commands.put("save", new CommandSave());
 
@@ -57,7 +66,7 @@ public class CommandHandler implements CommandExecutor {
 
 		commands.put("page", new Page());
 
-		commands.put("palette", new AsyncCommand("artmap.admin", "/art palette", true) {
+			commands.put("palette", new AsyncCommand("artmap.admin", "/art palette", true, true) {
 			@Override
 			public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
 				MapView mapView = Bukkit.getServer().createMap(((Player) sender).getWorld());
@@ -92,66 +101,78 @@ public class CommandHandler implements CommandExecutor {
 		commands.put("give", new AsyncCommand("artmap.admin", "/art give <player> <easel|canvas|paintbrush|unsaved:<id>|artwork:<title>> [amount]", true) {
 			@Override
 			public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
-				Player player = Bukkit.getPlayer(args[1]);
-				if (player != null) {
-					ItemStack item = null;
-					if (args[2].equalsIgnoreCase("easel")) {
-						item = ArtMaterial.EASEL.getItem();
-					} else if (args[2].equalsIgnoreCase("canvas")) {
-						item = ArtMaterial.CANVAS.getItem();
-					} else if (args[2].equalsIgnoreCase("paintbrush")) {
-						item = ArtMaterial.PAINT_BRUSH.getItem();
+				if (args.length < 3) {
+					msg.message = Lang.style(this.usage);
+					return;
+				}
+					Player player = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[1]));
+					if (player != null) {
+						ItemStack item = null;
+						if (args[2].equalsIgnoreCase("easel")) {
+							item = ArtMap.instance().getScheduler().callSync(() -> ArtMaterial.EASEL.getItem());
+						} else if (args[2].equalsIgnoreCase("canvas")) {
+							item = ArtMap.instance().getScheduler().callSync(() -> ArtMaterial.CANVAS.getItem());
+						} else if (args[2].equalsIgnoreCase("paintbrush")) {
+							item = ArtMap.instance().getScheduler().callSync(() -> ArtMaterial.PAINT_BRUSH.getItem());
 					} else if (args[2].contains("unsaved:")) {
 						String[] strings = args[2].split(":");
 						if (strings.length > 1) {
 							int id = Integer.parseInt(strings[1]);
-							try {
-								if(!ArtMap.instance().getArtDatabase().containsUnsavedArtwork(id)) {
-									sender.sendMessage(Lang.PREFIX + ChatColor.RED + "No unsaved artwork with that ID.");
-									return;
+								try {
+									if(!ArtMap.instance().getArtDatabase().containsUnsavedArtwork(id)) {
+										ReturnMessage.send(sender, Lang.GIVE_UNSAVED_NOT_FOUND.get(sender));
+										return;
+									}
+									item = ArtMap.instance().getScheduler().callSync(() -> new ArtItem.InProgressArtworkItem(id, player.getName()).toItemStack());
+								} catch( Exception e) {
+									ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
+									ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
 								}
-								item = new ArtItem.InProgressArtworkItem(id, player.getName()).toItemStack();
-							} catch( Exception e) {
-								sender.sendMessage(Lang.PREFIX + ChatColor.RED + "Error retrieving art! Check logs for details.");
-								ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
-							}
 						}
 					} else if (args[2].contains("artwork:")) {
 						String[] strings = args[2].split(":");
 						if (strings.length > 1) {
 							String title = strings[1];
 							try {
-								Optional<MapArt> art = ArtMap.instance().getArtDatabase().getArtwork(title);
-								if (!art.isPresent()) {
-									sender.sendMessage(Lang.PREFIX + ChatColor.RED + String.format(Lang.MAP_NOT_FOUND.get(), title));
-									return;
+									Optional<MapArt> art = ArtMap.instance().getArtDatabase().getArtwork(title);
+									if (!art.isPresent()) {
+										ReturnMessage.send(sender, Lang.MAP_NOT_FOUND.format(sender, title));
+										return;
+									}
+									MapArt artwork = art.get();
+									item = ArtMap.instance().getScheduler().callSync(artwork::getMapItem);
+								} catch( Exception e) {
+									ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
+									ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
 								}
-								item = art.get().getMapItem();
-							} catch( Exception e) {
-								sender.sendMessage(Lang.PREFIX + ChatColor.RED + "Error retrieving art! Check logs for details.");
-								ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
-							}
 						}
 					}
 					if (item == null) {
-						sender.sendMessage(Lang.PREFIX + ChatColor.RED + this.usage);
+						ReturnMessage.send(sender, Lang.style(this.usage));
 						return;
 					}
 					if (args.length > 3) {
-						int amount = Integer.parseInt(args[3]);
-						if (amount > 1)
+						int amount;
+						try {
+							amount = Integer.parseInt(args[3]);
+						} catch (NumberFormatException exception) {
+							ReturnMessage.send(sender, Lang.style(this.usage));
+							return;
+						}
+						if (amount > 1) {
 							item.setAmount(amount);
+						}
+						}
+						ItemStack finalItem = item;
+						ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, finalItem));
+						return;
 					}
-					ItemStack finalItem = item;
-					ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, finalItem));
-					return;
+					ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[1]));
 				}
-				sender.sendMessage(Lang.PREFIX + ChatColor.RED + String.format(Lang.PLAYER_NOT_FOUND.get(), args[1]));
-			}
-		});
+			});
 
         //convenience commands
-		commands.put("help", new AsyncCommand("artmap.menu", "/art [help]", true) {
+			commands.put("help", new AsyncCommand("artmap.menu", "/art [help]", true, true) {
             @Override
             public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
                 if (sender instanceof Player) {
@@ -188,8 +209,43 @@ public class CommandHandler implements CommandExecutor {
         } else {
 			commands.get("help").runPlayerCommand(sender, fixedArgs);
         }
-        return true;
+		return true;
     }
+
+	@Override
+	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+		if (args.length == 1) {
+			String prefix = args[0].toLowerCase(Locale.ROOT);
+			ArrayList<String> matches = new ArrayList<>();
+			for (String subcommand : ROOT_COMMANDS) {
+				if (subcommand.startsWith(prefix) && commands.containsKey(subcommand)) {
+					matches.add(subcommand);
+				}
+			}
+			return matches;
+		}
+		if (args.length == 2 && "search".equalsIgnoreCase(args[0])) {
+			String prefix = args[1].toLowerCase(Locale.ROOT);
+			ArrayList<String> matches = new ArrayList<>();
+			for (String option : Arrays.asList("--mine", "--player")) {
+				if (option.startsWith(prefix)) {
+					matches.add(option);
+				}
+			}
+			return matches;
+		}
+		if (args.length == 3 && "give".equalsIgnoreCase(args[0])) {
+			String prefix = args[2].toLowerCase(Locale.ROOT);
+			ArrayList<String> matches = new ArrayList<>();
+			for (String option : Arrays.asList("easel", "canvas", "paintbrush", "artwork:", "unsaved:")) {
+				if (option.startsWith(prefix)) {
+					matches.add(option);
+				}
+			}
+			return matches;
+		}
+		return Collections.emptyList();
+	}
 
 	/**
 	 * Combines "" arguments.
@@ -226,6 +282,9 @@ public class CommandHandler implements CommandExecutor {
 			} else {
 				newArgs.add(arg);
 			}
+		}
+		if (combined != null) {
+			newArgs.add(combined);
 		}
 		return newArgs.toArray(new String[0]);
 	}

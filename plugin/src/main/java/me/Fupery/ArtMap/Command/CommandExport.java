@@ -23,6 +23,7 @@ import org.bukkit.entity.Player;
 
 import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.api.Config.Lang;
+import me.Fupery.ArtMap.api.Exception.ArtMapException;
 import me.Fupery.ArtMap.api.Exception.DuplicateArtworkException;
 import me.Fupery.ArtMap.IO.CompressedMap;
 import me.Fupery.ArtMap.IO.MapArt;
@@ -58,7 +59,7 @@ public class CommandExport extends AsyncCommand {
                         artToExport.addAll(ArtMap.instance().getArtDatabase().listMapArt(artist));
                     }
                 } catch (SQLException e2) {
-                    msg.message = "Database error! Check logs.";
+                    msg.message = Lang.GENERIC_ERROR.get();
                     ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e2);
                     return;
                 }
@@ -78,16 +79,16 @@ public class CommandExport extends AsyncCommand {
                 } catch (Exception exp) {
                     // its a name then
                     try {
-                        Player p = Bukkit.getPlayer(args[2]);
+                        Player p = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[2]));
                         if(p==null) {
-                            if(sender != null) {
-                                sender.sendMessage("Player not found! :: " + args[2]);
-                                return;
-                            }
+	                            if(sender != null) {
+	                                ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[2]));
+	                                return;
+	                            }
                         }
                         arts = ArtMap.instance().getArtDatabase().listMapArt(p.getUniqueId());
                     } catch (SQLException e) {
-                        msg.message = "Database error! Check logs.";
+                        msg.message = Lang.GENERIC_ERROR.get();
                         ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
                         return;
                     }
@@ -96,7 +97,7 @@ public class CommandExport extends AsyncCommand {
                     artToExport.addAll(arts);
                     exportFilename = args[3];
                 } else {
-                    msg.message = String.format(Lang.NO_ARTWORKS.get(), args[2]);
+                    msg.message = Lang.NO_ARTWORKS.format(sender, args[2]);
                     return;
                 }
                 break;
@@ -110,7 +111,7 @@ public class CommandExport extends AsyncCommand {
                 try {
                     art = ArtMap.instance().getArtDatabase().getArtwork(args[2]);
                 } catch (SQLException e1) {
-                    msg.message = "Database error! Check logs.";
+                    msg.message = Lang.GENERIC_ERROR.get();
                     ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e1);
                     return;
                 }
@@ -118,7 +119,7 @@ public class CommandExport extends AsyncCommand {
                     artToExport.add(art.get());
                     exportFilename = args[3];
                 } else {
-                    msg.message = String.format(Lang.MAP_NOT_FOUND.get(), args[2]);
+                    msg.message = Lang.MAP_NOT_FOUND.format(sender, args[2]);
                     return;
                 }
                 break;
@@ -128,23 +129,23 @@ public class CommandExport extends AsyncCommand {
         }
 
         if (artToExport.isEmpty()) {
-            sender.sendMessage("No artwork found export!");
+            Lang.NO_ARTWORKS.send(sender);
             return;
         }
-        sender.sendMessage(MessageFormat.format("Beginning export of {0} artworks.", artToExport.size()));
+        ReturnMessage.send(sender, Lang.EXPORT_START.format(sender, artToExport.size()));
         List<ArtworkExport> exports = new LinkedList<>();
         for (MapArt artwork : artToExport) {
             CompressedMap map = null;
             try {
                 map = ArtMap.instance().getArtDatabase().getArtworkCompressedMap(artwork.getMapId()).orElse(null);
             } catch (SQLException e) {
-                msg.message = "Database error! Check logs.";
+                msg.message = Lang.GENERIC_ERROR.get();
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
             }
             if (map != null) {
                 exports.add(new ArtworkExport(artwork, map));
             } else {
-                sender.sendMessage(artwork + " no matching map in Map table! Error! Skipping...");
+                ReturnMessage.send(sender, Lang.EXPORT_MISSING_MAP.format(sender, artwork));
             }
         }
         if(!exportFilename.endsWith(".json")) {
@@ -152,7 +153,7 @@ public class CommandExport extends AsyncCommand {
         }
         File exportFile = new File(ArtMap.instance().getDataFolder(), exportFilename);
         if (exportFile.exists()) {
-            sender.sendMessage("File all ready exists please choose another filename.");
+            ReturnMessage.send(sender, Lang.EXPORT_EXISTS.get(sender));
             return;
         }
         try (FileWriter writer = new FileWriter(exportFile);) {
@@ -161,8 +162,9 @@ public class CommandExport extends AsyncCommand {
             }.getType();
             gson.toJson(exports, collectionType, writer);
             writer.flush();
-            sender.sendMessage(MessageFormat.format("Completed export of {0} artworks.", exports.size()));
+            ReturnMessage.send(sender, Lang.EXPORT_COMPLETE.format(sender, exports.size()));
         } catch (IOException e) {
+            Lang.GENERIC_ERROR.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure writing export!", e);
         }
     }
@@ -204,38 +206,43 @@ public class CommandExport extends AsyncCommand {
          */
         public void importArtwork(CommandSender sender) {
             // 1.14 requires create map to be run on the main thread!
-            ArtMap.instance().getScheduler().SYNC.run(() -> {
-                try {
-                    Map map = ArtMap.instance().getArtDatabase().createMap();
-                    CompressedMap cMap = new CompressedMap(map.getMapId(), this.hash,
-                            Base64.getDecoder().decode(this.mapData));
-                    map.setMap(cMap.decompressMap(), true);
-                    Optional<MapArt> check = ArtMap.instance().getArtDatabase().getArtwork(this.title);
-                    if (check.isPresent()) {
-                        // art with this title all ready exists see if its the same artwork (artist,and
-                        // hash) otherwise increment name by 1
-                        if (check.get().getArtist().equals(this.artist)
-                                && check.get().getMap().compress().getHash().equals(this.hash)) {
-                            throw new DuplicateArtworkException("Artwok all ready in database");
-                        }
-                        this.title = this.title + "_1";
-                    }
-                    // null artistname since its dropped when importing into the database.
-                    MapArt mapArt = new MapArt(map.getMapId(), this.title, this.artist, null, this.date);
-                    ArtMap.instance().getArtDatabase().saveArtwork(mapArt, cMap);
-                    ArtMap.instance().getLogger().info(this.title + " :: Import Successful!");
-                } catch (DuplicateArtworkException dae) {
-                    if (sender != null) {
-                        ArtMap.instance().getLogger().warning(this.title + " :: Import Failed! :: " + dae.getMessage());
-                    }
-                } catch (Exception e) {
-                    if (sender != null) {
-                        ArtMap.instance().getLogger().warning(this.title + " :: Import Failed! :: " + e.getMessage());
-                    }
-                    ArtMap.instance().getLogger().log(Level.SEVERE,
-                            this.title + " :: Import Failed! :: " + e.getMessage(), e);
+            try {
+                Map map = ArtMap.instance().getScheduler().callSync(() -> ArtMap.instance().getArtDatabase().createMap());
+                if (map == null) {
+                    throw new ArtMapException("Could not create map for import.");
                 }
-            });
+                CompressedMap cMap = new CompressedMap(map.getMapId(), this.hash,
+                        Base64.getDecoder().decode(this.mapData));
+                byte[] decompressed = cMap.decompressMap();
+                Optional<MapArt> check = ArtMap.instance().getArtDatabase().getArtwork(this.title);
+                if (check.isPresent()) {
+                    // Existing titles are kept unless the imported content is a duplicate.
+                    if (check.get().getArtist().equals(this.artist)
+                            && ArtMap.instance().getArtDatabase().getArtworkCompressedMap(check.get().getMapId())
+                                    .map(CompressedMap::getHash).orElse(Integer.MIN_VALUE).equals(this.hash)) {
+                        throw new DuplicateArtworkException("Artwork already exists in database");
+                    }
+                    this.title = this.title + "_1";
+                }
+                // null artistname since its dropped when importing into the database.
+                MapArt mapArt = new MapArt(map.getMapId(), this.title, this.artist, null, this.date);
+                ArtMap.instance().getArtDatabase().saveArtwork(mapArt, cMap);
+                ArtMap.instance().getScheduler().callSync(() -> {
+                    map.setMap(decompressed, true);
+                    return null;
+                });
+                ArtMap.instance().getLogger().info(this.title + " :: Import Successful!");
+            } catch (DuplicateArtworkException dae) {
+                if (sender != null) {
+                    ArtMap.instance().getLogger().warning(this.title + " :: Import Failed! :: " + dae.getMessage());
+                }
+            } catch (Exception e) {
+                if (sender != null) {
+                    ArtMap.instance().getLogger().warning(this.title + " :: Import Failed! :: " + e.getMessage());
+                }
+                ArtMap.instance().getLogger().log(Level.SEVERE,
+                        this.title + " :: Import Failed! :: " + e.getMessage(), e);
+            }
         }
 
         @Override

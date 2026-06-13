@@ -1,14 +1,13 @@
 package me.Fupery.ArtMap.Menu.HelpMenu;
 
 import java.sql.SQLException;
-import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
-import java.util.concurrent.FutureTask;
 import java.util.logging.Level;
 
 import org.bukkit.Bukkit;
@@ -31,6 +30,8 @@ public class ArtistMenu extends ListMenu implements ChildMenu {
 
 	private final Player viewer;
 	private static boolean haveWarnedUser = false;
+	private volatile List<UUID> loadedArtists = Collections.emptyList();
+	private volatile int notCached;
 
 	public ArtistMenu(Player viewer) {
 		super(ChatColor.BLUE + Lang.MenuTitle.MENU_ARTIST.get(), ArtMap.instance().getMenuHandler().MENU.HELP, 0);
@@ -44,57 +45,53 @@ public class ArtistMenu extends ListMenu implements ChildMenu {
 
 	@Override
 	protected Future<List<Button>> getListItems() {
-		FutureTask<List<Button>> task = new FutureTask<> (()->{
-			List<UUID> artists;
+		List<Button> buttons = new LinkedList<>();
+
+		ArtworkListButton playerButton = createArtistButton(viewer.getUniqueId());
+		for (UUID artist : loadedArtists) {
+			ArtworkListButton button = createArtistButton(artist);
+			if (button != null) {
+				buttons.add(button);
+			}
+		}
+		buttons.sort((Button o1, Button o2) -> ((ArtworkListButton) o1).artistName.toLowerCase()
+				.compareTo(((ArtworkListButton) o2).artistName.toLowerCase()));
+		if (playerButton != null) {
+			buttons.add(0, playerButton);
+		}
+		return CompletableFuture.completedFuture(buttons);
+	}
+
+	@Override
+	public void onMenuOpenEvent(Player viewer) {
+		if (notCached > 1 && !haveWarnedUser) {
+			viewer.sendMessage(Lang.ARTIST_HEADS_LOADING.format(viewer, notCached));
+			haveWarnedUser = true;
+		}
+	}
+
+	@Override
+	protected void preload(Player player) {
+		try {
+			loadedArtists = ArtMap.instance().getArtDatabase().listArtists(this.viewer.getUniqueId());
+			notCached = Math.max(0, loadedArtists.size() - ArtMap.instance().getHeadsCache().getCacheSize());
+		} catch (SQLException e) {
+			loadedArtists = Collections.emptyList();
+			notCached = 0;
+			ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
+		}
+	}
+
+	private ArtworkListButton createArtistButton(UUID artist) {
+		try {
+			return new ArtworkListButton(artist, ArtMap.instance().getHeadsCache().isHeadCached(artist));
+		} catch (HeadFetchException e) {
 			try {
-				artists = ArtMap.instance().getArtDatabase().listArtists(this.viewer.getUniqueId());
-			} catch (SQLException e) {
-				ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-				return new ArrayList<>();
+				return new ArtworkListButton(artist, false);
+			} catch (HeadFetchException ignored) {
+				return null;
 			}
-			List<Button> buttons = new LinkedList<>();
-
-			int notCached = artists.size() - ArtMap.instance().getHeadsCache().getCacheSize();
-			if (notCached > 1 && !haveWarnedUser) {
-				this.viewer.sendMessage(MessageFormat.format(
-						"ArtMap: {0} artist(s) currently not cached you might see some incorrect heads until they are all loaded.", notCached));
-				haveWarnedUser = true;
-			}
-
-			//load the player button first
-			ArtworkListButton playerButton = null;
-			try {
-				playerButton = new ArtworkListButton(viewer.getUniqueId(), true);
-			} catch (HeadFetchException e) {
-				//reload without head data
-				try {
-					playerButton = new ArtworkListButton(viewer.getUniqueId(), false);
-				} catch (HeadFetchException e1) {
-					//this one won't fail
-				}
-			}
-
-			// skip 0 as it is the viewer
-			for (UUID artist : artists) {
-				try {
-					buttons.add(new ArtworkListButton(artist, true));
-				} catch (HeadFetchException e) {
-					//try again with the fetch set to false as it will fail over and over
-					try {
-						buttons.add(new ArtworkListButton(artist, false));
-					} catch (HeadFetchException e1) {
-						// this one won't fail 
-					}
-				}
-			}
-			// sort the list
-			buttons.sort((Button o1, Button o2) -> o1.getItemMeta().getDisplayName().toLowerCase()
-					.compareTo(o2.getItemMeta().getDisplayName().toLowerCase()));
-			buttons.add(0, playerButton); // add viewer first
-			return buttons;
-		});
-		ArtMap.instance().getScheduler().ASYNC.run(task);
-		return task;
+		}
 	}
 
 	public Player getViewer() {

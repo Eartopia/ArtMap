@@ -162,6 +162,7 @@ public class ArtMap extends JavaPlugin implements IArtMap {
 		try {
 			pluginInstance = this;
 			saveDefaultConfig();
+			saveMessageResources();
 			config = new Configuration(this);
 			Lang.load(this, config);
 			reflection = new Reflection();
@@ -189,7 +190,9 @@ public class ArtMap extends JavaPlugin implements IArtMap {
 			menuHandler = new MenuHandler(this);
 			PluginCommand artCommand = getCommand("art");
 			if(artCommand!=null) {
-				artCommand.setExecutor(new CommandHandler());
+				CommandHandler commandHandler = new CommandHandler();
+				artCommand.setExecutor(commandHandler);
+				artCommand.setTabCompleter(commandHandler);
 			} else {
 				getLogger().severe("Failed to bind /art or /artmap! Disabling...");
 				getPluginLoader().disablePlugin(this);
@@ -205,14 +208,28 @@ public class ArtMap extends JavaPlugin implements IArtMap {
 
 	@Override
 	public void onDisable() {
-		previewManager.endAllPreviews();
-		artistHandler.stop();
-		menuHandler.closeAll();
-		eventManager.unregisterAll();
-		database.close();
-//        recipeLoader.unloadRecipes();
+		if (previewManager != null) previewManager.endAllPreviews();
+		if (artistHandler != null) artistHandler.stop();
+		if (menuHandler != null) menuHandler.closeAll();
+		if (eventManager != null) eventManager.unregisterAll();
+		if (database != null) database.close();
+		if (headsCache != null) headsCache.close();
+		if (scheduler != null) scheduler.shutdown();
+		Lang.close(this);
+		if (recipeLoader != null) recipeLoader.unloadRecipes();
+		recipesLoaded = false;
+		recipeLoader = null;
 		reloadConfig();
 		pluginInstance = null;
+	}
+
+	private void saveMessageResources() {
+		for (String locale : new String[] {"en_US", "ko_KR", "ja_JP", "zh_CN", "zh_TW", "vi_VN"}) {
+			File target = new File(getDataFolder(), "messages/" + locale + ".yml");
+			if (!target.exists()) {
+				saveResource("messages/" + locale + ".yml", false);
+			}
+		}
 	}
 
 	private boolean checkIfDatabaseUpgradeNeeded() {

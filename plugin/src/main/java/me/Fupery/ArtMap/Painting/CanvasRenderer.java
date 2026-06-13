@@ -17,10 +17,11 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
     // todo refine producer/consumer pattern
     private final int resolutionFactor;
     private final int axisLength;
-    private final int maxUpdate;
-    private final Map map;
-    private byte[][] pixelBuffer;
-    private ConcurrentLinkedQueue<byte[]> dirtyPixels;
+	private final int maxUpdate;
+	private final Map map;
+	private byte[][] pixelBuffer;
+	private boolean[][] dirtyPixelMask;
+	private ConcurrentLinkedQueue<byte[]> dirtyPixels;
     private AtomicBoolean active;
     private Cursor cursor;
 
@@ -50,22 +51,32 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
         for (int i = 0; i < maxUpdate; i++) {
             byte[] pixel = dirtyPixels.poll();
             if (pixel == null) return;
-            int px = pixel[0] * resolutionFactor;
-            int py = pixel[1] * resolutionFactor;
+			int bufferX = Byte.toUnsignedInt(pixel[0]);
+			int bufferY = Byte.toUnsignedInt(pixel[1]);
+			synchronized (this) {
+				if (dirtyPixelMask != null) {
+					dirtyPixelMask[bufferX][bufferY] = false;
+				}
+			}
+			int px = bufferX * resolutionFactor;
+			int py = bufferY * resolutionFactor;
 
-            for (int x = 0; x < resolutionFactor; x++) {
-                for (int y = 0; y < resolutionFactor; y++) {
-                    canvas.setPixel(px + x, py + y, pixelBuffer[pixel[0]][pixel[1]]);
-                }
-            }
-        }
-    }
+			for (int x = 0; x < resolutionFactor; x++) {
+				for (int y = 0; y < resolutionFactor; y++) {
+					canvas.setPixel(px + x, py + y, pixelBuffer[bufferX][bufferY]);
+				}
+			}
+		}
+	}
 
-    //adds pixel at location
-    public void addPixel(int x, int y, byte colour) {
-        pixelBuffer[x][y] = colour;
-        dirtyPixels.add(new byte[]{((byte) x), ((byte) y)});
-    }
+	//adds pixel at location
+	public synchronized void addPixel(int x, int y, byte colour) {
+		pixelBuffer[x][y] = colour;
+		if (!dirtyPixelMask[x][y]) {
+			dirtyPixelMask[x][y] = true;
+			dirtyPixels.add(new byte[]{((byte) x), ((byte) y)});
+		}
+	}
 
     public byte getPixel(int x, int y) {
         return pixelBuffer[x][y];
@@ -118,8 +129,9 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
     final private void loadMap() {
         byte[] colours = map.readData();
 
-        pixelBuffer = new byte[axisLength][axisLength];
-        dirtyPixels = new ConcurrentLinkedQueue<>();
+		pixelBuffer = new byte[axisLength][axisLength];
+		dirtyPixelMask = new boolean[axisLength][axisLength];
+		dirtyPixels = new ConcurrentLinkedQueue<>();
 
         int px, py;
         for (int x = 0; x < 128; x++) {
@@ -133,11 +145,12 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
         }
     }
 
-    public void stop() {
-        active.set(false);
-        dirtyPixels.clear();
-        cursor = null;
-    }
+	public void stop() {
+		active.set(false);
+		dirtyPixels.clear();
+		dirtyPixelMask = null;
+		cursor = null;
+	}
 
     public Pixel getPixelAt(int x, int y) {
         return new Pixel(this, x, y, getPixel(x, y));

@@ -39,7 +39,7 @@ class PlayerCraftListener implements RegisteredListener {
                     .orElseThrow(()-> new ArtMapException("Artwork not found!"));
             } catch (SQLException | ArtMapException e) {
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-                event.getWhoClicked().sendMessage("Error Retrieving Artwork check logs.");
+                Lang.GENERIC_ERROR.send(event.getWhoClicked());
                 return;
             }
             if (art != null) {
@@ -88,7 +88,7 @@ class PlayerCraftListener implements RegisteredListener {
                     .orElseThrow(()-> new ArtMapException("Artwork not found!"));
             } catch (SQLException | ArtMapException e) {
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-                event.getWhoClicked().sendMessage("Error Retrieving Artwork check logs.");
+                Lang.GENERIC_ERROR.send(event.getWhoClicked());
                 return; 
             }
             if (art != null) {
@@ -124,5 +124,6 @@ class PlayerCraftListener implements RegisteredListener {
 	@Override
     public void unregister() {
         CraftItemEvent.getHandlerList().unregister(this);
+        InventoryClickEvent.getHandlerList().unregister(this);
     }
 }

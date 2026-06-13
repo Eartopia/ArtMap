@@ -2,6 +2,7 @@ package me.Fupery.ArtMap.Utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.bukkit.Material;
@@ -19,9 +20,12 @@ public class ItemUtils {
     }
 
     public static void giveItem(Player player, ItemStack item) {
-        ItemStack leftOver = player.getInventory().addItem(item).get(0);
-        if (leftOver != null && leftOver.getAmount() > 0)
-            player.getWorld().dropItemNaturally(player.getLocation(), leftOver);
+        Map<Integer, ItemStack> leftovers = player.getInventory().addItem(item);
+        for (ItemStack leftOver : leftovers.values()) {
+            if (leftOver != null && leftOver.getAmount() > 0) {
+                player.getWorld().dropItemNaturally(player.getLocation(), leftOver);
+            }
+        }
     }
 
     public static boolean hasKey(ItemStack itemStack, String key) {

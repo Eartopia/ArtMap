@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.Command.ReturnMessage;
 import me.Fupery.ArtMap.api.Config.Lang;
 import me.Fupery.ArtMap.api.Exception.ArtMapException;
 import me.Fupery.ArtMap.api.Exception.DuplicateArtworkException;
@@ -22,6 +23,7 @@ import me.Fupery.ArtMap.api.Exception.PermissionException;
 import me.Fupery.ArtMap.Easel.Canvas;
 import me.Fupery.ArtMap.Easel.Easel;
 import me.Fupery.ArtMap.Easel.EaselEffect;
+import me.Fupery.ArtMap.IO.Database.Database.SaveResult;
 import me.Fupery.ArtMap.IO.MapArt;
 import me.Fupery.ArtMap.IO.TitleFilter;
 import me.Fupery.ArtMap.IO.Database.Map;
@@ -84,43 +86,105 @@ public class ArtistHandler implements IArtistHandler {
 
 		// handle click with paint brush in main hand causes save
 		if (sender.isInsideVehicle() && ArtMap.instance().getArtistHandler().containsPlayer(sender)) {
-			ArtMap.instance().getScheduler().SYNC.run(() -> {
+			ArtMap.instance().getScheduler().runEntity(sender, () -> {
 				AnvilGUI.Builder builder = new AnvilGUI.Builder();
-				builder.plugin(ArtMap.instance()).text("Title?").onClick((slot, snapshot) -> {
+				builder.plugin(ArtMap.instance()).text(Lang.TITLE_QUESTION.get()).onClick((slot, snapshot) -> {
 					//ignore anything that isnt the output slot
 					if(slot != AnvilGUI.Slot.OUTPUT) {
 						return Collections.emptyList();
-					}
-					String title = snapshot.getText();
-					TitleFilter filter = new TitleFilter(Lang.Filter.ILLEGAL_EXPRESSIONS.get());
-					if (title == null || !filter.check(title)) {
-						sender.sendMessage(Lang.BAD_TITLE.get());
+						}
+						String title = snapshot.getText();
+						TitleFilter filter = new TitleFilter(Lang.Filter.ILLEGAL_EXPRESSIONS.get());
+						if (title == null || !filter.check(title)) {
+							Lang.BAD_TITLE.send(sender);
+							return Arrays.asList(AnvilGUI.ResponseAction.close());
+						}
+						ArtMap.instance().getScheduler().runEntity(sender, () -> saveArtworkSnapshot(sender, session, title));
 						return Arrays.asList(AnvilGUI.ResponseAction.close());
-					}
-					Easel easel = session.getEasel();
-					ArtMap.instance().getScheduler().SYNC.run(() -> {
-						try {
-							Canvas canvas = Canvas.getCanvas(easel.getItem()).orElseThrow(()-> new ArtMapException("Failed to retrieve canvas!"));
-							MapArt art1 = ArtMap.instance().getArtDatabase().saveArtwork(canvas, title, sender);
-							ArtMap.instance().getArtistHandler().removePlayer(sender);
-							easel.setItem(new ItemStack(Material.AIR));
-							ItemUtils.giveItem(sender, art1.getMapItem());
-							sender.sendMessage(String.format(Lang.PREFIX + Lang.SAVE_SUCCESS.get(), title));
-							easel.playEffect(EaselEffect.SAVE_ARTWORK);
-						} catch (DuplicateArtworkException | PermissionException e) {
-							sender.sendMessage(e.getMessage());
-						} catch (SQLException | IOException | NoSuchFieldException | IllegalAccessException | ArtMapException sqe) {
-							sender.sendMessage(String.format(Lang.PREFIX + Lang.SAVE_FAILURE.get(), title));
-							ArtMap.instance().getLogger().log(Level.SEVERE, "Error saving artwork!", sqe);
-						} 
 					});
-					return Arrays.asList(AnvilGUI.ResponseAction.close());
-				});
 				builder.open(sender);
 			});
 			return true;
 		}
 		return false;
+	}
+
+	private void saveArtworkSnapshot(Player sender, ArtSession session, String title) {
+		Easel easel = session.getEasel();
+		try {
+			Canvas canvas = Canvas.getCanvas(easel.getItem()).orElseThrow(()-> new ArtMapException("Failed to retrieve canvas!"));
+			int mapId = canvas.getMapId();
+			Integer originalId = canvas instanceof Canvas.CanvasCopy
+					? ((Canvas.CanvasCopy) canvas).getOriginalId()
+					: null;
+			byte[] mapData = ArtMap.instance().getReflection().getMap(ArtMap.getMap(mapId));
+			boolean adminAllowed = sender.isOp() || sender.hasPermission("artmap.admin");
+			UUID playerId = sender.getUniqueId();
+			String playerName = sender.getName();
+				ArtMap.instance().getScheduler().ASYNC.run(() -> {
+					try {
+						SaveResult result = ArtMap.instance().getArtDatabase().saveArtworkSnapshot(mapId, originalId, title,
+								playerId, playerName, adminAllowed, mapData);
+						finishSavedArtwork(sender, playerId, session, easel, title, mapData, result);
+					} catch (DuplicateArtworkException | PermissionException e) {
+						ReturnMessage.send(sender, e.getMessage());
+					} catch (Exception e) {
+						Lang.SAVE_FAILURE.send(sender, title);
+						ArtMap.instance().getLogger().log(Level.SEVERE, "Error saving artwork!", e);
+					}
+				});
+			} catch (Exception e) {
+				Lang.SAVE_FAILURE.send(sender, title);
+				ArtMap.instance().getLogger().log(Level.SEVERE, "Error preparing artwork save!", e);
+			}
+		}
+
+	public void finishSavedArtwork(Player sender, UUID playerId, ArtSession session, Easel easel, String title, byte[] mapData,
+			SaveResult result) {
+		if (sender == null || playerId == null || easel == null || result == null) {
+			return;
+		}
+		ArtMap.instance().getScheduler().runRegion(easel.getLocation(), () ->
+				finishSavedArtworkOnEaselRegion(sender, playerId, session, easel, title, mapData, result));
+	}
+
+	private void finishSavedArtworkOnEaselRegion(Player sender, UUID playerId, ArtSession session, Easel easel, String title,
+			byte[] mapData, SaveResult result) {
+		try {
+			if (result.isUpdatedExisting()) {
+				new Map(result.getLiveMapId()).setMap(mapData, true);
+			}
+			ArtSession activeSession = session != null ? session : artists.get(playerId);
+			if (activeSession != null && activeSession.isActive()) {
+				artists.remove(playerId, activeSession);
+				activeSession.finishSavedArtworkOnEasel();
+			} else {
+				artists.remove(playerId);
+				easel.removeUser();
+			}
+			easel.setItem(new ItemStack(Material.AIR));
+			easel.playEffect(EaselEffect.SAVE_ARTWORK);
+			ArtSession completedSession = activeSession;
+			ArtMap.instance().getScheduler().runEntity(sender, () ->
+					finishSavedArtworkForPlayer(sender, completedSession, title, result));
+		} catch (Exception e) {
+			Lang.SAVE_FAILURE.send(sender, title);
+			ArtMap.instance().getLogger().log(Level.SEVERE, "Error finalizing artwork save!", e);
+		}
+	}
+
+	private void finishSavedArtworkForPlayer(Player sender, ArtSession session, String title, SaveResult result) {
+		try {
+			if (session != null) {
+				session.finishSavedArtworkForPlayer(sender);
+			}
+			ArtMap.instance().getProtocolManager().getPacketReceiver().uninjectPlayer(sender);
+			ItemUtils.giveItem(sender, result.getArtwork().getMapItem());
+			Lang.SAVE_SUCCESS.send(sender, title);
+		} catch (Exception e) {
+			Lang.SAVE_FAILURE.send(sender, title);
+			ArtMap.instance().getLogger().log(Level.SEVERE, "Error finalizing artwork save for player!", e);
+		}
 	}
 
 	public void addPlayer(final Player player, Easel easel, Map map, int yawOffset)
@@ -176,7 +240,10 @@ public class ArtistHandler implements IArtistHandler {
 	private void clearPlayers() {
 		for (UUID uuid : artists.keySet()) {
 			try {
-				removePlayer(Bukkit.getPlayer(uuid));
+				Player player = Bukkit.getPlayer(uuid);
+				if (player != null) {
+					removePlayer(player);
+				}
 			} catch (SQLException | IOException e) {
 				ArtMap.instance().getLogger().log(Level.SEVERE,"Error clearing players art session!",e);
 			}

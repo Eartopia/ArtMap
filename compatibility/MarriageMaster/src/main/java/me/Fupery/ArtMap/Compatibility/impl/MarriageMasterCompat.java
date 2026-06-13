@@ -7,7 +7,7 @@ import org.bukkit.event.EventHandler;
 import at.pcgamingfreaks.MarriageMaster.Bukkit.API.Events.GiftEvent;
 import me.Fupery.ArtMap.api.IArtMap;
 import me.Fupery.ArtMap.api.Compatability.EventListener;
-import net.md_5.bungee.api.ChatColor;
+import me.Fupery.ArtMap.api.Config.Lang;
 
 public class MarriageMasterCompat implements EventListener {
     private boolean loaded = false;
@@ -29,14 +29,14 @@ public class MarriageMasterCompat implements EventListener {
                 if(artmap.getArtistHandler().containsPlayer(partner1.getPlayer()) 
                     && artmap.getArtistHandler().getCurrentSession(partner1.getPlayer()).isInArtKit()) {
                         event.setCancelled(true);
-                        partner1.getPlayer().sendMessage(ChatColor.RED+" You cannot send gifts while using the Artkit!");
+                        Lang.NO_PERM.send(partner1.getPlayer());
                 }
             }
             if(partner2.isOnline()) {
                 if(artmap.getArtistHandler().containsPlayer(partner2.getPlayer()) 
                     && artmap.getArtistHandler().getCurrentSession(partner2.getPlayer()).isInArtKit()) {
                         event.setCancelled(true);
-                        partner2.getPlayer().sendMessage(ChatColor.RED+" You cannot send gifts while using the Artkit!");
+                        Lang.NO_PERM.send(partner2.getPlayer());
                 }
             }
         } catch (Exception e) {

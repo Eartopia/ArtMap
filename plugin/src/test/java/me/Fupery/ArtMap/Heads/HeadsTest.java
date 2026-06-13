@@ -3,7 +3,6 @@ package me.Fupery.ArtMap.Heads;
 import java.io.File;
 import java.util.UUID;
 
-import org.apache.commons.lang.ObjectUtils.Null;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.junit.Assert;
@@ -32,7 +31,7 @@ public class HeadsTest {
         mockArtMap = mocks.getArtmapMock();
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test(expected = HeadFetchException.class)
     public void retrieveHead() throws HeadFetchException {
         HeadsCache cache = new HeadsCache(mockArtMap, false);
         ItemStack head = cache.getHead(UUID.fromString("5dcadcf6-7070-42ab-aaf3-b60a120a6bcf"));

@@ -11,7 +11,9 @@ import java.util.logging.Level;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.spigotmc.event.entity.EntityDismountEvent;
+import org.bukkit.event.entity.EntityDismountEvent;
+
+import me.Fupery.ArtMap.api.Config.Lang;
 
 public class PlayerDismountListener implements RegisteredListener {
 
@@ -33,7 +35,7 @@ public class PlayerDismountListener implements RegisteredListener {
                 ArtMap.instance().getArtistHandler().removePlayer(player);
             } catch (SQLException | IOException e) {
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
-                player.sendMessage("Error Saving Artwork check logs.");
+                Lang.GENERIC_ERROR.send(player);
             }
         }
     }

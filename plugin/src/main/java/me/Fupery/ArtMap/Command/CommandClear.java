@@ -15,7 +15,7 @@ import me.Fupery.ArtMap.api.Config.Lang;
 class CommandClear extends AsyncCommand {
 
     CommandClear() {
-        super("artmap.artist", "/art clear", false);
+        super("artmap.artist", "/art clear", false, true);
     }
 
     @Override
@@ -40,7 +40,7 @@ class CommandClear extends AsyncCommand {
                 session.clearMap();
                 session.persistMap(true);
             } catch (NoSuchFieldException | IllegalAccessException | SQLException | IOException e) {
-                sender.sendMessage("Failure breaking the easel! Check the server logs.");
+                Lang.GENERIC_ERROR.send(sender);
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Failure breaking easel!", e);
             }
         });

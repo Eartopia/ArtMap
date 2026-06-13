@@ -10,7 +10,11 @@ public class ShadingDye extends ArtDye {
     private final boolean darken;
 
     public ShadingDye(String localizedName, String englishName, boolean darken, ChatColor chatColour, Material material) {
-        super(localizedName, englishName, chatColour, material);
+        this(localizedName, englishName, darken, chatColour, material, (Material[]) null);
+    }
+
+    public ShadingDye(String localizedName, String englishName, boolean darken, ChatColor chatColour, Material material, Material... aliases) {
+        super(localizedName, englishName, chatColour, material, aliases);
         this.darken = darken;
     }
 

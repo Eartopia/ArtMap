@@ -25,7 +25,6 @@ public enum EaselPart {
 			true), MARKER(ARMOR_STAND, SEAT.modifier, 0, true);
 
 	public static final String ARBITRARY_SIGN_ID = "*{=}*";
-	public static final String EASEL_ID = Lang.RECIPE_EASEL_NAME.get();
 
 	final EntityType entityType;
 	final double modifier;
@@ -116,7 +115,7 @@ public enum EaselPart {
 					ArmorStand stand = (ArmorStand) entity;
 					stand.setBasePlate(false);
 					stand.setCustomNameVisible(false);
-					stand.setCustomName(EASEL_ID);
+					stand.setCustomName(Lang.RECIPE_EASEL_NAME.get());
 					stand.setGravity(false);
 					stand.setRemoveWhenFarAway(false);
 					stand.setArms(false);

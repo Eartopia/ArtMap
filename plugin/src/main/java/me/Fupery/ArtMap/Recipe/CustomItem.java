@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Map.Entry;
 
-import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -159,9 +159,7 @@ public class CustomItem {
 
     @Override
     public int hashCode() {
-        HashCodeBuilder builder = new HashCodeBuilder(14, 293);
-        builder.append(key);
-        return builder.toHashCode();
+        return Objects.hash(key);
     }
 
     @Override
