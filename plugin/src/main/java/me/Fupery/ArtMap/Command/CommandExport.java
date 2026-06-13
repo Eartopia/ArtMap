@@ -38,14 +38,13 @@ public class CommandExport extends AsyncCommand {
     @Override
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         if (!sender.hasPermission("artmap.admin")) {
-            msg.message = Lang.NO_PERM.get();
+            msg.set(Lang.NO_PERM);
             return;
         }
 
         // args[0] is export
         if (args.length < 3) {
-            // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.set(Lang.EXPORT_USAGE);
             return;
         }
 
@@ -59,7 +58,7 @@ public class CommandExport extends AsyncCommand {
                         artToExport.addAll(ArtMap.instance().getArtDatabase().listMapArt(artist));
                     }
                 } catch (SQLException e2) {
-                    msg.message = Lang.GENERIC_ERROR.get();
+                    msg.set(Lang.GENERIC_ERROR);
                     ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e2);
                     return;
                 }
@@ -68,8 +67,7 @@ public class CommandExport extends AsyncCommand {
                 break;
             case "-artist":
                 if (args.length < 4) {
-                    // TODO: need usage
-                    msg.message = Lang.COMMAND_EXPORT.get();
+                    msg.set(Lang.EXPORT_USAGE);
                     return;
                 }
                 List<MapArt> arts;
@@ -82,13 +80,13 @@ public class CommandExport extends AsyncCommand {
                         Player p = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[2]));
                         if(p==null) {
 	                            if(sender != null) {
-	                                ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[2]));
+	                                ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND, args[2]);
 	                                return;
 	                            }
                         }
                         arts = ArtMap.instance().getArtDatabase().listMapArt(p.getUniqueId());
                     } catch (SQLException e) {
-                        msg.message = Lang.GENERIC_ERROR.get();
+                        msg.set(Lang.GENERIC_ERROR);
                         ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
                         return;
                     }
@@ -97,21 +95,20 @@ public class CommandExport extends AsyncCommand {
                     artToExport.addAll(arts);
                     exportFilename = args[3];
                 } else {
-                    msg.message = Lang.NO_ARTWORKS.format(sender, args[2]);
+                    msg.set(Lang.NO_ARTWORKS, args[2]);
                     return;
                 }
                 break;
             case "-title":
                 if (args.length < 4) {
-                    // TODO: need usage
-                    msg.message = Lang.COMMAND_EXPORT.get();
+                    msg.set(Lang.EXPORT_USAGE);
                     return;
                 }
                 Optional<MapArt> art;
                 try {
                     art = ArtMap.instance().getArtDatabase().getArtwork(args[2]);
                 } catch (SQLException e1) {
-                    msg.message = Lang.GENERIC_ERROR.get();
+                    msg.set(Lang.GENERIC_ERROR);
                     ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e1);
                     return;
                 }
@@ -119,33 +116,32 @@ public class CommandExport extends AsyncCommand {
                     artToExport.add(art.get());
                     exportFilename = args[3];
                 } else {
-                    msg.message = Lang.MAP_NOT_FOUND.format(sender, args[2]);
+                    msg.set(Lang.MAP_NOT_FOUND, args[2]);
                     return;
                 }
                 break;
             default:
-                // TODO: need usage
-                msg.message = Lang.COMMAND_EXPORT.get();
+                msg.set(Lang.EXPORT_USAGE);
         }
 
         if (artToExport.isEmpty()) {
             Lang.NO_ARTWORKS.send(sender);
             return;
         }
-        ReturnMessage.send(sender, Lang.EXPORT_START.format(sender, artToExport.size()));
+        ReturnMessage.send(sender, Lang.EXPORT_START, artToExport.size());
         List<ArtworkExport> exports = new LinkedList<>();
         for (MapArt artwork : artToExport) {
             CompressedMap map = null;
             try {
                 map = ArtMap.instance().getArtDatabase().getArtworkCompressedMap(artwork.getMapId()).orElse(null);
             } catch (SQLException e) {
-                msg.message = Lang.GENERIC_ERROR.get();
+                msg.set(Lang.GENERIC_ERROR);
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Database error!", e);
             }
             if (map != null) {
                 exports.add(new ArtworkExport(artwork, map));
             } else {
-                ReturnMessage.send(sender, Lang.EXPORT_MISSING_MAP.format(sender, artwork));
+                ReturnMessage.send(sender, Lang.EXPORT_MISSING_MAP, artwork);
             }
         }
         if(!exportFilename.endsWith(".json")) {
@@ -153,7 +149,7 @@ public class CommandExport extends AsyncCommand {
         }
         File exportFile = new File(ArtMap.instance().getDataFolder(), exportFilename);
         if (exportFile.exists()) {
-            ReturnMessage.send(sender, Lang.EXPORT_EXISTS.get(sender));
+            ReturnMessage.send(sender, Lang.EXPORT_EXISTS);
             return;
         }
         try (FileWriter writer = new FileWriter(exportFile);) {
@@ -162,7 +158,7 @@ public class CommandExport extends AsyncCommand {
             }.getType();
             gson.toJson(exports, collectionType, writer);
             writer.flush();
-            ReturnMessage.send(sender, Lang.EXPORT_COMPLETE.format(sender, exports.size()));
+            ReturnMessage.send(sender, Lang.EXPORT_COMPLETE, exports.size());
         } catch (IOException e) {
             Lang.GENERIC_ERROR.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure writing export!", e);

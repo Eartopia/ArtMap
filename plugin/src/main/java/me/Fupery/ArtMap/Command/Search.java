@@ -22,6 +22,7 @@ import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 
 public class Search extends AsyncCommand {
+    private static final int MAX_RENDERED_RESULTS = 200;
 
     Search() {
         super(null, "/art search [--player <playername> | --mine] <searchterm>", false);
@@ -31,7 +32,7 @@ public class Search extends AsyncCommand {
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         // args[0] is search
         if (args.length < 2) {
-            msg.message = Lang.SEARCH_USAGE.get(sender);
+            msg.set(Lang.SEARCH_USAGE);
             return;
         }
         Player pSender = (Player) sender;
@@ -57,13 +58,13 @@ public class Search extends AsyncCommand {
             playerId = senderId;
         } else if("--player".equals(args[1].trim())) {
             if (args.length < 3) {
-                ReturnMessage.send(pSender, Lang.SEARCH_USAGE.get(pSender));
+                ReturnMessage.send(pSender, Lang.SEARCH_USAGE);
                 return;
             }
             playerName = args[2].trim();
             Optional<UUID> optPlayerId = ArtMap.instance().getHeadsCache().getPlayerUUID(playerName);
             if(!optPlayerId.isPresent()) {
-                ReturnMessage.send(pSender, Lang.PLAYER_NOT_FOUND.format(pSender, playerName));
+                ReturnMessage.send(pSender, Lang.PLAYER_NOT_FOUND, playerName);
                 return;
             } else {
                 playerId = optPlayerId.get();
@@ -80,29 +81,50 @@ public class Search extends AsyncCommand {
         try {
             art = ArtMap.instance().getArtDatabase().searchArtworks(searchTerm,playerId);
         } catch (SQLException e) {
-            ReturnMessage.send(pSender, Lang.GENERIC_ERROR.get(pSender));
+            Lang.GENERIC_ERROR.send(pSender);
             ArtMap.instance().getLogger().log(Level.SEVERE,"SQL Exception on search.",e);
             return;
         }
 
-        List<TextComponent> text = new ArrayList<>();
-
+        List<String> artists = new ArrayList<>();
         if(!mine && playerName == null) {
-            List<String> artists = ArtMap.instance().getArtDatabase().searchArtists(searchTerm);
-            text.add(new TextComponent(Lang.SEARCH_ARTISTS.get(pSender) + ": " + artists.size()));
+            artists = ArtMap.instance().getArtDatabase().searchArtists(searchTerm);
+        }
+        SearchResult result = new SearchResult(artists, art, mine, playerName);
+        ArtMap.instance().getScheduler().runEntity(pSender,
+                () -> sendSearchResult(pSender, result, senderId, senderName, admin));
+    }
+
+    private void sendSearchResult(Player pSender, SearchResult result, UUID senderId, String senderName, boolean admin) {
+        List<TextComponent> text = new ArrayList<>();
+        int renderedResults = 0;
+
+        if(!result.mine && result.playerName == null) {
+            text.add(new TextComponent(Lang.SEARCH_ARTISTS.get(pSender) + ": " + result.artists.size()));
             //clickable links for each artist
-            for(String artist : artists) {
+            for(String artist : result.artists) {
+                if (renderedResults >= MAX_RENDERED_RESULTS) {
+                    break;
+                }
                 text.add(this.clickableArtist(pSender, artist));
+                renderedResults++;
             }
         }
-        text.add(new TextComponent(Lang.SEARCH_ARTWORKS.get(pSender) + ": " + art.size()));
+        text.add(new TextComponent(Lang.SEARCH_ARTWORKS.get(pSender) + ": " + result.artworks.size()));
         //clickable links for each artwork
-        for(MapArt artwork : art) {
+        for(MapArt artwork : result.artworks) {
+            if (renderedResults >= MAX_RENDERED_RESULTS) {
+                break;
+            }
             text.add(this.clickableArtwork(pSender, artwork, senderName, admin));
+            renderedResults++;
+        }
+        if (result.artists.size() + result.artworks.size() > renderedResults) {
+            text.add(new TextComponent(Lang.SEARCH_TRUNCATED.format(pSender, MAX_RENDERED_RESULTS)));
         }
 
         TextPagination pages = new TextPagination(text.toArray(new TextComponent[text.size()]), Lang.SEARCH_TITLE.get(pSender), senderId);
-        ArtMap.instance().getScheduler().runEntity(pSender, () -> Page.startPagination(pSender, pages));
+        Page.startPagination(pSender, pages);
     }
 
     private TextComponent clickableArtist(Player viewer, String artist) {
@@ -140,6 +162,20 @@ public class Search extends AsyncCommand {
             text.addExtra(giveButton);
         }
         return text;
+    }
+
+    private static final class SearchResult {
+        private final List<String> artists;
+        private final List<MapArt> artworks;
+        private final boolean mine;
+        private final String playerName;
+
+        private SearchResult(List<String> artists, List<MapArt> artworks, boolean mine, String playerName) {
+            this.artists = artists;
+            this.artworks = artworks;
+            this.mine = mine;
+            this.playerName = playerName;
+        }
     }
 
 }

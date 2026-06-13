@@ -53,10 +53,12 @@ public abstract class CacheableMenu implements MenuTemplate {
         ArtMap.instance().getScheduler().ASYNC.run(() -> {
             preload(player);
             ArtMap.instance().getScheduler().runEntity(player, () -> {
-                loadButtons(inventory);
-                player.openInventory(inventory);
-                onMenuOpenEvent(player);
-                this.open = true;
+                Lang.withSender(player, () -> {
+                    loadButtons(inventory);
+                    player.openInventory(inventory);
+                    onMenuOpenEvent(player);
+                    this.open = true;
+                });
             });
 	        });
         return inventory;
@@ -67,23 +69,29 @@ public abstract class CacheableMenu implements MenuTemplate {
         ArtMap.instance().getScheduler().ASYNC.run(() -> {
             preload(player);
             ArtMap.instance().getScheduler().runEntity(player, () -> {
-                loadButtons(inventory);
-                player.updateInventory();
-                onMenuRefreshEvent(player);
+                Lang.withSender(player, () -> {
+                    loadButtons(inventory);
+                    player.updateInventory();
+                    onMenuRefreshEvent(player);
+                });
             });
         });
     }
 
     void click(Player player, int slot, ClickType clickType) {
-        if (slot >= 0 && slot < buttons.length && buttons[slot] != null)
-            buttons[slot].onClick(player, clickType);
-        onMenuClickEvent(player, slot, clickType);
+        Lang.withSender(player, () -> {
+            if (slot >= 0 && slot < buttons.length && buttons[slot] != null)
+                buttons[slot].onClick(player, clickType);
+            onMenuClickEvent(player, slot, clickType);
+        });
     }
 
     void close(Player player, MenuCloseReason reason) {
-        if (reason.shouldCloseInventory()) player.closeInventory();
-        onMenuCloseEvent(player, reason);
-        this.open = false;
+        Lang.withSender(player, () -> {
+            if (reason.shouldCloseInventory()) player.closeInventory();
+            onMenuCloseEvent(player, reason);
+            this.open = false;
+        });
     }
 
     boolean isOpen() {

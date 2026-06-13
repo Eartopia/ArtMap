@@ -1,13 +1,14 @@
 package me.Fupery.ArtMap.Command;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.api.Config.Lang;
 import me.Fupery.ArtMap.Menu.API.TextPagination;
 
@@ -16,7 +17,7 @@ import me.Fupery.ArtMap.Menu.API.TextPagination;
  */
 public class Page extends AsyncCommand {
 
-    private static Map<UUID,TextPagination> pageMap = new HashMap<>();
+    private static final Map<UUID,TextPagination> pageMap = new ConcurrentHashMap<>();
 
     Page() {
         //artmap page <playerid> <page>
@@ -32,7 +33,7 @@ public class Page extends AsyncCommand {
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         // args[0] is export
         if (args.length < 3) {
-            msg.message = Lang.PAGE_SYNTAX_INVALID.get(sender);
+            msg.set(Lang.PAGE_SYNTAX_INVALID);
             return;
         }
 
@@ -42,22 +43,23 @@ public class Page extends AsyncCommand {
             playerId = UUID.fromString(args[1]);
             pageNum = Integer.parseInt(args[2]);
         } catch(Exception e) {
-            msg.message = Lang.PAGE_FORMAT_INVALID.get(sender);
+            msg.set(Lang.PAGE_FORMAT_INVALID);
             return;
         }
 
         Player player = Bukkit.getPlayer(playerId);
         if(player == null) {
-            msg.message = Lang.PAGE_PLAYER_NOT_FOUND.get(sender);
+            msg.set(Lang.PAGE_PLAYER_NOT_FOUND);
             return;
         }
 
         TextPagination pages = pageMap.get(playerId);
         if(pages == null) {
-            msg.message = Lang.PAGE_EXPIRED.get(sender);
+            msg.set(Lang.PAGE_EXPIRED);
             return;
         }
-        pages.sendPlayerPage(player, pageNum);
+        int requestedPage = pageNum;
+        ArtMap.instance().getScheduler().runEntity(player, () -> pages.sendPlayerPage(player, requestedPage));
     }
 
 }

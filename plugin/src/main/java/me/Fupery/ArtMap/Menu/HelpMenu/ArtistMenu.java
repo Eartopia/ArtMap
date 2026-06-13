@@ -65,7 +65,7 @@ public class ArtistMenu extends ListMenu implements ChildMenu {
 	@Override
 	public void onMenuOpenEvent(Player viewer) {
 		if (notCached > 1 && !haveWarnedUser) {
-			viewer.sendMessage(Lang.ARTIST_HEADS_LOADING.format(viewer, notCached));
+			Lang.ARTIST_HEADS_LOADING.send(viewer, notCached);
 			haveWarnedUser = true;
 		}
 	}
@@ -118,15 +118,15 @@ public class ArtistMenu extends ListMenu implements ChildMenu {
 				meta = (SkullMeta) ArtMap.instance().getHeadsCache().getHead(artist).getItemMeta();
 				this.artistName = meta.getDisplayName();
 			}
-			meta.setLore(Collections.singletonList(HelpMenu.CLICK));
+			meta.setLore(Collections.singletonList(HelpMenu.click()));
 			setItemMeta(meta.clone());
 		}
 
 		@Override
-		public void onClick(Player player, ClickType clickType) {
-			SoundCompat.UI_BUTTON_CLICK.play(player);
-			ArtMap.instance().getMenuHandler().openMenu(player,
-			        new ArtistArtworksMenu(getMenu(), this.artist, this.artistName, player.hasPermission("artmap.admin"), 0));
+			public void onClick(Player player, ClickType clickType) {
+				SoundCompat.UI_BUTTON_CLICK.play(player);
+				ArtMap.instance().getMenuHandler().openMenu(player,
+				        new ArtistArtworksMenu(getMenu(), this.artist, this.artistName, player.hasPermission("artmap.admin"), 0, player));
+			}
 		}
 	}
-}

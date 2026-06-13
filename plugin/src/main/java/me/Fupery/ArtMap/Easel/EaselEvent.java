@@ -135,12 +135,6 @@ public final class EaselEvent {
 			return;
 
 		case SHIFT_RIGHT_CLICK:
-			/*
-			if (easel.hasItem()) {
-				this.player.sendMessage(Lang.SAVE_ARTWORK.get());
-				this.player.sendMessage(Lang.SAVE_ARTWORK_2.get());
-				return;
-			}*/
 			easel.breakEasel();
 		}
 	}

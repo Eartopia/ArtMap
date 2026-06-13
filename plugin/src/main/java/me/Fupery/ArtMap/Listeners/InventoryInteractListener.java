@@ -12,6 +12,7 @@ import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.Painting.ArtSession;
 import me.Fupery.ArtMap.Recipe.ArtItem;
 import me.Fupery.ArtMap.Utils.ItemUtils;
 
@@ -88,11 +89,11 @@ class InventoryInteractListener implements RegisteredListener {
 
 	private void checkArtKitPagination(Player player, ItemStack itemStack, Cancellable event) {
 		if (ArtMap.instance().getArtistHandler().containsPlayer(player)) {
-			if (ItemUtils.hasKey(itemStack, "Artkit:Next")) {
+			if (hasArtKitKey(itemStack, ArtSession.ARTKIT_NEXT_KEY, ArtSession.LEGACY_ARTKIT_NEXT_KEY)) {
 				event.setCancelled(true);
 				ArtMap.instance().getArtistHandler().getCurrentSession(player).nextKitPage(player);
 			}
-			if (ItemUtils.hasKey(itemStack, "Artkit:Back")) {
+			if (hasArtKitKey(itemStack, ArtSession.ARTKIT_BACK_KEY, ArtSession.LEGACY_ARTKIT_BACK_KEY)) {
 				event.setCancelled(true);
 				ArtMap.instance().getArtistHandler().getCurrentSession(player).prevKitPage(player);
 			}
@@ -101,13 +102,18 @@ class InventoryInteractListener implements RegisteredListener {
 
     private boolean isKitDrop(Player player, ItemStack itemStack) {
         if (ArtMap.instance().getArtistHandler().containsPlayer(player)) {
-			if (ItemUtils.hasKey(itemStack, ArtItem.KIT_KEY) || ItemUtils.hasKey(itemStack, "Artkit:Next")
-					|| ItemUtils.hasKey(itemStack, "Artkit:Back")) {
+			if (ItemUtils.hasKey(itemStack, ArtItem.KIT_KEY)
+					|| hasArtKitKey(itemStack, ArtSession.ARTKIT_NEXT_KEY, ArtSession.LEGACY_ARTKIT_NEXT_KEY)
+					|| hasArtKitKey(itemStack, ArtSession.ARTKIT_BACK_KEY, ArtSession.LEGACY_ARTKIT_BACK_KEY)) {
 				return true;
 			}
         }
         return false;
     }
+
+	private boolean hasArtKitKey(ItemStack itemStack, String key, String legacyKey) {
+		return ItemUtils.hasKey(itemStack, key) || ItemUtils.hasKey(itemStack, legacyKey);
+	}
 
     @Override
     public void unregister() {

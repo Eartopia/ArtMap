@@ -1,6 +1,7 @@
 package me.Fupery.ArtMap.Menu.Handler;
 
 import me.Fupery.ArtMap.Menu.Event.MenuFactory;
+import me.Fupery.ArtMap.api.Config.Lang;
 import org.bukkit.entity.Player;
 
 public class DynamicMenuFactory implements MenuFactory {
@@ -12,7 +13,7 @@ public class DynamicMenuFactory implements MenuFactory {
 
     @Override
     public CacheableMenu get(Player viewer) {
-        return generator.get(viewer);
+        return Lang.withSender(viewer, () -> generator.get(viewer));
     }
 
     interface MenuGenerator {

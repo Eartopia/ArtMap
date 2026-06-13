@@ -102,7 +102,7 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
 			@Override
 			public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
 				if (args.length < 3) {
-					msg.message = Lang.style(this.usage);
+					msg.set(Lang.GIVE_USAGE);
 					return;
 				}
 					Player player = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[1]));
@@ -120,12 +120,12 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
 							int id = Integer.parseInt(strings[1]);
 								try {
 									if(!ArtMap.instance().getArtDatabase().containsUnsavedArtwork(id)) {
-										ReturnMessage.send(sender, Lang.GIVE_UNSAVED_NOT_FOUND.get(sender));
+										ReturnMessage.send(sender, Lang.GIVE_UNSAVED_NOT_FOUND);
 										return;
 									}
 									item = ArtMap.instance().getScheduler().callSync(() -> new ArtItem.InProgressArtworkItem(id, player.getName()).toItemStack());
 								} catch( Exception e) {
-									ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
+									ReturnMessage.send(sender, Lang.GENERIC_ERROR);
 									ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
 								}
 						}
@@ -133,22 +133,22 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
 						String[] strings = args[2].split(":");
 						if (strings.length > 1) {
 							String title = strings[1];
-							try {
+								try {
 									Optional<MapArt> art = ArtMap.instance().getArtDatabase().getArtwork(title);
 									if (!art.isPresent()) {
-										ReturnMessage.send(sender, Lang.MAP_NOT_FOUND.format(sender, title));
+										ReturnMessage.send(sender, Lang.MAP_NOT_FOUND, title);
 										return;
 									}
 									MapArt artwork = art.get();
 									item = ArtMap.instance().getScheduler().callSync(artwork::getMapItem);
 								} catch( Exception e) {
-									ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
+									ReturnMessage.send(sender, Lang.GENERIC_ERROR);
 									ArtMap.instance().getLogger().log(Level.SEVERE, "Error retrieving art!", e);
 								}
 						}
 					}
 					if (item == null) {
-						ReturnMessage.send(sender, Lang.style(this.usage));
+						ReturnMessage.send(sender, Lang.GIVE_USAGE);
 						return;
 					}
 					if (args.length > 3) {
@@ -156,7 +156,7 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
 						try {
 							amount = Integer.parseInt(args[3]);
 						} catch (NumberFormatException exception) {
-							ReturnMessage.send(sender, Lang.style(this.usage));
+							ReturnMessage.send(sender, Lang.GIVE_USAGE);
 							return;
 						}
 						if (amount > 1) {
@@ -167,27 +167,28 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
 						ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, finalItem));
 						return;
 					}
-					ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[1]));
+					ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND, args[1]);
 				}
 			});
 
         //convenience commands
 			commands.put("help", new AsyncCommand("artmap.menu", "/art [help]", true, true) {
             @Override
-            public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
-                if (sender instanceof Player) {
-                    ArtMap.instance().getScheduler().SYNC.run(() -> {
-                        if (args.length > 0) {
-							Lang.Array.CONSOLE_HELP.send(sender);
-							return;
-                        }
-                        PlayerOpenMenuEvent event = new PlayerOpenMenuEvent((Player) sender);
-                        Bukkit.getServer().getPluginManager().callEvent(event);
-                        MenuHandler menuHandler = ArtMap.instance().getMenuHandler();
-                        menuHandler.openMenu(((Player) sender), menuHandler.MENU.HELP.get(((Player) sender)));
-                    });
-                } else {
-                    Lang.Array.CONSOLE_HELP.send(sender);
+	        public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
+	            if (sender instanceof Player) {
+	                    Player player = (Player) sender;
+	                    ArtMap.instance().getScheduler().runEntity(player, () -> {
+	                        if (args.length > 0) {
+								Lang.Array.CONSOLE_HELP.send(sender);
+								return;
+	                        }
+	                        PlayerOpenMenuEvent event = new PlayerOpenMenuEvent(player);
+	                        Bukkit.getServer().getPluginManager().callEvent(event);
+	                        MenuHandler menuHandler = ArtMap.instance().getMenuHandler();
+	                        menuHandler.openMenu(player, menuHandler.MENU.HELP.get(player));
+	                    });
+	                } else {
+	                    Lang.Array.CONSOLE_HELP.send(sender);
                 }
             }
         });

@@ -7,6 +7,7 @@ import me.Fupery.ArtMap.IO.CompressedMap;
 import me.Fupery.ArtMap.IO.Database.SQLiteDatabase;
 import me.Fupery.ArtMap.IO.Database.SQLiteTable;
 import me.Fupery.ArtMap.IO.MapArt;
+import me.Fupery.ArtMap.api.Config.Lang;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -54,16 +55,15 @@ public class V2DatabaseConverter extends DatabaseConverter {
         if (!databaseFile.exists())
             return false;
 
-        sendMessage("Old 'ArtMap.db' database found! Converting to new format ...");
-        sendMessage("(This may take a while, but only needs to run once)");
+        sendMessage(Lang.CONVERT_V2_START);
+        sendMessage(Lang.CONVERT_ONCE_HINT);
 
         List<ArtworkExport> artList = readArtworks(dbFileName);
-        String message = this.export(artList);
-        sendMessage(message);
+        this.export(artList);
 
         if (dbFileName.equals("ArtMap.db")) {
             if (!databaseFile.renameTo(new File(plugin.getDataFolder(), dbFileName + ".off"))) {
-                sendMessage("Failed to move old ArtMap.db to ArtMap.db.off pleae do it manually.");
+                sendMessage(Lang.CONVERT_V2_MOVE_FAILED);
                 return true;
             }
         }
@@ -78,7 +78,7 @@ public class V2DatabaseConverter extends DatabaseConverter {
         database.initialize(table);
         for (RichMapArt artwork : table.readArtworks()) {
             String title = artwork.getArt().getTitle();
-            sendMessage(String.format("    Converting '%s' ...", title));
+            sendMessage(Lang.CONVERT_ARTWORK_START, title);
             artList.add(new ArtworkExport(artwork.getArt(), artwork.getMap()));
         }
         return artList;

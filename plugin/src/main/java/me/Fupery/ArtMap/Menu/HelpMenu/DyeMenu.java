@@ -51,7 +51,7 @@ public class DyeMenu extends ListMenu {
 				return;
 			}
 			if(clickType.isRightClick()) {
-				ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, dye.toItem()));
+				ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, dye.toItem()));
 			}
 		}
 

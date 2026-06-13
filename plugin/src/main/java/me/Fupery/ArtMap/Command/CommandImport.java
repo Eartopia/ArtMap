@@ -31,14 +31,13 @@ class CommandImport extends AsyncCommand {
     @Override
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         if (!sender.hasPermission("artmap.admin")) {
-            msg.message = Lang.NO_PERM.get();
+            msg.set(Lang.NO_PERM);
             return;
         }
 
         // args[0] is export
         if (args.length < 3) {
-            // TODO: need usage
-            msg.message = Lang.COMMAND_IMPORT.get();
+            msg.set(Lang.IMPORT_USAGE);
             return;
         }
 
@@ -53,15 +52,13 @@ class CommandImport extends AsyncCommand {
         case "-artist":
         case "-title":
             if (args.length < 4) {
-                // TODO: need usage
-                msg.message = Lang.COMMAND_IMPORT.get();
+                msg.set(Lang.IMPORT_USAGE);
                 return;
             }
             importFilename = args[3];
             break;
         default:
-            // TODO: need usage
-            msg.message = Lang.COMMAND_IMPORT.get();
+            msg.set(Lang.IMPORT_USAGE);
             return;
         }
 
@@ -72,7 +69,7 @@ class CommandImport extends AsyncCommand {
         //add .json and look again
         importFile = new File(ArtMap.instance().getDataFolder(), importFilename);
         if (!importFile.exists()) {
-            ReturnMessage.send(sender, Lang.IMPORT_FILE_MISSING.get(sender));
+            ReturnMessage.send(sender, Lang.IMPORT_FILE_MISSING);
             return;
         }
         try (FileReader reader = new FileReader(importFile)) {
@@ -81,7 +78,7 @@ class CommandImport extends AsyncCommand {
             }.getType();
             artToImport = gson.fromJson(reader, collectionType);
         } catch (IOException e) {
-            ReturnMessage.send(sender, Lang.GENERIC_ERROR.get(sender));
+            ReturnMessage.send(sender, Lang.GENERIC_ERROR);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure reading import!", e);
             return;
         }
@@ -89,15 +86,14 @@ class CommandImport extends AsyncCommand {
         if (artToImport == null) {
             artToImport = new LinkedList<>();
         }
-        ReturnMessage.send(sender, Lang.IMPORT_AVAILABLE.format(sender, artToImport.size()));
+        ReturnMessage.send(sender, Lang.IMPORT_AVAILABLE, artToImport.size());
         switch (args[1]) {
         case "-all":
             this.delayedImport(sender,artToImport);
             break;
         case "-artist":
             if (args.length < 4) {
-                // TODO: need usage
-                msg.message = Lang.COMMAND_IMPORT.get();
+                msg.set(Lang.IMPORT_USAGE);
                 return;
             }
             List<ArtworkExport> byArtist = new LinkedList<>();
@@ -111,7 +107,7 @@ class CommandImport extends AsyncCommand {
                 Player p = ArtMap.instance().getScheduler().callSync(() -> Bukkit.getPlayer(args[2]));
                 if(p==null) {
                     if(sender != null) {
-                        ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND.format(sender, args[2]));
+                        ReturnMessage.send(sender, Lang.PLAYER_NOT_FOUND, args[2]);
                         return;
                     }
                 }
@@ -123,8 +119,7 @@ class CommandImport extends AsyncCommand {
             break;
         case "-title":
             if (args.length < 4) {
-                // TODO: need usage
-                msg.message = Lang.COMMAND_IMPORT.get();
+                msg.set(Lang.IMPORT_USAGE);
                 return;
             }
             String title = args[2];
@@ -134,11 +129,10 @@ class CommandImport extends AsyncCommand {
             this.delayedImport(sender,byTitle);
             break;
         default:
-            // TODO: need usage
-            msg.message = Lang.COMMAND_IMPORT.get();
+            msg.set(Lang.IMPORT_USAGE);
             return;
         }
-        ReturnMessage.send(sender, Lang.IMPORT_QUEUED.get(sender));
+        ReturnMessage.send(sender, Lang.IMPORT_QUEUED);
     }
 
     //Slows the import down a bit to keep from lagging the main thread (10 per second)

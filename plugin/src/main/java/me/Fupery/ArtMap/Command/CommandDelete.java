@@ -23,24 +23,24 @@ class CommandDelete extends AsyncCommand {
 			return;
 		}
         if (args.length<2) {
-           msg.message = Lang.MISSING_TITLE.get();
+           msg.set(Lang.MISSING_TITLE);
             return;
         }
         try {
             Optional<MapArt> art = ArtMap.instance().getArtDatabase().getArtwork(args[1]);
 
             if (!art.isPresent()) {
-                msg.message = Lang.MAP_NOT_FOUND.format(sender, args[1]);
+                msg.set(Lang.MAP_NOT_FOUND, args[1]);
                 return;
             }
             if (sender instanceof Player
                     && !(art.get().getArtistPlayer().getUniqueId().equals(((Player) sender).getUniqueId())
                     || sender.hasPermission("artmap.admin"))) {
-                msg.message = Lang.NO_PERM.get();
+                msg.set(Lang.NO_PERM);
                 return;
             }
             ArtMap.instance().getArtDatabase().deleteArtwork(art.get());
-            msg.message = Lang.DELETED.format(sender, args[1]);
+            msg.set(Lang.DELETED, args[1]);
         } catch(Exception e) {
             Lang.GENERIC_ERROR.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure deleting art!", e);

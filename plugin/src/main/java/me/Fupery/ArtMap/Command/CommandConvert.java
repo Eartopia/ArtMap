@@ -26,25 +26,25 @@ class CommandConvert extends AsyncCommand {
         DatabaseConverter flat = new FlatDatabaseConverter(ArtMap.instance());
         DatabaseConverter v2 = new V2DatabaseConverter(ArtMap.instance());
         if(flat.isNeeded()) {
-            ReturnMessage.send(sender, Lang.CONVERT_FLAT_NEEDED.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_FLAT_NEEDED);
             conversionDone = flat.createExport(sender, false);
         }
         if(v2.isNeeded()) {
-            ReturnMessage.send(sender, Lang.CONVERT_V2_NEEDED.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_V2_NEEDED);
             conversionDone = v2.createExport(sender, false);
         }
         if(isForced && flat.canBeForced()) {
-            ReturnMessage.send(sender, Lang.CONVERT_FLAT_FORCED.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_FLAT_FORCED);
             conversionDone = flat.createExport(sender, true);
         }
         if(isForced && v2.canBeForced()) {
-            ReturnMessage.send(sender, Lang.CONVERT_V2_FORCED.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_V2_FORCED);
             conversionDone = v2.createExport(sender, true);
         }
         if(conversionDone) {
-            ReturnMessage.send(sender, Lang.CONVERT_IMPORT_HINT.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_IMPORT_HINT);
         } else {
-            ReturnMessage.send(sender, Lang.CONVERT_NOT_NEEDED.get(sender));
+            ReturnMessage.send(sender, Lang.CONVERT_NOT_NEEDED);
         }
     }
 }

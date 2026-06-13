@@ -43,7 +43,7 @@ class CommandPreview extends AsyncCommand {
 
         // args[0] is preview
         if (args.length < 2) {
-            msg.message = "/art preview <title>";
+            msg.set(Lang.PREVIEW_USAGE);
             return;
         }
 
@@ -57,15 +57,15 @@ class CommandPreview extends AsyncCommand {
         }
 
         if (!art.isPresent()) {
-            msg.message = Lang.MAP_NOT_FOUND.format(sender, args[1]);
+            msg.set(Lang.MAP_NOT_FOUND, args[1]);
             return;
         }
         ArtMap.instance().getScheduler().runEntity(player, () -> {
             if (!previewArtwork(player, art.get())) {
-                ReturnMessage.send(player, Lang.EMPTY_HAND_PREVIEW.get(player));
+                ReturnMessage.send(player, Lang.EMPTY_HAND_PREVIEW);
                 return;
             }
-            ReturnMessage.send(player, Lang.PREVIEWING.format(player, args[1]));
+            ReturnMessage.send(player, Lang.PREVIEWING, args[1]);
         });
     }
 }

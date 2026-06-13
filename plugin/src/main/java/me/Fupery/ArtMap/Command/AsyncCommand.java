@@ -30,18 +30,18 @@ abstract class AsyncCommand {
 
     void runPlayerCommand(final CommandSender sender, final String args[]) {
         if (permission != null && !sender.hasPermission(permission)) {
-            ReturnMessage.send(sender, Lang.NO_PERM.get(sender));
+            ReturnMessage.send(sender, Lang.NO_PERM);
             return;
         }
         if (!consoleAllowed && !(sender instanceof Player)) {
-            ReturnMessage.send(sender, Lang.NO_CONSOLE.get(sender));
+            ReturnMessage.send(sender, Lang.NO_CONSOLE);
             return;
         }
 
         Runnable commandTask = () -> {
             ReturnMessage returnMsg = new ReturnMessage(sender, null);
             runCommand(sender, args, returnMsg);
-            if (returnMsg.message != null) {
+            if (returnMsg.hasMessage()) {
                 returnMsg.run();
             }
         };

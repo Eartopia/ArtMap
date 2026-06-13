@@ -4,6 +4,7 @@ import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.Command.CommandExport.ArtworkExport;
 import me.Fupery.ArtMap.IO.Database.Map;
 import me.Fupery.ArtMap.IO.MapArt;
+import me.Fupery.ArtMap.api.Config.Lang;
 
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -52,15 +53,14 @@ public class FlatDatabaseConverter extends DatabaseConverter {
         File databaseFile = new File(plugin.getDataFolder(), dbFileName);
         if (!databaseFile.exists())
             return false;
-        sendMessage("Old 'mapList.yml' database found! Converting to new format ...");
-        sendMessage("(This may take a while, but only needs to run once)");
+        sendMessage(Lang.CONVERT_FLAT_START);
+        sendMessage(Lang.CONVERT_ONCE_HINT);
         List<ArtworkExport> artList = readArtworks(databaseFile);
-        String msg = this.export(artList);
-        sendMessage(msg);
+        this.export(artList);
 
         File disabledDatabaseFile = new File(plugin.getDataFolder(), dbFileName + ".off");
         if (!databaseFile.renameTo(disabledDatabaseFile)) {
-            sendMessage("Error disabling mapList.yml! Delete this file manually.");
+            sendMessage(Lang.CONVERT_FLAT_DISABLE_FAILED);
             return false;
         }
         return true;
@@ -84,24 +84,24 @@ public class FlatDatabaseConverter extends DatabaseConverter {
                 String date = map.getString("date");
                 MapView mapView = ArtMap.getMap(mapIDValue);
                 if (mapView == null) {
-                    sendMessage(String.format("    Ignoring '%s' (failed to access map data) ...", title));
+                    sendMessage(Lang.CONVERT_MAP_ACCESS_FAILED, title);
                     continue;
                 }
                 MapArt artwork = new MapArt(mapIDValue, title, player.getUniqueId(), player.getName(), date);
                 try {
                     if (ArtMap.instance().getArtDatabase().containsArtwork(artwork, true)) {
-                        sendMessage(String.format("    Ignoring '%s' (already exists in database) ...", title));
+                        sendMessage(Lang.CONVERT_ALREADY_EXISTS, title);
                     } else {
-                        sendMessage(String.format("    Converting '%s' ...", title));
+                        sendMessage(Lang.CONVERT_ARTWORK_START, title);
                         try {
                             artList.add(new ArtworkExport(artwork, new Map(mapView).compress()));
                         } catch (IOException e) {
-                            sendMessage(String.format("    Failure converting '%s'!!!", title));
+                            sendMessage(Lang.CONVERT_ARTWORK_FAILED, title);
                             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure converting: " + title, e);
                         }
                     }
                 } catch (SQLException e) {
-                    sendMessage("Error accessing DB!");
+                    sendMessage(Lang.CONVERT_DATABASE_ERROR);
                     ArtMap.instance().getLogger().log(Level.SEVERE,"Error accessing DB!",e);
                 }
             }

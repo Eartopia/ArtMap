@@ -86,9 +86,9 @@ public class ArtistHandler implements IArtistHandler {
 
 		// handle click with paint brush in main hand causes save
 		if (sender.isInsideVehicle() && ArtMap.instance().getArtistHandler().containsPlayer(sender)) {
-			ArtMap.instance().getScheduler().runEntity(sender, () -> {
-				AnvilGUI.Builder builder = new AnvilGUI.Builder();
-				builder.plugin(ArtMap.instance()).text(Lang.TITLE_QUESTION.get()).onClick((slot, snapshot) -> {
+				ArtMap.instance().getScheduler().runEntity(sender, () -> {
+					AnvilGUI.Builder builder = new AnvilGUI.Builder();
+					builder.plugin(ArtMap.instance()).text(Lang.TITLE_QUESTION.get(sender)).onClick((slot, snapshot) -> {
 					//ignore anything that isnt the output slot
 					if(slot != AnvilGUI.Slot.OUTPUT) {
 						return Collections.emptyList();

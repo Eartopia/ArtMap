@@ -36,6 +36,11 @@ import me.Fupery.ArtMap.Utils.ItemUtils;
 import me.Fupery.ArtMap.api.Painting.IArtSession;
 
 public class ArtSession implements IArtSession {
+    public static final String ARTKIT_BACK_KEY = "artkit_back";
+    public static final String ARTKIT_NEXT_KEY = "artkit_next";
+    public static final String LEGACY_ARTKIT_BACK_KEY = "Artkit:Back";
+    public static final String LEGACY_ARTKIT_NEXT_KEY = "Artkit:Next";
+
     private final CanvasRenderer canvas;
     private final Brush DYE;
     private final Brush FILL;
@@ -129,10 +134,10 @@ public class ArtSession implements IArtSession {
         canvas.setPitch(pitch);
     }
 
-    private void addKit(Player player) {
+	private void addKit(Player player) {
         PlayerInventory pInv = player.getInventory();
         this.inventory = pInv.getContents();
-        pInv.setStorageContents(this.getArtKit(0));
+        pInv.setStorageContents(this.getArtKit(player, 0));
         // restore hotbar
         if (artkitHotbars.containsKey(player.getUniqueId())) {
             ItemStack[] hotbar = artkitHotbars.get(player.getUniqueId());
@@ -164,7 +169,7 @@ public class ArtSession implements IArtSession {
      * Set the contents of the inventory without replacing the hotkey bar.
      */
     private void updateKitPage(Player player) {
-        ItemStack[] kit = this.getArtKit(this.artkitPage);
+        ItemStack[] kit = this.getArtKit(player, this.artkitPage);
         ItemStack[] current = player.getInventory().getStorageContents();
         System.arraycopy(current, 0, kit, 0, 9);
         player.getInventory().setStorageContents(kit);
@@ -296,15 +301,15 @@ public class ArtSession implements IArtSession {
     }
 
 	// 27 inv slots + 9 hotbar slots = 36 slots
-	private ItemStack[] getArtKit(int page) {
-		// check the cache
-		if (kitReference.get() != null && !kitReference.get().isEmpty()) {
-			return kitReference.get().get(page).clone();
-		}
-		synchronized(kitReference) {
+	private ItemStack[] getArtKit(Player player, int page) {
+			// check the cache
 			if (kitReference.get() != null && !kitReference.get().isEmpty()) {
-				return kitReference.get().get(page).clone();
+				return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
 			}
+			synchronized(kitReference) {
+				if (kitReference.get() != null && !kitReference.get().isEmpty()) {
+					return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
+				}
 			kitReference = new WeakReference<>(new LinkedList<>());
 			Palette palette = ArtMap.instance().getDyePalette();
 			int numDyes = palette.getDyes(DyeType.DYE).length;
@@ -326,18 +331,16 @@ public class ArtSession implements IArtSession {
 					ItemStack back = new ItemStack(Material.MAGENTA_GLAZED_TERRACOTTA);
 					ItemMeta meta = back.getItemMeta();
 					meta.setDisplayName(Lang.ARTKIT_PREV.get());
-					meta.setLore(Arrays.asList("Artkit:Back"));
 					back.setItemMeta(meta);
-					itemStack[27] = back;
+					itemStack[27] = ItemUtils.addKey(back, ARTKIT_BACK_KEY);
 				}
 				// if not last page add next button
 				if (pg < pages - 1) {
 					ItemStack next = new ItemStack(Material.MAGENTA_GLAZED_TERRACOTTA);
 					ItemMeta meta = next.getItemMeta();
 					meta.setDisplayName(Lang.ARTKIT_NEXT.get());
-					meta.setLore(Arrays.asList("Artkit:Next"));
 					next.setItemMeta(meta);
-					itemStack[35] = next;
+					itemStack[35] = ItemUtils.addKey(next, ARTKIT_NEXT_KEY);
 				}
 
 				itemStack[29] = ArtMaterial.FEATHER.getItem();
@@ -350,8 +353,31 @@ public class ArtSession implements IArtSession {
 				}
 				kitReference.get().add(itemStack);
 			}
-		}
+			}
 
-		return kitReference.get().get(page).clone();
-    }
-}
+			return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
+	    }
+
+	private ItemStack[] cloneArtKitPage(ItemStack[] page) {
+		ItemStack[] clone = new ItemStack[page.length];
+		for (int i = 0; i < page.length; i++) {
+			clone[i] = page[i] == null ? null : page[i].clone();
+		}
+		return clone;
+	}
+
+	private ItemStack[] localizeArtKitNavigation(Player player, ItemStack[] kit) {
+		localizeArtKitButton(player, kit, 27, Lang.ARTKIT_PREV);
+		localizeArtKitButton(player, kit, 35, Lang.ARTKIT_NEXT);
+		return kit;
+	}
+
+	private void localizeArtKitButton(Player player, ItemStack[] kit, int slot, Lang message) {
+		if (slot >= kit.length || kit[slot] == null || kit[slot].getType() == Material.AIR) {
+			return;
+		}
+		ItemMeta meta = kit[slot].getItemMeta();
+		meta.setDisplayName(message.get(player));
+		kit[slot].setItemMeta(meta);
+	}
+	}

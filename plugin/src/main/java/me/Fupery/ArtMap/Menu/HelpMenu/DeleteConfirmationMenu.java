@@ -3,6 +3,7 @@ package me.Fupery.ArtMap.Menu.HelpMenu;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
@@ -60,9 +61,9 @@ public class DeleteConfirmationMenu extends ListMenu implements ChildMenu {
 		private AcceptButton(ArtistArtworksMenu menu, MapArt artwork, boolean adminButton) {
 			super(Material.REDSTONE);
 			ItemMeta meta = new ItemStack(Material.REDSTONE).getItemMeta();
-			meta.setDisplayName(HelpMenu.ACCEPT_NAME);
+			meta.setDisplayName(HelpMenu.acceptName());
 			List<String> lore = new ArrayList<>();
-			lore.add(HelpMenu.ACCEPT_TEXT);
+			lore.add(HelpMenu.acceptText());
 			meta.setLore(lore);
 			setItemMeta(meta);
 			this.artwork = artwork;
@@ -72,26 +73,30 @@ public class DeleteConfirmationMenu extends ListMenu implements ChildMenu {
 		@Override
 		public void onClick(Player player, ClickType clickType) {
 
-			if (clickType == ClickType.LEFT) {
-				ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
+				if (clickType == ClickType.LEFT) {
+					ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
+					UUID playerId = player.getUniqueId();
+					boolean canDelete = this.artwork.getArtist().equals(playerId) || player.hasPermission("artmap.admin");
 
-				ArtMap.instance().getScheduler().SYNC.run(() -> {
-					if (this.artwork.getArtist().equals(player.getUniqueId()) || player.hasPermission("artmap.admin")) {
-						try {
-							ArtMap.instance().getArtDatabase().deleteArtwork(this.artwork);
-							player.sendMessage(Lang.DELETED.format(player, this.artwork.getTitle()));
-						} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
-							ArtMap.instance().getLogger().log(Level.SEVERE, "Error deleting artwork!!", e);
-							Lang.GENERIC_ERROR.send(player);
+					ArtMap.instance().getScheduler().ASYNC.run(() -> {
+						if (canDelete) {
+							try {
+								ArtMap.instance().getArtDatabase().deleteArtwork(this.artwork);
+								ArtMap.instance().getScheduler().runEntity(player, () -> {
+									Lang.DELETED.send(player, this.artwork.getTitle());
+									ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu);
+								});
+							} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
+								ArtMap.instance().getLogger().log(Level.SEVERE, "Error deleting artwork!!", e);
+								Lang.GENERIC_ERROR.send(player);
 							return; 
 						}
 					} else {
-						Lang.NO_PERM.send(player);
-						return;
-					}
-					ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu);
-				});
-			}
+							Lang.NO_PERM.send(player);
+							return;
+						}
+					});
+				}
 		}
 	}
 }

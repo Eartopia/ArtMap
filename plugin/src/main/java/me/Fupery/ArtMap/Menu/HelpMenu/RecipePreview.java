@@ -18,8 +18,8 @@ public class RecipePreview extends BasicMenu {
 
     private final ArtMaterial recipe;
 
-    public RecipePreview(ArtMaterial recipe) {
-        super(String.format(Lang.MenuTitle.RECIPE_HEADER.get(), recipe.name().toLowerCase()),
+    public RecipePreview(ArtMaterial recipe, Player viewer) {
+        super(Lang.MenuTitle.RECIPE_HEADER.format(viewer, recipe.name().toLowerCase()),
                 InventoryType.DISPENSER);
         this.recipe = recipe;
     }

@@ -35,18 +35,17 @@ public class ArtistArtworksMenu extends ListMenu implements ChildMenu {
     private boolean adminViewing;
     private volatile List<MapArt> loadedArtworks = Collections.emptyList();
 
-    public ArtistArtworksMenu(ArtistMenu parent, UUID artist, String artistName, boolean adminViewing, int page) {
-        super(processTitle(artistName), page);
+    public ArtistArtworksMenu(ArtistMenu parent, UUID artist, String artistName, boolean adminViewing, int page, Player viewer) {
+        super(processTitle(artistName, viewer), page);
         this.parent = parent;
         this.adminViewing = adminViewing;
         this.artist = artist;
         this.artistName = artistName;
     }
 
-    private static String processTitle(String artistName) {
+    private static String processTitle(String artistName, Player viewer) {
         String name = artistName;
-        String title = ChatColor.DARK_BLUE + Lang.MenuTitle.MENU_ARTWORKS.get();
-        String processedName = String.format(title, name);
+        String processedName = ChatColor.DARK_BLUE + Lang.MenuTitle.MENU_ARTWORKS.format(viewer, name);
         if (processedName.length() <= 32)
             return processedName;
         return (name.length() <= 30) ? ChatColor.DARK_BLUE + name : ChatColor.DARK_BLUE + name.substring(0, 29);
@@ -105,7 +104,7 @@ public class ArtistArtworksMenu extends ListMenu implements ChildMenu {
 			meta.setMapView(ArtMap.getMap(artwork.getMapId()));
 			meta.setLocationName(artwork.getTitle());
             List<String> lore = meta.getLore();
-            lore.add(HelpMenu.CLICK);
+            lore.add(HelpMenu.click());
             if (adminButton) lore.add(lore.size(), ChatColor.GOLD + Lang.ADMIN_RECIPE.get());
             meta.setLore(lore);
             setItemMeta(meta);
@@ -119,13 +118,13 @@ public class ArtistArtworksMenu extends ListMenu implements ChildMenu {
             if (clickType == ClickType.LEFT) {
 				ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.SWITCH);
 				ArtMap.instance().getMenuHandler().openMenu(player, new ArtPieceMenu(this.artworkMenu, this.artwork, player));
-            } else if (clickType == ClickType.RIGHT) {
-                if (player.hasPermission("artmap.admin")) {
-                    SoundCompat.BLOCK_CLOTH_FALL.play(player);
-                    ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, artwork.getMapItem()));
-                } else if (adminViewing) {
-                    Lang.NO_PERM.send(player);
-                }
+	            } else if (clickType == ClickType.RIGHT) {
+	                if (player.hasPermission("artmap.admin")) {
+	                    SoundCompat.BLOCK_CLOTH_FALL.play(player);
+	                    ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, artwork.getMapItem()));
+	                } else if (adminViewing) {
+	                    Lang.NO_PERM.send(player);
+	                }
             }
         }
     }

@@ -21,14 +21,13 @@ class CommandTest extends AsyncCommand {
     @Override
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         if (!sender.hasPermission("artmap.admin")) {
-            msg.message = Lang.NO_PERM.get();
+            msg.set(Lang.NO_PERM);
             return;
         }
 
         // args[0] is test
         if (args.length < 2) {
-            // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.set(Lang.TEST_USAGE);
             return;
         }
 
@@ -50,8 +49,7 @@ class CommandTest extends AsyncCommand {
 
             break;
         default:
-            // TODO: need usage
-            msg.message = Lang.COMMAND_EXPORT.get();
+            msg.set(Lang.TEST_USAGE);
         }
     }
 

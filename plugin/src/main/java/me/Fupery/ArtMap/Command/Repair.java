@@ -24,14 +24,13 @@ public class Repair extends AsyncCommand {
     @Override
     public void runCommand(CommandSender sender, String[] args, ReturnMessage msg) {
         if (!sender.hasPermission("artmap.admin")) {
-            msg.message = Lang.NO_PERM.get();
+            msg.set(Lang.NO_PERM);
             return;
         }
 
         // args[0] is export
         if (args.length < 3) {
-            // TODO: need usage
-            msg.message = Lang.REPAIR_USAGE.get();
+            msg.set(Lang.REPAIR_USAGE);
             return;
         }
 
@@ -40,29 +39,29 @@ public class Repair extends AsyncCommand {
         switch (args[1]) {
             case "-scan":
                 if(all) {
-                    msg.message = Lang.REPAIR_SCAN_QUEUED.get(sender);
+                    msg.set(Lang.REPAIR_SCAN_QUEUED);
                     repairAll(false);
                     return;
                 }
-                msg.message = repair(args[2], false, sender);
+                repair(args[2], false, msg);
                 break;
             case "-repair":
                 if(all) {
-                    msg.message = Lang.REPAIR_REPAIR_QUEUED.get(sender);
+                    msg.set(Lang.REPAIR_REPAIR_QUEUED);
                     repairAll(true);
                     return;  
                 }
-                msg.message = repair(args[2], true, sender);
+                repair(args[2], true, msg);
                 break;
             default:
-                msg.message = Lang.REPAIR_USAGE.get(sender);
+                msg.set(Lang.REPAIR_USAGE);
                 return;
         }
 
     }
 
 
-    private String repair(String input, boolean repair, CommandSender sender) {
+    private void repair(String input, boolean repair, ReturnMessage msg) {
         Integer id = null;
         try {
             id = Integer.parseInt(input);
@@ -73,23 +72,25 @@ public class Repair extends AsyncCommand {
                 art = ArtMap.instance().getArtDatabase().getArtwork(input);
             } catch (SQLException e) {
                 ArtMap.instance().getLogger().log(Level.SEVERE, "Failed to retrieve artwork!", e);
-                return Lang.GENERIC_ERROR.get(sender);
+                msg.set(Lang.GENERIC_ERROR);
+                return;
             }
             if(!art.isPresent()) {
-                return Lang.MAP_NOT_FOUND.format(sender, input);
+                msg.set(Lang.MAP_NOT_FOUND, input);
+                return;
             }
             id = art.get().getMapId();
         }
         try {
             boolean repaired = this.repairArtwork(id, repair);
             if(repair) {
-                return repaired ? Lang.REPAIR_ARTWORK_REPAIRED.get(sender) : Lang.REPAIR_ARTWORK_FAILED.get(sender);
+                msg.set(repaired ? Lang.REPAIR_ARTWORK_REPAIRED : Lang.REPAIR_ARTWORK_FAILED);
             } else {
-                return repaired ? Lang.REPAIR_ARTWORK_CORRUPTED.get(sender) : Lang.REPAIR_ARTWORK_OK.get(sender);
+                msg.set(repaired ? Lang.REPAIR_ARTWORK_CORRUPTED : Lang.REPAIR_ARTWORK_OK);
             }
             
         } catch (FileNotFoundException e) {
-            return Lang.MAP_NOT_FOUND.format(sender, input);
+            msg.set(Lang.MAP_NOT_FOUND, input);
         }
         
     }

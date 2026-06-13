@@ -2,9 +2,11 @@ package me.Fupery.ArtMap;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.logging.Level;
@@ -225,11 +227,45 @@ public class ArtMap extends JavaPlugin implements IArtMap {
 
 	private void saveMessageResources() {
 		for (String locale : new String[] {"en_US", "ko_KR", "ja_JP", "zh_CN", "zh_TW", "vi_VN"}) {
-			File target = new File(getDataFolder(), "messages/" + locale + ".yml");
-			if (!target.exists()) {
-				saveResource("messages/" + locale + ".yml", false);
+			String resourcePath = "messages/" + locale + ".yml";
+			File target = new File(getDataFolder(), resourcePath);
+			try {
+				syncMessageResource(resourcePath, target);
+			} catch (IOException exception) {
+				getLogger().log(Level.WARNING, "Could not update " + resourcePath + "; bundled fallback text may be stale.", exception);
 			}
 		}
+	}
+
+	private void syncMessageResource(String resourcePath, File target) throws IOException {
+		File parent = target.getParentFile();
+		if (parent != null && !parent.exists() && !parent.mkdirs()) {
+			throw new IOException("Could not create " + parent.getAbsolutePath());
+		}
+		try (InputStream resource = getResource(resourcePath)) {
+			if (resource == null) {
+				getLogger().warning("Bundled message catalog missing: " + resourcePath);
+				return;
+			}
+			byte[] bundled = resource.readAllBytes();
+			if (target.exists()) {
+				byte[] current = Files.readAllBytes(target.toPath());
+				if (Arrays.equals(current, bundled)) {
+					return;
+				}
+				backupMessageResource(target);
+			}
+			Files.write(target.toPath(), bundled);
+		}
+	}
+
+	private void backupMessageResource(File target) throws IOException {
+		File backupDir = new File(getDataFolder(), "messages/.backups");
+		if (!backupDir.exists() && !backupDir.mkdirs()) {
+			throw new IOException("Could not create " + backupDir.getAbsolutePath());
+		}
+		File backup = new File(backupDir, target.getName() + "." + System.currentTimeMillis() + ".bak");
+		Files.copy(target.toPath(), backup.toPath(), StandardCopyOption.REPLACE_EXISTING);
 	}
 
 	private boolean checkIfDatabaseUpgradeNeeded() {

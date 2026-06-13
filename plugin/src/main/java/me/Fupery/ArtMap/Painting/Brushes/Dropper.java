@@ -7,12 +7,10 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import me.Fupery.ArtMap.ArtMap;
 import me.Fupery.ArtMap.api.Config.Lang;
 import me.Fupery.ArtMap.Painting.Brush;
 import me.Fupery.ArtMap.Painting.CachedPixel;
 import me.Fupery.ArtMap.Painting.CanvasRenderer;
-import me.Fupery.ArtMap.api.Colour.ArtDye;
 
 public class Dropper extends Brush {
     private ArrayList<CachedPixel> dirtyPixels;
@@ -30,10 +28,7 @@ public class Dropper extends Brush {
             byte[] pixel = getCurrentPixel();
             if (pixel != null) {
                 dye = getPixelAt(pixel[0], pixel[1]).getColour();
-                ArtDye artdye =  ArtMap.instance().getDyePalette().getDye(dye);
-                ArtMap.instance().getScheduler().runEntity(player, () -> {
-                    this.player.sendMessage(Lang.ITEM_SPONGE_MESSAGE.get(player) + ": " + artdye.name() + " :: " + artdye.getMaterial().name() + " :: " + dye);
-                });
+                Lang.ITEM_SPONGE_MESSAGE.send(player);
             }
         } else {
             if (dye == null) {

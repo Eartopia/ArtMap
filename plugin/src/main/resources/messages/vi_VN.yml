@@ -1,317 +1,344 @@
 prefix: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> '
-COMMAND_SAVE: save
-COMMAND_DELETE: delete
-COMMAND_PREVIEW: preview
-COMMAND_RESTORE: restore
-COMMAND_BACKUP: backup
-COMMAND_LOOKUP: lookup
-COMMAND_EXPORT: export
-COMMAND_IMPORT: import
-COMMAND_REPAIR: repair
-COMMAND_CLEAR: clear
-HELP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art help để mở công cụ Eartopia Art.</gradient>
-SAVE_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art save \<tên> để lưu tác phẩm.</gradient>
-SAVE_SUCCESS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã lưu '<arg0>'.</gradient>
-SAVE_FAILURE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể lưu '<arg0>'. Hãy dùng tên chưa trùng.</gradient>
-EASEL_HELP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Nhấp phải để vẽ. Nhấn Shift và nhấp phải để gỡ giá vẽ.</gradient>
-REPAIR_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Use /art repair \<-scan|-repair> [ID|Name|-all] to attempt to repair blank artwork.</gradient>
-PAINTING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Dùng thuốc nhuộm và công cụ để vẽ trên canvas.</gradient>
-DELETED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã xóa '<arg0>'.</gradient>
-DELETE_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art delete \<tên> để xóa tác phẩm.</gradient>
-PREVIEWING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đang xem trước '<arg0>'.</gradient>
-NO_CONSOLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Chỉ người chơi mới dùng được lệnh này.</gradient>
-PLAYER_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Không tìm thấy người chơi '<arg0>'.</gradient>
-INVALID_POS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể đặt giá vẽ ở đó.</gradient>
-NO_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không có quyền làm việc này.</gradient>
-NO_PERM_ACTION: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không có quyền làm việc này.</gradient>
-ELSE_USING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Người chơi khác đang dùng canvas này.</gradient>
-PAINTBRUSH_GROUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>You shouldn't throw your brush on the ground like that!</gradient>
-NOT_RIDING_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy ngồi vào giá vẽ trước.</gradient>
-NEED_CANVAS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đặt canvas lên giá vẽ để bắt đầu vẽ. Dùng /art để xem trợ giúp.</gradient>
-NOT_YOUR_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>You cannot destroy <arg0>'s artwork!</gradient>
-BREAK_CANVAS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Use /art break to break your easel and clear the artwork.</gradient>
-MAP_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Không tìm thấy tác phẩm '<arg0>'.</gradient>
-NO_ARTWORKS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Chưa có tác phẩm nào được lưu.</gradient>
-NO_EDIT_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không thể sửa tác phẩm của người chơi khác.</gradient>
-NO_CRAFT_PERM: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>You can't copy other players' artworks</gradient>
-BAD_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tên cần dài 3-16 ký tự chữ hoặc số.</gradient>
-MISSING_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Hãy nhập tên tác phẩm.</gradient>
-TITLE_USED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tên này đã được dùng.</gradient>
-EMPTY_HAND_PREVIEW: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy để tay trống khi xem trước.</gradient>
-INVALID_DATA_TABLES: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Invalid data tables, plugin cannot be initialized.</gradient>
-CANNOT_BUILD_DATABASE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Error building MapArt database - plugin will be disabled.</gradient>
-MAP_ID_MISSING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Map id missing, assigning new id!</gradient>
-RESTORED_SUCCESSFULY: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Successfully restored <arg0> with map ID <arg1>!</gradient>
-SAVE_ARTWORK: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Please save your artwork first!</gradient>
-SAVE_ARTWORK_2: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>or use '/art break' while seating at the easel if you are sure you want to destroy the artwork.</gradient>
-GENERIC_ERROR: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Có lỗi xảy ra. Hãy liên hệ nhân viên.</gradient>
-EXPORT_START: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang xuất <arg0> tác phẩm.</gradient>
-EXPORT_COMPLETE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã xuất <arg0> tác phẩm.</gradient>
-EXPORT_EXISTS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tệp xuất đó đã tồn tại. Hãy chọn tên khác.</gradient>
-EXPORT_MISSING_MAP: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D><arg0> không có dữ liệu bản đồ đã lưu nên bị bỏ qua.</gradient>
-IMPORT_FILE_MISSING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không tìm thấy tệp nhập.</gradient>
-IMPORT_AVAILABLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Có <arg0> tác phẩm có thể nhập.</gradient>
-IMPORT_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã đưa lệnh nhập vào hàng đợi. Lỗi từng tác phẩm sẽ có trong console.</gradient>
-CONVERT_FLAT_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cần chuyển đổi cơ sở dữ liệu flat cũ.</gradient>
-CONVERT_V2_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cần chuyển đổi cơ sở dữ liệu V2 cũ.</gradient>
-CONVERT_FLAT_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang buộc xuất cơ sở dữ liệu flat.</gradient>
-CONVERT_V2_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang buộc xuất cơ sở dữ liệu V2.</gradient>
-CONVERT_IMPORT_HINT: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Dùng tên tệp xuất ở trên để chạy /art import -all <filename>.</gradient>
-CONVERT_NOT_NEEDED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không cần chuyển đổi, hoặc chuyển đổi thất bại. Nếu không đúng, hãy xem console.</gradient>
-CONVERT_UPGRADE_NOTICE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cơ sở dữ liệu ArtMap cũ cần chuyển đổi. Hãy dùng /art convert.</gradient>
-REPAIR_SCAN_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã đưa quét tác phẩm vào hàng đợi. Xem tiến độ trong log.</gradient>
-REPAIR_REPAIR_QUEUED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã đưa sửa tác phẩm vào hàng đợi. Xem tiến độ trong log.</gradient>
-REPAIR_ARTWORK_REPAIRED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã sửa tác phẩm.</gradient>
-REPAIR_ARTWORK_FAILED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không sửa được tác phẩm. Hãy xem log.</gradient>
-REPAIR_ARTWORK_CORRUPTED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Dữ liệu tác phẩm đã hỏng.</gradient>
-REPAIR_ARTWORK_OK: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tác phẩm vẫn ổn.</gradient>
-PAGE_SYNTAX_INVALID: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Liên kết trang chưa đủ dữ liệu. Hãy tìm kiếm lại.</gradient>
-PAGE_FORMAT_INVALID: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Liên kết trang không hợp lệ. Hãy tìm kiếm lại.</gradient>
-PAGE_PLAYER_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Người mở kết quả tìm kiếm này không còn online.</gradient>
-PAGE_EXPIRED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Trang tìm kiếm đã hết hạn. Hãy tìm kiếm lại.</gradient>
-GIVE_UNSAVED_NOT_FOUND: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không có tác phẩm chưa lưu với ID đó.</gradient>
-ARTIST_HEADS_LOADING: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5><arg0> đầu họa sĩ vẫn đang tải; biểu tượng tạm thời có thể xuất hiện.</gradient>
-ERROR_ON_EASEL: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>A broken map is on the easel.  Please break the easel to allow painting again.</gradient>
-PAINTBRUSH_FORCED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy dùng cọ vẽ cho thao tác này.</gradient>
-PAINTBRUSH_DISABLED: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Lưu bằng cọ đã tắt. Hãy dùng /art save.</gradient>
-SEARCH_USAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art search [--mine|--player \<người chơi>] \<tên>.</gradient>
-SEARCH_PREVIEW_BUTTON: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Xem trước</gradient>
-SEARCH_PREVIEW_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to preview the artwork.</gradient>
-SEARCH_GIVE_BUTTON: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhận</gradient>
-SEARCH_GIVE_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to receive a copy of the artwork.</gradient>
-SEARCH_ARTIST_HOVER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Click to search artist.</gradient>
-SEARCH_ARTISTS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Họa sĩ</gradient>
-SEARCH_ARTWORKS: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tác phẩm</gradient>
-SEARCH_TITLE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tìm tác phẩm</gradient>
-SEARCH_PAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Trang</gradient>
-SEARCH_PAGE_SEPERATOR: ' of '
+COMMAND_SAVE: 'save'
+COMMAND_DELETE: 'delete'
+COMMAND_PREVIEW: 'preview'
+COMMAND_RESTORE: 'restore'
+COMMAND_BACKUP: 'backup'
+COMMAND_LOOKUP: 'lookup'
+COMMAND_EXPORT: 'export'
+COMMAND_IMPORT: 'import'
+COMMAND_REPAIR: 'repair'
+COMMAND_CLEAR: 'clear'
+HELP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art help để mở công cụ Eartopia Art.</gradient>'
+SAVE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art save \<tên> để lưu tác phẩm.</gradient>'
+SAVE_SUCCESS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã lưu ''<arg0>''.</gradient>'
+SAVE_FAILURE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể lưu ''<arg0>''. Hãy dùng tên chưa trùng.</gradient>'
+EASEL_HELP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Nhấp phải để vẽ. Nhấn Shift và nhấp phải để gỡ giá vẽ.</gradient>'
+REPAIR_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art repair \<-scan|-repair> [ID|tên|-all] để quét hoặc sửa tác phẩm trống.</gradient>'
+PAINTING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Dùng thuốc nhuộm và công cụ để vẽ trên canvas.</gradient>'
+DELETED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã xóa ''<arg0>''.</gradient>'
+DELETE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art delete \<tên> để xóa tác phẩm.</gradient>'
+PREVIEW_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art preview \<tên> để xem trước tác phẩm.</gradient>'
+PREVIEWING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đang xem trước ''<arg0>''.</gradient>'
+NO_CONSOLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Chỉ người chơi mới dùng được lệnh này.</gradient>'
+PLAYER_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Không tìm thấy người chơi ''<arg0>''.</gradient>'
+INVALID_POS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể đặt giá vẽ ở đó.</gradient>'
+NO_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không có quyền làm việc này.</gradient>'
+NO_PERM_ACTION: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không có quyền làm việc này.</gradient>'
+ELSE_USING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Người chơi khác đang dùng canvas này.</gradient>'
+PAINTBRUSH_GROUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy giữ cọ vẽ trên tay khi đang vẽ.</gradient>'
+NOT_RIDING_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy ngồi vào giá vẽ trước.</gradient>'
+NEED_CANVAS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đặt canvas lên giá vẽ để bắt đầu vẽ. Dùng /art để xem trợ giúp.</gradient>'
+NOT_YOUR_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Bạn không thể gỡ tác phẩm của <arg0>.</gradient>'
+BREAK_CANVAS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Sau khi lưu, nhấn Shift và nhấp phải vào giá vẽ để gỡ.</gradient>'
+MAP_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Không tìm thấy tác phẩm ''<arg0>''.</gradient>'
+NO_ARTWORKS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Chưa có tác phẩm nào được lưu.</gradient>'
+NO_EDIT_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không thể sửa tác phẩm của người chơi khác.</gradient>'
+NO_CRAFT_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bạn không thể sao chép tác phẩm của người chơi khác.</gradient>'
+BAD_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tên cần dài 3-16 ký tự chữ hoặc số.</gradient>'
+MISSING_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Hãy nhập tên tác phẩm.</gradient>'
+TITLE_USED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tên này đã được dùng.</gradient>'
+EMPTY_HAND_PREVIEW: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy để tay trống khi xem trước.</gradient>'
+INVALID_DATA_TABLES: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bảng dữ liệu không hợp lệ, Eartopia Art không thể khởi động.</gradient>'
+CANNOT_BUILD_DATABASE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể mở cơ sở dữ liệu tác phẩm; Eartopia Art sẽ dừng.</gradient>'
+MAP_ID_MISSING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Thiếu ID bản đồ, đang gán ID mới.</gradient>'
+RESTORED_SUCCESSFULY: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã khôi phục <arg0> với ID bản đồ <arg1>.</gradient>'
+SAVE_ARTWORK: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy lưu tác phẩm của bạn trước.</gradient>'
+SAVE_ARTWORK_2: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nếu thật sự muốn bỏ, hãy không lưu rồi nhấn Shift và nhấp phải vào giá vẽ.</gradient>'
+GENERIC_ERROR: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Có lỗi xảy ra. Hãy liên hệ nhân viên.</gradient>'
+EXPORT_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art export <-all|-artist|-title> [tên] <tệp>.json để xuất tác phẩm.</gradient>'
+EXPORT_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang xuất <arg0> tác phẩm.</gradient>'
+EXPORT_COMPLETE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã xuất <arg0> tác phẩm.</gradient>'
+EXPORT_EXISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Tệp xuất đó đã tồn tại. Hãy chọn tên khác.</gradient>'
+EXPORT_MISSING_MAP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D><arg0> không có dữ liệu bản đồ đã lưu nên bị bỏ qua.</gradient>'
+IMPORT_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art import <-all|-artist|-title> [tên] <tệp>.json để nhập tác phẩm.</gradient>'
+TEST_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art test <-create> <số lượng> để tạo tác phẩm thử nghiệm. Chỉ dành cho quản trị viên.</gradient>'
+IMPORT_FILE_MISSING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không tìm thấy tệp nhập.</gradient>'
+IMPORT_AVAILABLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Có <arg0> tác phẩm có thể nhập.</gradient>'
+IMPORT_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã đưa lệnh nhập vào hàng đợi. Lỗi từng tác phẩm sẽ có trong console.</gradient>'
+CONVERT_FLAT_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cần chuyển đổi cơ sở dữ liệu flat cũ.</gradient>'
+CONVERT_V2_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cần chuyển đổi cơ sở dữ liệu V2 cũ.</gradient>'
+CONVERT_FLAT_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang buộc xuất cơ sở dữ liệu flat.</gradient>'
+CONVERT_V2_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang buộc xuất cơ sở dữ liệu V2.</gradient>'
+CONVERT_IMPORT_HINT: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Dùng tên tệp xuất ở trên để chạy /art import -all <filename>.</gradient>'
+CONVERT_NOT_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không cần chuyển đổi, hoặc chuyển đổi thất bại. Nếu không đúng, hãy xem console.</gradient>'
+CONVERT_UPGRADE_NOTICE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Cơ sở dữ liệu ArtMap cũ cần chuyển đổi. Hãy dùng /art convert.</gradient>'
+CONVERT_EXPORT_EMPTY: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không có tác phẩm nào để xuất.</gradient>'
+CONVERT_EXPORT_COMPLETE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã xuất <arg0> tác phẩm vào <arg1>.</gradient>'
+CONVERT_EXPORT_WRITE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể ghi tệp xuất. Hãy xem log máy chủ.</gradient>'
+CONVERT_EXPORT_CREATE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể tạo bản xuất chuyển đổi. Hãy xem log máy chủ.</gradient>'
+CONVERT_FLAT_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã tìm thấy dữ liệu ''mapList.yml'' cũ. Đang chuyển sang định dạng mới.</gradient>'
+CONVERT_V2_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã tìm thấy dữ liệu ''ArtMap.db'' cũ. Đang chuyển sang định dạng mới.</gradient>'
+CONVERT_ONCE_HINT: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Việc này có thể mất một lúc, nhưng chỉ cần chạy một lần.</gradient>'
+CONVERT_FLAT_DISABLE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể tắt mapList.yml. Hãy kiểm tra bản xuất rồi xóa thủ công.</gradient>'
+CONVERT_MAP_ACCESS_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Bỏ qua ''<arg0>''; không đọc được dữ liệu bản đồ.</gradient>'
+CONVERT_ALREADY_EXISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Bỏ qua ''<arg0>''; tác phẩm đã có trong cơ sở dữ liệu.</gradient>'
+CONVERT_ARTWORK_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đang chuyển đổi ''<arg0>''.</gradient>'
+CONVERT_ARTWORK_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể chuyển đổi ''<arg0>''. Hãy xem log máy chủ.</gradient>'
+CONVERT_DATABASE_ERROR: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể đọc cơ sở dữ liệu tác phẩm. Hãy xem log máy chủ.</gradient>'
+CONVERT_V2_MOVE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không thể chuyển ArtMap.db thành ArtMap.db.off. Hãy kiểm tra bản xuất rồi chuyển thủ công.</gradient>'
+REPAIR_SCAN_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã đưa quét tác phẩm vào hàng đợi. Xem tiến độ trong log.</gradient>'
+REPAIR_REPAIR_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Đã đưa sửa tác phẩm vào hàng đợi. Xem tiến độ trong log.</gradient>'
+REPAIR_ARTWORK_REPAIRED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã sửa tác phẩm.</gradient>'
+REPAIR_ARTWORK_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không sửa được tác phẩm. Hãy xem log.</gradient>'
+REPAIR_ARTWORK_CORRUPTED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Dữ liệu tác phẩm đã hỏng.</gradient>'
+REPAIR_ARTWORK_OK: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tác phẩm vẫn ổn.</gradient>'
+PAGE_SYNTAX_INVALID: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Liên kết trang chưa đủ dữ liệu. Hãy tìm kiếm lại.</gradient>'
+PAGE_FORMAT_INVALID: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Liên kết trang không hợp lệ. Hãy tìm kiếm lại.</gradient>'
+PAGE_PLAYER_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Người mở kết quả tìm kiếm này không còn online.</gradient>'
+PAGE_EXPIRED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Trang tìm kiếm đã hết hạn. Hãy tìm kiếm lại.</gradient>'
+GIVE_UNSAVED_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Không có tác phẩm chưa lưu với ID đó.</gradient>'
+GIVE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art give \<người chơi> \<easel|canvas|paintbrush|unsaved:id|artwork:tên> [số lượng].</gradient>'
+ARTIST_HEADS_LOADING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5><arg0> đầu họa sĩ vẫn đang tải; biểu tượng tạm thời có thể xuất hiện.</gradient>'
+ERROR_ON_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>Có bản đồ bị hỏng trên giá vẽ này. Hãy gỡ giá vẽ để vẽ lại.</gradient>'
+PAINTBRUSH_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Hãy dùng cọ vẽ cho thao tác này.</gradient>'
+PAINTBRUSH_DISABLED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Lưu bằng cọ đã tắt. Hãy dùng /art save.</gradient>'
+SEARCH_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Dùng /art search [--mine|--player \<người chơi>] \<tên>.</gradient>'
+SEARCH_PREVIEW_BUTTON: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Xem trước</gradient>'
+SEARCH_PREVIEW_HOVER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhấp để xem trước tác phẩm này.</gradient>'
+SEARCH_GIVE_BUTTON: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhận</gradient>'
+SEARCH_GIVE_HOVER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhấp để nhận một bản sao.</gradient>'
+SEARCH_ARTIST_HOVER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhấp để xem tác phẩm của họa sĩ này.</gradient>'
+SEARCH_ARTISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Họa sĩ</gradient>'
+SEARCH_ARTWORKS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tác phẩm</gradient>'
+SEARCH_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Tìm tác phẩm</gradient>'
+SEARCH_TRUNCATED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>Chỉ hiển thị <arg0> kết quả đầu tiên. Hãy thu hẹp tìm kiếm để xem thêm.</gradient>'
+SEARCH_PAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Trang</gradient>'
+SEARCH_PAGE_SEPERATOR: ' / '
 SEARCH_BY: ' bởi '
-MENU_HEADER: <gradient:#8FC7FF:#B8E6C9>[Art]</gradient>
-MENU_RECIPE: <gradient:#8FC7FF:#B8E6C9>Choose a Recipe</gradient>
-MENU_ARTIST: <gradient:#8FC7FF:#B8E6C9>Click an Artist</gradient>
-MENU_ARTWORKS: <gradient:#8FC7FF:#B8E6C9><arg0>'s Art</gradient>
-MENU_ARTWORK: <gradient:#8FC7FF:#B8E6C9>Artwork <arg0></gradient>
-RECIPE_HEADER: <gradient:#8FC7FF:#B8E6C9>Recipe for [<arg0>]</gradient>
-MENU_DYES: <gradient:#8FC7FF:#B8E6C9>Dyes for painting</gradient>
-MENU_HELP: <gradient:#D6B56D:#C8D6E5>Chọn mục trợ giúp</gradient>
-MENU_TOOLS: <gradient:#8FC7FF:#B8E6C9>Hướng dẫn công cụ</gradient>
-MENU_DELETE: <gradient:#8FC7FF:#B8E6C9>Confirm Delete</gradient>
-BUTTON_CLICK: <gradient:#8FC7FF:#B8E6C9>Click to View</gradient>
-BUTTON_DELETE_NAME: <gradient:#8FC7FF:#B8E6C9>Delete</gradient>
-BUTTON_DELETE_TEXT: <gradient:#8FC7FF:#B8E6C9>Clicking this will delete every copy of the artwork in the world!</gradient>
-BUTTON_RENAME_NAME: <gradient:#8FC7FF:#B8E6C9>Rename</gradient>
-BUTTON_RENAME_TEXT: <gradient:#8FC7FF:#B8E6C9>Click to Rename</gradient>
-BUTTON_ACCEPT_NAME: <gradient:#8FC7FF:#B8E6C9>Accept</gradient>
-BUTTON_ACCEPT_TEXT: <gradient:#8FC7FF:#B8E6C9>Click to Accept</gradient>
-TITLE_QUESTION: <gradient:#8FC7FF:#B8E6C9>Title?</gradient>
-RENAMED: <gradient:#8FC7FF:#B8E6C9>Renamed</gradient>
-BUTTON_CLOSE: <gradient:#8FC7FF:#B8E6C9>Đóng</gradient>
-BUTTON_BACK: <gradient:#8FC7FF:#B8E6C9>Quay lại</gradient>
-RECIPE_BUTTON: <gradient:#8FC7FF:#B8E6C9>Left-Click to view Recipe</gradient>
-ADMIN_RECIPE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Right-Click to get Item</gradient>
-RECIPE_PLAYER_MAP_COPY: <gradient:#8FC7FF:#B8E6C9>Right click to get item.  Will use one empty map!</gradient>
-RECIPE_PLAYER_MAP_COPY_MISSING: <gradient:#D98C8C:#D6B56D>You do not have an empty map to create a copy!</gradient>
-RECIPE_HELP: <gradient:#D6B56D:#C8D6E5>/art for help</gradient>
-RECIPE_EASEL_NAME: <gradient:#8FC7FF:#B8E6C9>Giá vẽ</gradient>
-RECIPE_CANVAS_NAME: <gradient:#8FC7FF:#B8E6C9>Canvas</gradient>
-RECIPE_PAINT_BRUSH_NAME: <gradient:#8FC7FF:#B8E6C9>Cọ lưu</gradient>
-RECIPE_ARTWORK_ARTIST: <gradient:#8FC7FF:#B8E6C9>by <arg0></gradient>
-ITEM_NAME_PAINTBUCKET: <gradient:#8FC7FF:#B8E6C9>Tô vùng</gradient>
-ITEM_NAME_COMPASS: <gradient:#8FC7FF:#B8E6C9>Xoay</gradient>
-ITEM_NAME_FEATHER: <gradient:#8FC7FF:#B8E6C9>Làm sáng</gradient>
-ITEM_NAME_COAL: <gradient:#8FC7FF:#B8E6C9>Làm tối</gradient>
-ITEM_NAKE_FEATHER: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Feather</gradient>
-ITEM_NAME_SPONGE: <gradient:#8FC7FF:#B8E6C9>Ống hút màu</gradient>
-ITEM_SPONGE_MESSAGE: <gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Picked up Dye colour</gradient>
-ARTKIT_NEXT: <gradient:#8FC7FF:#B8E6C9>Tiếp</gradient>
-ARTKIT_PREV: <gradient:#8FC7FF:#B8E6C9>Trước</gradient>
-HELP_GETTING_STARTED: "<gradient:#D6B56D:#C8D6E5>⊱Getting Started⊰\n❉Welcome to Eartopia Art!❉\n\n1. Craft yourself an Easel,\n    Canvas,  and Paint Brush .\n2. Place the Easel and use your Canvas on it.\n3. Click the Canvas with Dyes &\n   Tools to paint.\n4. When you're finished,\n   use the Paint Brush to save.\n   or you can use /art save to save.\n\nLook at the other tabs in this menu to see more\ninformation on Recipes, Tools, and Dye Colours.</gradient>"
-HELP_RECIPES: '<gradient:#D6B56D:#C8D6E5>⊱Recipes⊰
+MENU_HEADER: '<gradient:#8FC7FF:#B8E6C9>[Eartopia Art]</gradient>'
+MENU_RECIPE: '<gradient:#8FC7FF:#B8E6C9>Chọn công thức</gradient>'
+MENU_ARTIST: '<gradient:#8FC7FF:#B8E6C9>Chọn họa sĩ</gradient>'
+MENU_ARTWORKS: '<gradient:#8FC7FF:#B8E6C9>Tác phẩm của <arg0></gradient>'
+MENU_ARTWORK: '<gradient:#8FC7FF:#B8E6C9>Tác phẩm <arg0></gradient>'
+RECIPE_HEADER: '<gradient:#8FC7FF:#B8E6C9>Công thức cho [<arg0>]</gradient>'
+MENU_DYES: '<gradient:#8FC7FF:#B8E6C9>Thuốc nhuộm để vẽ</gradient>'
+MENU_HELP: '<gradient:#D6B56D:#C8D6E5>Chọn mục trợ giúp</gradient>'
+MENU_TOOLS: '<gradient:#8FC7FF:#B8E6C9>Hướng dẫn công cụ</gradient>'
+MENU_DELETE: '<gradient:#8FC7FF:#B8E6C9>Xác nhận xóa</gradient>'
+BUTTON_CLICK: '<gradient:#8FC7FF:#B8E6C9>Nhấp để xem</gradient>'
+BUTTON_DELETE_NAME: '<gradient:#8FC7FF:#B8E6C9>Xóa</gradient>'
+BUTTON_DELETE_TEXT: '<gradient:#8FC7FF:#B8E6C9>Xóa mọi bản sao đã lưu của tác phẩm này.</gradient>'
+BUTTON_RENAME_NAME: '<gradient:#8FC7FF:#B8E6C9>Đổi tên</gradient>'
+BUTTON_RENAME_TEXT: '<gradient:#8FC7FF:#B8E6C9>Nhấp để đổi tên.</gradient>'
+BUTTON_ACCEPT_NAME: '<gradient:#8FC7FF:#B8E6C9>Chấp nhận</gradient>'
+BUTTON_ACCEPT_TEXT: '<gradient:#8FC7FF:#B8E6C9>Nhấp để chấp nhận.</gradient>'
+TITLE_QUESTION: '<gradient:#8FC7FF:#B8E6C9>Tên tác phẩm?</gradient>'
+RENAMED: '<gradient:#8FC7FF:#B8E6C9>Đã đổi tên</gradient>'
+BUTTON_CLOSE: '<gradient:#8FC7FF:#B8E6C9>Đóng</gradient>'
+BUTTON_BACK: '<gradient:#8FC7FF:#B8E6C9>Quay lại</gradient>'
+RECIPE_BUTTON: '<gradient:#8FC7FF:#B8E6C9>Nhấp trái để xem công thức</gradient>'
+ADMIN_RECIPE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Nhấp phải để nhận vật phẩm.</gradient>'
+RECIPE_PLAYER_MAP_COPY: '<gradient:#8FC7FF:#B8E6C9>Nhấp phải để sao chép tác phẩm. Cần một bản đồ trống.</gradient>'
+RECIPE_PLAYER_MAP_COPY_MISSING: '<gradient:#D98C8C:#D6B56D>Bạn cần một bản đồ trống để tạo bản sao.</gradient>'
+RECIPE_HELP: '<gradient:#D6B56D:#C8D6E5>Dùng /art để xem trợ giúp</gradient>'
+RECIPE_EASEL_NAME: '<gradient:#8FC7FF:#B8E6C9>Giá vẽ</gradient>'
+RECIPE_CANVAS_NAME: '<gradient:#8FC7FF:#B8E6C9>Vải vẽ</gradient>'
+RECIPE_PAINT_BRUSH_NAME: '<gradient:#8FC7FF:#B8E6C9>Cọ lưu</gradient>'
+RECIPE_ARTWORK_ARTIST: '<gradient:#8FC7FF:#B8E6C9>của <arg0></gradient>'
+ITEM_NAME_PAINTBUCKET: '<gradient:#8FC7FF:#B8E6C9>Tô vùng</gradient>'
+ITEM_NAME_COMPASS: '<gradient:#8FC7FF:#B8E6C9>Xoay</gradient>'
+ITEM_NAME_FEATHER: '<gradient:#8FC7FF:#B8E6C9>Làm sáng</gradient>'
+ITEM_NAME_COAL: '<gradient:#8FC7FF:#B8E6C9>Làm tối</gradient>'
+ITEM_NAKE_FEATHER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Lông vũ</gradient>'
+ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>Ống hút màu</gradient>'
+ITEM_SPONGE_MESSAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>Đã lấy màu</gradient>'
+ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>Tiếp</gradient>'
+ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>Trước</gradient>'
+HELP_GETTING_STARTED: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Bắt đầu⊰
+  ❉Chào mừng đến với Eartopia Art!❉
 
-  View the crafting recipes for all
+  1. Chế tạo giá vẽ, canvas và cọ lưu.
+  2. Đặt giá vẽ rồi đặt canvas lên đó.
+  3. Nhấp canvas bằng thuốc nhuộm và công cụ để vẽ.
+  4. Khi hoàn tất, dùng cọ lưu hoặc /art save để lưu.
 
-  the items you will need to paint.
+  Các thẻ khác có công thức, công cụ và màu thuốc nhuộm.</gradient>
+HELP_RECIPES: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Công thức⊰
 
-  ✸Click to View✸</gradient>'
-HELP_TOOLS: '<gradient:#D6B56D:#C8D6E5>⊱Tools⊰
+  Xem công thức chế tạo cho
+  những vật phẩm cần để vẽ.
 
-  View all the tools that you
+  ✸Nhấp để xem✸</gradient>
+HELP_TOOLS: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Công cụ⊰
 
-  can use to help you paint.
+  Xem các công cụ hỗ trợ
+  khi bạn vẽ.
 
-  ✸Click to View✸</gradient>'
-HELP_DYES: '<gradient:#D6B56D:#C8D6E5>⊱Dyes⊰
+  ✸Nhấp để xem✸</gradient>
+HELP_DYES: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Thuốc nhuộm⊰
 
-  View all the dye colours
+  Xem các màu thuốc nhuộm
+  có thể dùng để vẽ.
 
-  that you can paint with.
+  ✸Nhấp để xem✸</gradient>
+HELP_LIST: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Tác phẩm⊰
 
-  ✸Click to View✸</gradient>'
-HELP_LIST: '<gradient:#D6B56D:#C8D6E5>⊱Artworks⊰
+  ✺Xem tác phẩm người chơi✺
 
-  ✺View Player Art✺
+  Xem tác phẩm của bạn hoặc
+  của người chơi khác theo họa sĩ.
 
-  View your artwork or view other
+  ✸Nhấp để xem✸</gradient>
+HELP_CLOSE: |-
+  <gradient:#D6B56D:#C8D6E5>⊱Quay lại⊰
 
-  players'' work grouped by artist.
+  ﴾Đóng menu﴿</gradient>
+INFO_DYES: |-
+  <gradient:#8FC7FF:#B8E6C9>⊱Màu thuốc nhuộm⊰
 
-  ✸Click to view✸</gradient>'
-HELP_CLOSE: '<gradient:#D6B56D:#C8D6E5>⊱Back⊰
+  Nhấp canvas bằng các thuốc nhuộm này
+  để vẽ.
 
-  ﴾Close Menu﴿</gradient>'
-INFO_DYES: '<gradient:#8FC7FF:#B8E6C9>⊱Dye Colours⊰
+  • Nhấp trái: vẽ điểm ảnh
+  • Nhấp phải: vẽ đường
 
-  Click your canvas with any of these
+  Di chuột lên vật phẩm để xem thêm.</gradient>
+INFO_RECIPES: |-
+  <gradient:#8FC7FF:#B8E6C9>⊱Trợ giúp công thức⊰
 
-  dyes to paint.
+  Chế tạo tác phẩm với bản đồ trống
+  để tạo bản sao.
+  Chỉ tác giả gốc mới tạo được bản sao.
 
+  Di chuột lên vật phẩm để xem thêm.</gradient>
+INFO_TOOLS: |-
+  <gradient:#8FC7FF:#B8E6C9>⊱Trợ giúp công cụ⊰
 
-  • Left-Click to draw pixels
+  Dùng các công cụ này cùng thuốc nhuộm
+  để vẽ dễ hơn.
 
-  • Right-Click to draw lines
+  Di chuột lên vật phẩm để xem thêm.</gradient>
+TOOL_DYE: |-
+  <gradient:#8FC7FF:#B8E6C9>⊱Thuốc nhuộm⊰
+  Nhấp trái: vẽ điểm ảnh
+  Nhấp phải: vẽ đường
+  ✸Nhấp để xem✸</gradient>
+TOOL_PAINTBUCKET: |-
+  <gradient:#8FC7FF:#B8E6C9>Xô
 
+  Nhấp trái: tô một vùng canvas
+  bằng thuốc nhuộm ở tay phụ.
 
-  Hover items for more info.</gradient>'
-INFO_RECIPES: '<gradient:#8FC7FF:#B8E6C9>⊱Recipe Help⊰
+  Nhấp phải: hoàn tác lần tô gần nhất.</gradient>
+TOOL_COAL: |-
+  <gradient:#8FC7FF:#B8E6C9>Than
 
-  Craft any artwork with a blank map
+  Nhấp trái: làm tối điểm ảnh.
 
-  to create a copy. Only the original
+  Nhấp phải: làm tối đường.</gradient>
+TOOL_FEATHER: |-
+  <gradient:#8FC7FF:#B8E6C9>Lông vũ
 
-  author of an artwork will be able to
+  Nhấp trái: làm sáng điểm ảnh.
 
-  make copies.
+  Nhấp phải: làm sáng đường.</gradient>
+TOOL_COMPASS: |-
+  <gradient:#8FC7FF:#B8E6C9>La bàn
 
-  Hover items to view info.</gradient>'
-INFO_TOOLS: '<gradient:#8FC7FF:#B8E6C9>⊱Tool Help⊰
+  Nhấp trái: lật ngang.
 
-  You can use these items along with
+  Nhấp phải: lật dọc.</gradient>
+TOOL_SPONGE: |-
+  <gradient:#8FC7FF:#B8E6C9>Bọt biển
 
-  Dyes to help you paint.
+  Nhấp trái: lấy màu.
 
-  Hover items to view info.</gradient>'
-TOOL_DYE: "<gradient:#8FC7FF:#B8E6C9>⊱Dyes⊰\n Left-Click to draw pixels\n Right-Click to draw lines\n✸Click to view✸</gradient>"
-TOOL_PAINTBUCKET: '<gradient:#8FC7FF:#B8E6C9>Bucket
+  Nhấp phải: vẽ bằng màu đã lấy.</gradient>
+RECIPE_EASEL: |-
+  <gradient:#8FC7FF:#B8E6C9>Ngồi ở đây!
 
-  Left-Click to fill an area of
+  Dùng để chỉnh sửa tác phẩm.
 
-  the canvas with the dye in your
+  Nhấp phải để đặt.
 
-  offhand.
+  Nếu phá giá vẽ khi chưa lưu,
+  bức vẽ trên đó sẽ bị xóa.
 
-  Right-Click to undo last fill.</gradient>'
-TOOL_COAL: '<gradient:#8FC7FF:#B8E6C9>Coal
+  Hãy lưu trước!</gradient>
+RECIPE_CANVAS: |-
+  <gradient:#8FC7FF:#B8E6C9>Vẽ ở đây!
 
-  Left-Click to darken pixels.
+  Dùng trên giá vẽ
+  để bắt đầu vẽ.</gradient>
+RECIPE_PAINT_BRUSH: |-
+  <gradient:#8FC7FF:#B8E6C9>Cọ lưu
 
-  Right-Click to darken lines.</gradient>'
-TOOL_FEATHER: '<gradient:#8FC7FF:#B8E6C9>Feather
+  Ngồi ở giá vẽ với canvas
+  để lưu tranh.</gradient>
+CONSOLE_HELP: |-
+  <gradient:#D6B56D:#C8D6E5>---------------------------------[Eartopia Art] Lệnh console---------------------------------
 
-  Left-Click to lighten pixels.
-
-  Right-Click to lighten lines.</gradient>'
-TOOL_COMPASS: '<gradient:#8FC7FF:#B8E6C9>Compass
-
-  Left-Click to flip horizontally.
-
-  Right-Click to flip vertically.</gradient>'
-TOOL_SPONGE: '<gradient:#8FC7FF:#B8E6C9>Sponge
-
-  Left-Click to grab a colour.
-
-  Right-Click to paint with the colour.</gradient>'
-RECIPE_EASEL: '<gradient:#8FC7FF:#B8E6C9>Sit at me!
-
-  Use to edit artworks
-
-  Right click to place
-
-  /art break to break
-
-  Breaking the easel deletes
-
-  any painting on it.
-
-  Save first!</gradient>'
-RECIPE_CANVAS: '<gradient:#8FC7FF:#B8E6C9>Paint on me!
-
-  Use on an Easel
-
-  to start painting.</gradient>'
-RECIPE_PAINT_BRUSH: '<gradient:#8FC7FF:#B8E6C9>Paint Brush
-
-  Sit at an Easel and
-
-  Canvas to save a painting.</gradient>'
-CONSOLE_HELP: '<gradient:#D6B56D:#C8D6E5>---------------------------------[Eartopia Art] Console Commands:---------------------------------
-
-  Use /art  to access the help GUI.
-
-  Use /art save \<title>  to save an artwork.
-
-  Use /art search [--mine|--player \<playername>] \<title> to search for artwork.</gradient>'
-DYE_BLACK: <gradient:#8FC7FF:#B8E6C9>Black</gradient>
-DYE_RED: <gradient:#8FC7FF:#B8E6C9>Red</gradient>
-DYE_GREEN: <gradient:#8FC7FF:#B8E6C9>Green</gradient>
-DYE_BROWN: <gradient:#8FC7FF:#B8E6C9>Brown</gradient>
-DYE_BLUE: <gradient:#8FC7FF:#B8E6C9>Blue</gradient>
-DYE_PURPLE: <gradient:#8FC7FF:#B8E6C9>Purple</gradient>
-DYE_CYAN: <gradient:#8FC7FF:#B8E6C9>Cyan</gradient>
-DYE_SILVER: <gradient:#8FC7FF:#B8E6C9>Silver</gradient>
-DYE_GRAY: <gradient:#8FC7FF:#B8E6C9>Gray</gradient>
-DYE_PINK: <gradient:#8FC7FF:#B8E6C9>Pink</gradient>
-DYE_LIME: <gradient:#8FC7FF:#B8E6C9>Lime</gradient>
-DYE_YELLOW: <gradient:#8FC7FF:#B8E6C9>Yellow</gradient>
-DYE_LIGHT_BLUE: <gradient:#8FC7FF:#B8E6C9>Light Blue</gradient>
-DYE_MAGENTA: <gradient:#8FC7FF:#B8E6C9>Magenta</gradient>
-DYE_ORANGE: <gradient:#8FC7FF:#B8E6C9>Orange</gradient>
-DYE_WHITE: <gradient:#8FC7FF:#B8E6C9>White</gradient>
-DYE_CREAM: <gradient:#8FC7FF:#B8E6C9>Cream</gradient>
-DYE_COFFEE: <gradient:#8FC7FF:#B8E6C9>Coffee</gradient>
-DYE_GRAPHITE: <gradient:#8FC7FF:#B8E6C9>Graphite</gradient>
-DYE_GUNPOWDER: <gradient:#8FC7FF:#B8E6C9>Gunpowder</gradient>
-DYE_MAROON: <gradient:#8FC7FF:#B8E6C9>Maroon</gradient>
-DYE_AQUA: <gradient:#8FC7FF:#B8E6C9>Aqua</gradient>
-DYE_GRASS: <gradient:#8FC7FF:#B8E6C9>Grass</gradient>
-DYE_GOLD: <gradient:#8FC7FF:#B8E6C9>Gold</gradient>
-DYE_VOID: <gradient:#8FC7FF:#B8E6C9>Transparent</gradient>
-DYE_COAL: <gradient:#8FC7FF:#B8E6C9>Shade</gradient>
-DYE_FEATHER: <gradient:#8FC7FF:#B8E6C9>Tint</gradient>
-DYE_ICE: <gradient:#8FC7FF:#B8E6C9>Ice-Blue</gradient>
-DYE_LEAVES: <gradient:#8FC7FF:#B8E6C9>Leaf-Green</gradient>
-DYE_SNOW: <gradient:#8FC7FF:#B8E6C9>Snow-White</gradient>
-DYE_LIGHT_GRAY: <gradient:#8FC7FF:#B8E6C9>Light Gray</gradient>
-DYE_STONE: <gradient:#8FC7FF:#B8E6C9>Ghast-Gray</gradient>
-DYE_BRICK: <gradient:#8FC7FF:#B8E6C9>Brick-Red</gradient>
-DYE_LAPIS: <gradient:#8FC7FF:#B8E6C9>Deep-Blue</gradient>
-DYE_EMERALD: <gradient:#8FC7FF:#B8E6C9>Emerald-Green</gradient>
-DYE_LIGHT_WOOD: <gradient:#8FC7FF:#B8E6C9>Caramel Brown</gradient>
-DYE_WATER: <gradient:#8FC7FF:#B8E6C9>Water-Blue</gradient>
-DYE_DARK_WOOD: <gradient:#8FC7FF:#B8E6C9>Wood-Brown</gradient>
-DYE_WHITE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Egg-White</gradient>
-DYE_ORANGE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Burnt Orange</gradient>
-DYE_MAGENTA_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Beet-Red</gradient>
-DYE_LIGHT_BLUE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Lavender Purple</gradient>
-DYE_YELLOW_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Glowstone Yellow</gradient>
-DYE_LIME_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Slime Green</gradient>
-DYE_PINK_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Brown-Brick Red</gradient>
-DYE_GRAY_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Dark-Chocolate Brown</gradient>
-DYE_LIGHT_GRAY_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Mushroom-brown</gradient>
-DYE_CYAN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Iron-gray</gradient>
-DYE_PURPLE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Chrous Fruit Purple</gradient>
-DYE_BLUE_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Plum Purple</gradient>
-DYE_BROWN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Podzol Brown</gradient>
-DYE_GREEN_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Mold Green</gradient>
-DYE_RED_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Apple Red</gradient>
-DYE_BLACK_TERRACOTTA: <gradient:#8FC7FF:#B8E6C9>Almost-Black Brown</gradient>
-DYE_CRIMSON_NYLIUM: <gradient:#8FC7FF:#B8E6C9>Crimson Nylium</gradient>
-DYE_CRIMSON_STEM: <gradient:#8FC7FF:#B8E6C9>Crimson Stem</gradient>
-DYE_CRIMSON_HYPHAE: <gradient:#8FC7FF:#B8E6C9>Crimson Gyphae</gradient>
-DYE_WARPNED_NYLIUM: <gradient:#8FC7FF:#B8E6C9>Warped Nylium</gradient>
-DYE_WARPED_STEM: <gradient:#8FC7FF:#B8E6C9>Warped Stem</gradient>
-DYE_WARPED_HYPHAE: <gradient:#8FC7FF:#B8E6C9>Warped Hyphae</gradient>
-DYE_WARPED_WART_BLOCK: <gradient:#8FC7FF:#B8E6C9>Warped Wart</gradient>
-DYE_DEEPSLATE: <gradient:#8FC7FF:#B8E6C9>Cobbled Deepslate</gradient>
-DYE_RAW_IRON: <gradient:#8FC7FF:#B8E6C9>Raw Iron</gradient>
-DYE_GLOW_LICHEN: <gradient:#8FC7FF:#B8E6C9>Glow Lichen</gradient>
+  Dùng /art để mở GUI trợ giúp.
+  Dùng /art save \<tên> để lưu tác phẩm.
+  Dùng /art search [--mine|--player \<người chơi>] \<tên> để tìm tác phẩm.</gradient>
+DYE_BLACK: '<gradient:#8FC7FF:#B8E6C9>Đen</gradient>'
+DYE_RED: '<gradient:#8FC7FF:#B8E6C9>Đỏ</gradient>'
+DYE_GREEN: '<gradient:#8FC7FF:#B8E6C9>Xanh lá</gradient>'
+DYE_BROWN: '<gradient:#8FC7FF:#B8E6C9>Nâu</gradient>'
+DYE_BLUE: '<gradient:#8FC7FF:#B8E6C9>Xanh dương</gradient>'
+DYE_PURPLE: '<gradient:#8FC7FF:#B8E6C9>Tím</gradient>'
+DYE_CYAN: '<gradient:#8FC7FF:#B8E6C9>Xanh ngọc</gradient>'
+DYE_SILVER: '<gradient:#8FC7FF:#B8E6C9>Bạc</gradient>'
+DYE_GRAY: '<gradient:#8FC7FF:#B8E6C9>Xám</gradient>'
+DYE_PINK: '<gradient:#8FC7FF:#B8E6C9>Hồng</gradient>'
+DYE_LIME: '<gradient:#8FC7FF:#B8E6C9>Xanh lime</gradient>'
+DYE_YELLOW: '<gradient:#8FC7FF:#B8E6C9>Vàng</gradient>'
+DYE_LIGHT_BLUE: '<gradient:#8FC7FF:#B8E6C9>Xanh dương nhạt</gradient>'
+DYE_MAGENTA: '<gradient:#8FC7FF:#B8E6C9>Hồng tím</gradient>'
+DYE_ORANGE: '<gradient:#8FC7FF:#B8E6C9>Cam</gradient>'
+DYE_WHITE: '<gradient:#8FC7FF:#B8E6C9>Trắng</gradient>'
+DYE_CREAM: '<gradient:#8FC7FF:#B8E6C9>Kem</gradient>'
+DYE_COFFEE: '<gradient:#8FC7FF:#B8E6C9>Cà phê</gradient>'
+DYE_GRAPHITE: '<gradient:#8FC7FF:#B8E6C9>Than chì</gradient>'
+DYE_GUNPOWDER: '<gradient:#8FC7FF:#B8E6C9>Màu thuốc súng</gradient>'
+DYE_MAROON: '<gradient:#8FC7FF:#B8E6C9>Đỏ nâu</gradient>'
+DYE_AQUA: '<gradient:#8FC7FF:#B8E6C9>Xanh nước</gradient>'
+DYE_GRASS: '<gradient:#8FC7FF:#B8E6C9>Xanh cỏ</gradient>'
+DYE_GOLD: '<gradient:#8FC7FF:#B8E6C9>Vàng kim</gradient>'
+DYE_VOID: '<gradient:#8FC7FF:#B8E6C9>Trong suốt</gradient>'
+DYE_COAL: '<gradient:#8FC7FF:#B8E6C9>Đổ bóng</gradient>'
+DYE_FEATHER: '<gradient:#8FC7FF:#B8E6C9>Làm sáng</gradient>'
+DYE_ICE: '<gradient:#8FC7FF:#B8E6C9>Xanh băng</gradient>'
+DYE_LEAVES: '<gradient:#8FC7FF:#B8E6C9>Xanh lá cây</gradient>'
+DYE_SNOW: '<gradient:#8FC7FF:#B8E6C9>Trắng tuyết</gradient>'
+DYE_LIGHT_GRAY: '<gradient:#8FC7FF:#B8E6C9>Xám nhạt</gradient>'
+DYE_STONE: '<gradient:#8FC7FF:#B8E6C9>Xám ghast</gradient>'
+DYE_BRICK: '<gradient:#8FC7FF:#B8E6C9>Đỏ gạch</gradient>'
+DYE_LAPIS: '<gradient:#8FC7FF:#B8E6C9>Xanh đậm</gradient>'
+DYE_EMERALD: '<gradient:#8FC7FF:#B8E6C9>Xanh lục bảo</gradient>'
+DYE_LIGHT_WOOD: '<gradient:#8FC7FF:#B8E6C9>Nâu caramel</gradient>'
+DYE_WATER: '<gradient:#8FC7FF:#B8E6C9>Xanh nước</gradient>'
+DYE_DARK_WOOD: '<gradient:#8FC7FF:#B8E6C9>Nâu gỗ</gradient>'
+DYE_WHITE_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Trắng ngà</gradient>'
+DYE_ORANGE_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Cam cháy</gradient>'
+DYE_MAGENTA_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Đỏ củ dền</gradient>'
+DYE_LIGHT_BLUE_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Tím oải hương</gradient>'
+DYE_YELLOW_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Vàng đá phát sáng</gradient>'
+DYE_LIME_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Xanh slime</gradient>'
+DYE_PINK_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Đỏ gạch nâu</gradient>'
+DYE_GRAY_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Nâu sô-cô-la đậm</gradient>'
+DYE_LIGHT_GRAY_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Nâu nấm</gradient>'
+DYE_CYAN_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Xám sắt</gradient>'
+DYE_PURPLE_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Tím quả chorus</gradient>'
+DYE_BLUE_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Tím mận</gradient>'
+DYE_BROWN_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Nâu podzol</gradient>'
+DYE_GREEN_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Xanh rêu</gradient>'
+DYE_RED_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Đỏ táo</gradient>'
+DYE_BLACK_TERRACOTTA: '<gradient:#8FC7FF:#B8E6C9>Nâu gần đen</gradient>'
+DYE_CRIMSON_NYLIUM: '<gradient:#8FC7FF:#B8E6C9>Nylium đỏ thẫm</gradient>'
+DYE_CRIMSON_STEM: '<gradient:#8FC7FF:#B8E6C9>Thân đỏ thẫm</gradient>'
+DYE_CRIMSON_HYPHAE: '<gradient:#8FC7FF:#B8E6C9>Sợi nấm đỏ thẫm</gradient>'
+DYE_WARPNED_NYLIUM: '<gradient:#8FC7FF:#B8E6C9>Nylium kỳ dị</gradient>'
+DYE_WARPED_STEM: '<gradient:#8FC7FF:#B8E6C9>Thân kỳ dị</gradient>'
+DYE_WARPED_HYPHAE: '<gradient:#8FC7FF:#B8E6C9>Sợi nấm kỳ dị</gradient>'
+DYE_WARPED_WART_BLOCK: '<gradient:#8FC7FF:#B8E6C9>Bướu kỳ dị</gradient>'
+DYE_DEEPSLATE: '<gradient:#8FC7FF:#B8E6C9>Đá phiến sâu cuội</gradient>'
+DYE_RAW_IRON: '<gradient:#8FC7FF:#B8E6C9>Sắt thô</gradient>'
+DYE_GLOW_LICHEN: '<gradient:#8FC7FF:#B8E6C9>Địa y phát sáng</gradient>'
 ILLEGAL_EXPRESSIONS: ''

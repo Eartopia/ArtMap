@@ -38,7 +38,9 @@ public final class MenuHandler {
     public boolean isTrackingPlayer(Player player) {
         //condense the color codes to a single replaceable character, Lowercase to avoid colorcodes changing case
         String invTitle = showColorCodes(player.getOpenInventory().getTitle()).toLowerCase();
-        return invTitle.startsWith(menuKey);
+        String localizedMenuKey = Lang.withSender(player,
+                () -> showColorCodes(Lang.MenuTitle.MENU_HEADER.get().trim().toLowerCase()));
+        return invTitle.startsWith(menuKey) || invTitle.startsWith(localizedMenuKey);
     }
 
     public void openMenu(Player viewer, CacheableMenu menu) {

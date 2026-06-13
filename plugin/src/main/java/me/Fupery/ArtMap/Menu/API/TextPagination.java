@@ -25,7 +25,7 @@ public class TextPagination {
         this.text = text;
         this.currentPage = 1;
         this.headerText = headerText;
-        this.lastpage = (text.length/MAX_LINES)+1; //0 pages doesnt make much sense
+        this.lastpage = Math.max(1, ((text.length - 1) / MAX_LINES) + 1); //0 pages doesnt make much sense
     }
     
 
@@ -44,9 +44,10 @@ public class TextPagination {
     }
 
     public void sendPlayerPage(Player player, int page) {
+        page = Math.max(1, Math.min(page, lastpage));
         this.currentPage = page;
         int startIndex = MAX_LINES * (page-1);
-        player.spigot().sendMessage(buildHeader());
+        player.spigot().sendMessage(buildHeader(player));
         for(int i = startIndex; i<text.length && (i-startIndex)<MAX_LINES; i++) {
             player.spigot().sendMessage(text[i]);
         }
@@ -56,7 +57,7 @@ public class TextPagination {
         return this.id;
     }
 
-    public TextComponent buildHeader() {
+    public TextComponent buildHeader(Player player) {
         TextComponent header = new TextComponent();
         //back arrows 
         if(currentPage>1) {
@@ -69,10 +70,11 @@ public class TextPagination {
             header.addExtra(ChatColor.GRAY + " **");
         }
         // current page text
-        String middle = ChatColor.GOLD + headerText + " :: " + ChatColor.YELLOW + Lang.SEARCH_PAGE.get() + " " 
-            + ChatColor.RED +  currentPage + Lang.SEARCH_PAGE_SEPERATOR.get() + lastpage;
+        String middle = ChatColor.GOLD + headerText + " :: " + ChatColor.YELLOW + Lang.SEARCH_PAGE.get(player) + " "
+            + ChatColor.RED +  currentPage + Lang.SEARCH_PAGE_SEPERATOR.get(player) + lastpage;
             
-        int edgeSize = ((MAX_COLUMNS - middle.length())/2)-4;
+        int visibleMiddleLength = ChatColor.stripColor(middle).length();
+        int edgeSize = Math.max(0, ((MAX_COLUMNS - visibleMiddleLength)/2)-4);
         StringBuilder sb = new StringBuilder(edgeSize);
         for(int i=0; i<edgeSize;i++) {
             sb.append(ChatColor.GRAY + "*");

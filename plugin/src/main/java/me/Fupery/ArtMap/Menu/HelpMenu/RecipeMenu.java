@@ -80,19 +80,19 @@ public class RecipeMenu extends BasicMenu implements ChildMenu {
 
         @Override
         public void onClick(Player player, ClickType clickType) {
-            if (adminMenu) {
-                if (clickType == ClickType.LEFT) {
-                    openRecipePreview(player);
-                } else if (clickType == ClickType.RIGHT) {
-                    ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, recipe.getItem()));
-                }
-            } else {
+	            if (adminMenu) {
+	                if (clickType == ClickType.LEFT) {
+	                    openRecipePreview(player);
+	                } else if (clickType == ClickType.RIGHT) {
+	                    ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, recipe.getItem()));
+	                }
+	            } else {
                 openRecipePreview(player);
             }
         }
 
         private void openRecipePreview(Player player) {
-            ArtMap.instance().getMenuHandler().openMenu(player, new RecipePreview(recipe));
+            ArtMap.instance().getMenuHandler().openMenu(player, new RecipePreview(recipe, player));
         }
     }
 }

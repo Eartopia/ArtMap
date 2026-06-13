@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import com.astatine.eartopia.i18n.api.EartopiaI18n;
 import net.kyori.adventure.text.Component;
@@ -26,11 +27,14 @@ import net.md_5.bungee.api.chat.TextComponent;
 public enum Lang implements LangSet<String> {
 
     COMMAND_SAVE, COMMAND_DELETE, COMMAND_PREVIEW, COMMAND_RESTORE, COMMAND_BACKUP, COMMAND_LOOKUP, COMMAND_EXPORT, COMMAND_IMPORT, COMMAND_REPAIR, COMMAND_CLEAR, HELP, GENERIC_ERROR,
-    EXPORT_START, EXPORT_COMPLETE, EXPORT_EXISTS, EXPORT_MISSING_MAP, IMPORT_FILE_MISSING, IMPORT_AVAILABLE, IMPORT_QUEUED,
+    EXPORT_USAGE, EXPORT_START, EXPORT_COMPLETE, EXPORT_EXISTS, EXPORT_MISSING_MAP, IMPORT_USAGE, TEST_USAGE, IMPORT_FILE_MISSING, IMPORT_AVAILABLE, IMPORT_QUEUED,
     CONVERT_FLAT_NEEDED, CONVERT_V2_NEEDED, CONVERT_FLAT_FORCED, CONVERT_V2_FORCED, CONVERT_IMPORT_HINT, CONVERT_NOT_NEEDED, CONVERT_UPGRADE_NOTICE,
+    CONVERT_EXPORT_EMPTY, CONVERT_EXPORT_COMPLETE, CONVERT_EXPORT_WRITE_FAILED, CONVERT_EXPORT_CREATE_FAILED, CONVERT_FLAT_START, CONVERT_V2_START,
+    CONVERT_ONCE_HINT, CONVERT_FLAT_DISABLE_FAILED, CONVERT_MAP_ACCESS_FAILED, CONVERT_ALREADY_EXISTS, CONVERT_ARTWORK_START, CONVERT_ARTWORK_FAILED,
+    CONVERT_DATABASE_ERROR, CONVERT_V2_MOVE_FAILED,
     REPAIR_SCAN_QUEUED, REPAIR_REPAIR_QUEUED, REPAIR_ARTWORK_REPAIRED, REPAIR_ARTWORK_FAILED, REPAIR_ARTWORK_CORRUPTED, REPAIR_ARTWORK_OK,
-    PAGE_SYNTAX_INVALID, PAGE_FORMAT_INVALID, PAGE_PLAYER_NOT_FOUND, PAGE_EXPIRED, GIVE_UNSAVED_NOT_FOUND, ARTIST_HEADS_LOADING, SAVE_USAGE,
-    SAVE_SUCCESS, SAVE_FAILURE, DELETED, DELETE_USAGE, PREVIEWING, NEED_CANVAS, NO_CONSOLE, PLAYER_NOT_FOUND, NO_PERM, NOT_RIDING_EASEL, NOT_YOUR_EASEL, REPAIR_USAGE, ERROR_ON_EASEL,
+    PAGE_SYNTAX_INVALID, PAGE_FORMAT_INVALID, PAGE_PLAYER_NOT_FOUND, PAGE_EXPIRED, GIVE_USAGE, GIVE_UNSAVED_NOT_FOUND, ARTIST_HEADS_LOADING, SAVE_USAGE,
+    SAVE_SUCCESS, SAVE_FAILURE, DELETED, DELETE_USAGE, PREVIEW_USAGE, PREVIEWING, NEED_CANVAS, NO_CONSOLE, PLAYER_NOT_FOUND, NO_PERM, NOT_RIDING_EASEL, NOT_YOUR_EASEL, REPAIR_USAGE, ERROR_ON_EASEL,
     BREAK_CANVAS, MAP_NOT_FOUND, NO_ARTWORKS, NO_CRAFT_PERM, BAD_TITLE, MISSING_TITLE, TITLE_USED, EMPTY_HAND_PREVIEW, SAVE_ARTWORK, SAVE_ARTWORK_2, 
     INVALID_DATA_TABLES, CANNOT_BUILD_DATABASE, MAP_ID_MISSING, RESTORED_SUCCESSFULY, BUTTON_CLICK, BUTTON_CLOSE, BUTTON_BACK, RECIPE_BUTTON, RECIPE_PLAYER_MAP_COPY, RECIPE_PLAYER_MAP_COPY_MISSING,
     ADMIN_RECIPE, RECIPE_HELP, RECIPE_EASEL_NAME, RECIPE_CANVAS_NAME, RECIPE_PAINT_BRUSH_NAME, RECIPE_ARTWORK_ARTIST, BUTTON_RENAME_NAME, BUTTON_DELETE_NAME, 
@@ -44,11 +48,12 @@ public enum Lang implements LangSet<String> {
     DYE_ORANGE_TERRACOTTA, DYE_WHITE_TERRACOTTA, DYE_STONE, DYE_LIGHT_GRAY, DYE_BRICK, DYE_LAPIS, DYE_EMERALD, DYE_LIGHT_WOOD, DYE_WATER, DYE_DARK_WOOD,
     DYE_CRIMSON_NYLIUM, DYE_CRIMSON_STEM, DYE_CRIMSON_HYPHAE, DYE_WARPNED_NYLIUM, DYE_WARPED_STEM, DYE_WARPED_HYPHAE, DYE_WARPED_WART_BLOCK,
     DYE_DEEPSLATE, DYE_RAW_IRON, DYE_GLOW_LICHEN,
-    SEARCH_USAGE, SEARCH_PREVIEW_BUTTON, SEARCH_PREVIEW_HOVER, SEARCH_GIVE_BUTTON, SEARCH_GIVE_HOVER, SEARCH_ARTIST_HOVER, SEARCH_ARTISTS, SEARCH_ARTWORKS, SEARCH_TITLE, SEARCH_PAGE,
+	    SEARCH_USAGE, SEARCH_PREVIEW_BUTTON, SEARCH_PREVIEW_HOVER, SEARCH_GIVE_BUTTON, SEARCH_GIVE_HOVER, SEARCH_ARTIST_HOVER, SEARCH_ARTISTS, SEARCH_ARTWORKS, SEARCH_TITLE, SEARCH_TRUNCATED, SEARCH_PAGE,
     SEARCH_PAGE_SEPERATOR, SEARCH_BY, ITEM_SPONGE_MESSAGE, ARTKIT_NEXT, ARTKIT_PREV;
 
     public static final String PREFIX = LegacyStyle.gradient("[Eartopia Art] ") + ChatColor.RESET;
     private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.legacySection();
+    private static final ThreadLocal<CommandSender> RENDER_CONTEXT = new ThreadLocal<>();
     private static JavaPlugin javaPlugin;
     private static EartopiaI18n i18n;
     //private static final char EIGHT_POINTED_STAR = '\u2737';
@@ -107,7 +112,8 @@ public enum Lang implements LangSet<String> {
 
     @Override
     public String get() {
-        return message;
+        CommandSender sender = RENDER_CONTEXT.get();
+        return sender == null ? message : localize(sender, name(), message);
     }
 
     public String get(CommandSender sender) {
@@ -120,6 +126,27 @@ public enum Lang implements LangSet<String> {
 
     public static String style(String raw) {
         return LegacyStyle.message(raw);
+    }
+
+    public static <T> T withSender(CommandSender sender, Supplier<T> supplier) {
+        CommandSender previous = RENDER_CONTEXT.get();
+        RENDER_CONTEXT.set(sender);
+        try {
+            return supplier.get();
+        } finally {
+            if (previous == null) {
+                RENDER_CONTEXT.remove();
+            } else {
+                RENDER_CONTEXT.set(previous);
+            }
+        }
+    }
+
+    public static void withSender(CommandSender sender, Runnable runnable) {
+        withSender(sender, () -> {
+            runnable.run();
+            return null;
+        });
     }
 
     public enum MenuTitle implements LangSet<String> {
@@ -138,7 +165,8 @@ public enum Lang implements LangSet<String> {
 
         @Override
         public String get() {
-            return message;
+            CommandSender sender = RENDER_CONTEXT.get();
+            return sender == null ? message : localize(sender, name(), message);
        }
 
         public String get(CommandSender sender) {
@@ -167,6 +195,10 @@ public enum Lang implements LangSet<String> {
 
         @Override
         public String[] get() {
+            CommandSender sender = RENDER_CONTEXT.get();
+            if (sender != null) {
+                return localizeArray(sender, name(), messages);
+            }
             return Arrays.copyOf(messages, messages.length);
        }
 

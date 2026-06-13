@@ -17,13 +17,33 @@ import me.Fupery.ArtMap.Menu.Handler.MenuHandler;
 
 public class HelpMenu extends BasicMenu {
 
-    public static final String CLICK = ChatColor.GREEN + Lang.BUTTON_CLICK.get();
-	public static final String DELETE_NAME = ChatColor.RED + Lang.BUTTON_DELETE_NAME.get();
-	public static final String DELETE_TEXT = ChatColor.RED + Lang.BUTTON_DELETE_TEXT.get();
-	public static final String RENAME_NAME = ChatColor.GREEN + Lang.BUTTON_RENAME_NAME.get();
-	public static final String RENAME_TEXT = ChatColor.GREEN + Lang.BUTTON_RENAME_TEXT.get();
-	public static final String ACCEPT_NAME = ChatColor.GREEN + Lang.BUTTON_ACCEPT_NAME.get();
-	public static final String ACCEPT_TEXT = ChatColor.GREEN + Lang.BUTTON_ACCEPT_TEXT.get();
+    public static String click() {
+        return ChatColor.GREEN + Lang.BUTTON_CLICK.get();
+    }
+
+	public static String deleteName() {
+		return ChatColor.RED + Lang.BUTTON_DELETE_NAME.get();
+	}
+
+	public static String deleteText() {
+		return ChatColor.RED + Lang.BUTTON_DELETE_TEXT.get();
+	}
+
+	public static String renameName() {
+		return ChatColor.GREEN + Lang.BUTTON_RENAME_NAME.get();
+	}
+
+	public static String renameText() {
+		return ChatColor.GREEN + Lang.BUTTON_RENAME_TEXT.get();
+	}
+
+	public static String acceptName() {
+		return ChatColor.GREEN + Lang.BUTTON_ACCEPT_NAME.get();
+	}
+
+	public static String acceptText() {
+		return ChatColor.GREEN + Lang.BUTTON_ACCEPT_TEXT.get();
+	}
 
     public HelpMenu() {
         super(ChatColor.DARK_BLUE + Lang.MenuTitle.MENU_HELP.get(), InventoryType.HOPPER);

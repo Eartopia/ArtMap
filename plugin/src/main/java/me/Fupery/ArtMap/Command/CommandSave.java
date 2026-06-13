@@ -41,7 +41,7 @@ class CommandSave extends AsyncCommand {
         final Player player = (Player) sender;
 
         if (!this.filter.check(title)) {
-            msg.message = Lang.BAD_TITLE.get();
+            msg.set(Lang.BAD_TITLE);
             return;
         }
 

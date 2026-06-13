@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -31,15 +32,16 @@ public abstract class DatabaseConverter {
         try {
             return this.createExport(force);
         } catch (Exception e) {
-            this.sender.sendMessage(Lang.style("[Eartopia Art] Failure creating export. Check logs for more info."));
+            Lang.CONVERT_EXPORT_CREATE_FAILED.send(sender);
             ArtMap.instance().getLogger().log(Level.SEVERE, "Failure creating export!",e);
             return false;
         }
     }
 
-    protected String export(List<ArtworkExport> export) throws Exception {
+    protected boolean export(List<ArtworkExport> export) throws Exception {
         if(export.isEmpty()) {
-            return "No artwork to export.";
+            sendMessage(Lang.CONVERT_EXPORT_EMPTY);
+            return false;
         }
 
         File exportFile = File.createTempFile("conversion_", ".json", ArtMap.instance().getDataFolder());
@@ -50,17 +52,19 @@ public abstract class DatabaseConverter {
             gson.toJson(export, collectionType, writer);
             writer.flush();
             writer.close();
-            return export.size() + " artworks exported to " + exportFile.getName();
+            sendMessage(Lang.CONVERT_EXPORT_COMPLETE, export.size(), exportFile.getName());
+            return true;
         } catch (IOException e) {
             ArtMap.instance().getLogger().log(Level.WARNING, "Failure writing art export file.", e);
-            return "Failure writing art export file. Check server logs for more inforation.";
+            sendMessage(Lang.CONVERT_EXPORT_WRITE_FAILED);
+            return false;
         }
 
     }
 
-    protected void sendMessage(String msg) {
-        ArtMap.instance().getLogger().info(sender.getName() + " :: " + msg);
-        sender.sendMessage(Lang.style("[Eartopia Art] " + msg));
+    protected void sendMessage(Lang message, Object... args) {
+        ArtMap.instance().getLogger().info("Legacy conversion message " + message.name() + " " + Arrays.toString(args));
+        message.send(sender, args);
     }
 
 }

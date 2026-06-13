@@ -34,7 +34,7 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 	private MapArt artwork;
 
 	public ArtPieceMenu(ArtistArtworksMenu parent, MapArt artwork, Player viewer) {
-		super(String.format(Lang.MenuTitle.MENU_ARTWORK.get(), artwork.getTitle()),0);
+		super(Lang.MenuTitle.MENU_ARTWORK.format(viewer, artwork.getTitle()),0);
 		this.parent = parent;
 		this.artwork = artwork;
 		this.viewer = viewer;
@@ -80,7 +80,7 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 			MapMeta meta = (MapMeta) artwork.getMapItem().getItemMeta();
 			meta.setMapView(ArtMap.getMap(artwork.getMapId()));
 			List<String> lore = meta.getLore();
-			lore.add(HelpMenu.CLICK);
+			lore.add(HelpMenu.click());
 			if (player.hasPermission("artmap.admin")) {
 				lore.add(lore.size(), ChatColor.GOLD + Lang.ADMIN_RECIPE.get());
 			} else if (artwork.getArtistPlayer().equals(player)) {
@@ -105,18 +105,18 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 					Lang.EMPTY_HAND_PREVIEW.send(player);
 				}
 			} else if (clickType == ClickType.RIGHT) {
-				if (player.hasPermission("artmap.admin")) {
-					SoundCompat.BLOCK_CLOTH_FALL.play(player);
-					ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, artwork.getMapItem()));
-				} else if (artwork.getArtistPlayer().equals(player)) {
-					if (player.getInventory().contains(Material.MAP)) {
-						// remove a map from the player
-						HashMap<Integer, ? extends ItemStack> maps = player.getInventory().all(Material.MAP);
-						ItemStack map = maps.entrySet().iterator().next().getValue();
-						map.setAmount(map.getAmount() - 1);
-						ArtMap.instance().getScheduler().SYNC.run(() -> ItemUtils.giveItem(player, artwork.getMapItem()));
+					if (player.hasPermission("artmap.admin")) {
+						SoundCompat.BLOCK_CLOTH_FALL.play(player);
+						ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, artwork.getMapItem()));
+					} else if (artwork.getArtistPlayer().equals(player)) {
+						if (player.getInventory().contains(Material.MAP)) {
+							// remove a map from the player
+							HashMap<Integer, ? extends ItemStack> maps = player.getInventory().all(Material.MAP);
+							ItemStack map = maps.entrySet().iterator().next().getValue();
+							map.setAmount(map.getAmount() - 1);
+							ArtMap.instance().getScheduler().runEntity(player, () -> ItemUtils.giveItem(player, artwork.getMapItem()));
 					} else {
-						player.sendMessage(Lang.RECIPE_PLAYER_MAP_COPY_MISSING.get(player));
+						Lang.RECIPE_PLAYER_MAP_COPY_MISSING.send(player);
 					}
 				} else {
 					Lang.NO_PERM.send(player);
@@ -133,9 +133,9 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 		private DeleteButton(ArtistArtworksMenu parent, MapArt artwork) {
 			super(Material.REDSTONE);
 			ItemMeta meta = new ItemStack(Material.REDSTONE).getItemMeta();
-			meta.setDisplayName(HelpMenu.DELETE_NAME);
+			meta.setDisplayName(HelpMenu.deleteName());
 			List<String> lore = new ArrayList<>();
-			lore.add(HelpMenu.DELETE_TEXT);
+			lore.add(HelpMenu.deleteText());
 			meta.setLore(lore);
 			setItemMeta(meta);
 			this.artwork = artwork;
@@ -145,16 +145,15 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 		@Override
 		public void onClick(Player player, ClickType clickType) {
 
-			if (clickType == ClickType.LEFT) {
-				ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
+				if (clickType == ClickType.LEFT) {
+					ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
 
-				ArtMap.instance().getScheduler().SYNC.run(() -> {
-					ArtMap.instance().getMenuHandler().openMenu(player,
-							new DeleteConfirmationMenu(this.parent, this.artwork, false));
-				});
+					ArtMap.instance().getScheduler().runEntity(player, () -> Lang.withSender(player, () ->
+							ArtMap.instance().getMenuHandler().openMenu(player,
+									new DeleteConfirmationMenu(this.parent, this.artwork, false))));
+				}
 			}
 		}
-	}
 
 	private static class RenameButton extends Button {
 
@@ -164,9 +163,9 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 		private RenameButton(ArtistArtworksMenu menu, MapArt artwork) {
 			super(Material.WRITABLE_BOOK);
 			ItemMeta meta = new ItemStack(Material.REDSTONE).getItemMeta();
-			meta.setDisplayName(HelpMenu.RENAME_NAME);
+			meta.setDisplayName(HelpMenu.renameName());
 			List<String> lore = new ArrayList<>();
-			lore.add(HelpMenu.RENAME_TEXT);
+			lore.add(HelpMenu.renameText());
 			meta.setLore(lore);
 			setItemMeta(meta);
 			this.artwork = artwork;
@@ -176,24 +175,27 @@ public class ArtPieceMenu extends ListMenu implements ChildMenu {
 		@Override
 		public void onClick(Player player, ClickType clickType) {
 
-			if (clickType == ClickType.LEFT) {
-				ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
+				if (clickType == ClickType.LEFT) {
+					ArtMap.instance().getMenuHandler().closeMenu(player, MenuCloseReason.DONE);
 
-				if (this.artwork.getArtist().equals(player.getUniqueId()) || player.hasPermission("artmap.admin")) {
-					AnvilGUI.Builder gui = new AnvilGUI.Builder();
-					gui.plugin(ArtMap.instance()).text(Lang.TITLE_QUESTION.get()).onClick((slot, snapshot) -> {
+					if (this.artwork.getArtist().equals(player.getUniqueId()) || player.hasPermission("artmap.admin")) {
+						AnvilGUI.Builder gui = new AnvilGUI.Builder();
+						gui.plugin(ArtMap.instance()).text(Lang.TITLE_QUESTION.get(player)).onClick((slot, snapshot) -> {
 						//ignore anything that isnt the output slot
-						if(slot != AnvilGUI.Slot.OUTPUT) {
-							return Collections.emptyList();
-						}
-						ArtMap.instance().getScheduler().SYNC.run(() -> {
-							try {
-								ArtMap.instance().getArtDatabase().renameArtwork(this.artwork, snapshot.getText());
-								player.sendMessage(Lang.RENAMED.format(player, this.artwork.getTitle()));
-								ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu.getParent(player));
-							} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
-								ArtMap.instance().getLogger().log(Level.SEVERE, "Rename Artwork Failure!", e);
-								Lang.GENERIC_ERROR.send(player);
+							if(slot != AnvilGUI.Slot.OUTPUT) {
+								return Collections.emptyList();
+							}
+							String newTitle = snapshot.getText();
+							ArtMap.instance().getScheduler().ASYNC.run(() -> {
+								try {
+									ArtMap.instance().getArtDatabase().renameArtwork(this.artwork, newTitle);
+									ArtMap.instance().getScheduler().runEntity(player, () -> {
+										Lang.RENAMED.send(player, this.artwork.getTitle());
+										ArtMap.instance().getMenuHandler().openMenu(player, this.artworkMenu.getParent(player));
+									});
+								} catch (SQLException | NoSuchFieldException | IllegalAccessException e) {
+									ArtMap.instance().getLogger().log(Level.SEVERE, "Rename Artwork Failure!", e);
+									Lang.GENERIC_ERROR.send(player);
             					return; 
 							}
 						});
