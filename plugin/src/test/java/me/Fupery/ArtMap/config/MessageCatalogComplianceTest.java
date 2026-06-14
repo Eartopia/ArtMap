@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -15,6 +16,8 @@ import java.util.Set;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.Test;
+
+import me.Fupery.ArtMap.api.Config.Lang;
 
 public class MessageCatalogComplianceTest {
 
@@ -72,6 +75,51 @@ public class MessageCatalogComplianceTest {
         }
     }
 
+    @Test
+    public void sharedUiGlyphsParseAsPrivateUseCharacters() {
+        for (String locale : REQUIRED_LOCALES) {
+            YamlConfiguration catalog = load(locale);
+            int taggedValues = 0;
+            for (String key : keys(catalog)) {
+                String value = value(catalog, key);
+                if (!value.contains("<font:eartopia:ui>")) {
+                    continue;
+                }
+                taggedValues++;
+                assertFalse(locale + " must not preserve glyph escapes literally for " + key,
+                        value.contains("\\uE"));
+                assertTrue(locale + " must parse a shared UI private-use glyph for " + key,
+                        value.chars().anyMatch(MessageCatalogComplianceTest::isSharedUiGlyph));
+            }
+            assertTrue(locale + " should apply shared UI glyphs to broad chat/status surfaces",
+                    taggedValues >= 80);
+            assertTrue(locale + " must use success glyphs",
+                    value(catalog, "SAVE_SUCCESS").contains("\uE716"));
+            assertTrue(locale + " must use error glyphs",
+                    value(catalog, "SAVE_FAILURE").contains("\uE712"));
+            assertTrue(locale + " must use notice glyphs",
+                    value(catalog, "HELP").contains("\uE721"));
+            assertTrue(locale + " must use warning glyphs",
+                    value(catalog, "TITLE_USED").contains("\uE717"));
+        }
+    }
+
+    @Test
+    public void noContextFallbackStripsRichTextAndGlyphs() throws Exception {
+        Method plainFallback = Lang.class.getDeclaredMethod("plainFallback", String.class);
+        plainFallback.setAccessible(true);
+
+        String plain = (String) plainFallback.invoke(null,
+                "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> "
+                        + "<font:eartopia:ui>\uE712</font> "
+                        + "<gradient:#D98C8C:#D6B56D>You do not have permission to do this.</gradient>");
+
+        assertEquals("[Eartopia Art] You do not have permission to do this.", plain);
+        assertFalse(plain.contains("<font:eartopia:ui>"));
+        assertFalse(plain.contains("<gradient:"));
+        assertFalse(plain.chars().anyMatch(MessageCatalogComplianceTest::isSharedUiGlyph));
+    }
+
     private static YamlConfiguration load(String locale) {
         File file = messagesDirectory().resolve(locale + ".yml").toFile();
         assertTrue("Missing message catalog " + file.getAbsolutePath(), file.isFile());
@@ -92,5 +140,9 @@ public class MessageCatalogComplianceTest {
 
     private static String value(YamlConfiguration configuration, String key) {
         return configuration.getString(key, "");
+    }
+
+    private static boolean isSharedUiGlyph(int codePoint) {
+        return codePoint >= 0xE700 && codePoint <= 0xE7FF;
     }
 }

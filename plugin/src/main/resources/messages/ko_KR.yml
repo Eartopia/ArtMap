@@ -9,91 +9,91 @@ COMMAND_EXPORT: 'export'
 COMMAND_IMPORT: 'import'
 COMMAND_REPAIR: 'repair'
 COMMAND_CLEAR: 'clear'
-HELP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art help로 Eartopia Art 도구를 열 수 있습니다.</gradient>'
-SAVE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art save \<제목>으로 작품을 저장하세요.</gradient>'
-SAVE_SUCCESS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>''<arg0>'' 작품을 저장했습니다.</gradient>'
-SAVE_FAILURE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>''<arg0>'' 작품을 저장하지 못했습니다. 고유한 제목을 사용하세요.</gradient>'
-EASEL_HELP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>우클릭하면 그리기를 시작합니다. 웅크리고 우클릭하면 이젤을 제거합니다.</gradient>'
-REPAIR_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art repair \<-scan|-repair> [ID|이름|-all]로 빈 작품을 검사하거나 복구하세요.</gradient>'
-PAINTING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>염료와 도구로 캔버스에 그려 보세요.</gradient>'
-DELETED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>''<arg0>'' 작품을 삭제했습니다.</gradient>'
-DELETE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art delete \<제목>으로 작품을 삭제하세요.</gradient>'
-PREVIEW_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art preview \<제목>으로 작품을 미리 보세요.</gradient>'
-PREVIEWING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>''<arg0>'' 작품을 미리 봅니다.</gradient>'
-NO_CONSOLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>플레이어만 사용할 수 있는 명령어입니다.</gradient>'
-PLAYER_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>플레이어 ''<arg0>''을(를) 찾을 수 없습니다.</gradient>'
-INVALID_POS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>그곳에는 이젤을 놓을 수 없습니다.</gradient>'
-NO_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>이 작업을 할 권한이 없습니다.</gradient>'
-NO_PERM_ACTION: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>이 작업을 할 권한이 없습니다.</gradient>'
+HELP: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art help로 Eartopia Art 도구를 열 수 있습니다.</gradient>"
+SAVE_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art save \\<제목>으로 작품을 저장하세요.</gradient>"
+SAVE_SUCCESS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>'<arg0>' 작품을 저장했습니다.</gradient>"
+SAVE_FAILURE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>'<arg0>' 작품을 저장하지 못했습니다. 고유한 제목을 사용하세요.</gradient>"
+EASEL_HELP: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>우클릭하면 그리기를 시작합니다. 웅크리고 우클릭하면 이젤을 제거합니다.</gradient>"
+REPAIR_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art repair \\<-scan|-repair> [ID|이름|-all]로 빈 작품을 검사하거나 복구하세요.</gradient>"
+PAINTING: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>염료와 도구로 캔버스에 그려 보세요.</gradient>"
+DELETED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>'<arg0>' 작품을 삭제했습니다.</gradient>"
+DELETE_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art delete \\<제목>으로 작품을 삭제하세요.</gradient>"
+PREVIEW_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art preview \\<제목>으로 작품을 미리 보세요.</gradient>"
+PREVIEWING: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>'<arg0>' 작품을 미리 봅니다.</gradient>"
+NO_CONSOLE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>플레이어만 사용할 수 있는 명령어입니다.</gradient>"
+PLAYER_NOT_FOUND: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#8FC7FF:#B8E6C9>플레이어 '<arg0>'을(를) 찾을 수 없습니다.</gradient>"
+INVALID_POS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>그곳에는 이젤을 놓을 수 없습니다.</gradient>"
+NO_PERM: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>이 작업을 할 권한이 없습니다.</gradient>"
+NO_PERM_ACTION: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>이 작업을 할 권한이 없습니다.</gradient>"
 ELSE_USING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>다른 플레이어가 이 캔버스를 사용 중입니다.</gradient>'
-PAINTBRUSH_GROUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>그리는 동안 붓은 손에 들고 있어 주세요.</gradient>'
-NOT_RIDING_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>먼저 이젤에 앉아 주세요.</gradient>'
-NEED_CANVAS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>이젤에 캔버스를 올려야 그릴 수 있습니다. /art로 도움말을 보세요.</gradient>'
-NOT_YOUR_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9><arg0>님의 작품은 제거할 수 없습니다.</gradient>'
-BREAK_CANVAS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>저장한 뒤 이젤을 웅크리고 우클릭해 제거하세요.</gradient>'
-MAP_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>''<arg0>'' 작품을 찾을 수 없습니다.</gradient>'
-NO_ARTWORKS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>아직 저장된 작품이 없습니다.</gradient>'
-NO_EDIT_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>다른 플레이어의 작품은 편집할 수 없습니다.</gradient>'
-NO_CRAFT_PERM: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>다른 플레이어의 작품은 복사할 수 없습니다.</gradient>'
-BAD_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>제목은 3-16자의 영문/숫자로 입력하세요.</gradient>'
-MISSING_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>제목을 입력하세요.</gradient>'
-TITLE_USED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>이미 사용 중인 제목입니다.</gradient>'
-EMPTY_HAND_PREVIEW: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>빈 손으로 작품을 미리 볼 수 있습니다.</gradient>'
-INVALID_DATA_TABLES: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>데이터 테이블이 올바르지 않아 Eartopia Art를 시작할 수 없습니다.</gradient>'
-CANNOT_BUILD_DATABASE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>작품 데이터베이스를 열 수 없어 Eartopia Art를 중지합니다.</gradient>'
+PAINTBRUSH_GROUND: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>그리는 동안 붓은 손에 들고 있어 주세요.</gradient>"
+NOT_RIDING_EASEL: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>먼저 이젤에 앉아 주세요.</gradient>"
+NEED_CANVAS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>이젤에 캔버스를 올려야 그릴 수 있습니다. /art로 도움말을 보세요.</gradient>"
+NOT_YOUR_EASEL: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9><arg0>님의 작품은 제거할 수 없습니다.</gradient>"
+BREAK_CANVAS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>저장한 뒤 이젤을 웅크리고 우클릭해 제거하세요.</gradient>"
+MAP_NOT_FOUND: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#8FC7FF:#B8E6C9>'<arg0>' 작품을 찾을 수 없습니다.</gradient>"
+NO_ARTWORKS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE717</font> <gradient:#D98C8C:#D6B56D>아직 저장된 작품이 없습니다.</gradient>"
+NO_EDIT_PERM: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>다른 플레이어의 작품은 편집할 수 없습니다.</gradient>"
+NO_CRAFT_PERM: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>다른 플레이어의 작품은 복사할 수 없습니다.</gradient>"
+BAD_TITLE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>제목은 3-16자의 영문/숫자로 입력하세요.</gradient>"
+MISSING_TITLE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>제목을 입력하세요.</gradient>"
+TITLE_USED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE717</font> <gradient:#D98C8C:#D6B56D>이미 사용 중인 제목입니다.</gradient>"
+EMPTY_HAND_PREVIEW: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#8FC7FF:#B8E6C9>빈 손으로 작품을 미리 볼 수 있습니다.</gradient>"
+INVALID_DATA_TABLES: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>데이터 테이블이 올바르지 않아 Eartopia Art를 시작할 수 없습니다.</gradient>"
+CANNOT_BUILD_DATABASE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>작품 데이터베이스를 열 수 없어 Eartopia Art를 중지합니다.</gradient>"
 MAP_ID_MISSING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>지도 ID가 없어 새 ID를 배정합니다.</gradient>'
-RESTORED_SUCCESSFULY: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9><arg0> 작품을 지도 ID <arg1>로 복구했습니다.</gradient>'
-SAVE_ARTWORK: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>먼저 작품을 저장해 주세요.</gradient>'
-SAVE_ARTWORK_2: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>정말 버리려면 저장하지 않고 이젤을 웅크리고 우클릭하세요.</gradient>'
-GENERIC_ERROR: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>문제가 발생했습니다. 스태프에게 문의해 주세요.</gradient>'
-EXPORT_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art export <-all|-artist|-title> [이름] <파일>.json으로 작품을 내보내세요.</gradient>'
-EXPORT_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>작품 <arg0>개를 내보내는 중입니다.</gradient>'
-EXPORT_COMPLETE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품 <arg0>개를 내보냈습니다.</gradient>'
-EXPORT_EXISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>이미 같은 이름의 내보내기 파일이 있습니다. 다른 이름을 사용하세요.</gradient>'
-EXPORT_MISSING_MAP: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D><arg0>에는 저장된 지도 데이터가 없어 건너뛰었습니다.</gradient>'
-IMPORT_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art import <-all|-artist|-title> [이름] <파일>.json으로 작품을 가져오세요.</gradient>'
-TEST_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art test <-create> <개수>로 테스트 작품을 생성합니다. 관리자 전용입니다.</gradient>'
-IMPORT_FILE_MISSING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>가져오기 파일을 찾을 수 없습니다.</gradient>'
-IMPORT_AVAILABLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>가져올 수 있는 작품이 <arg0>개 있습니다.</gradient>'
-IMPORT_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>가져오기를 대기열에 넣었습니다. 작품별 오류는 콘솔에서 확인하세요.</gradient>'
-CONVERT_FLAT_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>이전 flat 데이터베이스 변환이 필요합니다.</gradient>'
-CONVERT_V2_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>이전 V2 데이터베이스 변환이 필요합니다.</gradient>'
-CONVERT_FLAT_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>flat 데이터베이스 내보내기를 강제로 실행합니다.</gradient>'
-CONVERT_V2_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>V2 데이터베이스 내보내기를 강제로 실행합니다.</gradient>'
-CONVERT_IMPORT_HINT: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>위에 표시된 내보내기 파일명으로 /art import -all <filename>을 실행하세요.</gradient>'
-CONVERT_NOT_NEEDED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>변환이 필요 없거나 실패했습니다. 예상과 다르면 콘솔을 확인하세요.</gradient>'
-CONVERT_UPGRADE_NOTICE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>이전 ArtMap 데이터베이스 변환이 필요합니다. /art convert를 사용하세요.</gradient>'
-CONVERT_EXPORT_EMPTY: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>내보낼 작품이 없습니다.</gradient>'
-CONVERT_EXPORT_COMPLETE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품 <arg0>개를 <arg1> 파일로 내보냈습니다.</gradient>'
-CONVERT_EXPORT_WRITE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>내보내기 파일을 쓰지 못했습니다. 서버 로그를 확인하세요.</gradient>'
-CONVERT_EXPORT_CREATE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>변환 내보내기를 만들지 못했습니다. 서버 로그를 확인하세요.</gradient>'
-CONVERT_FLAT_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>이전 ''mapList.yml'' 데이터를 발견했습니다. 새 형식으로 변환합니다.</gradient>'
-CONVERT_V2_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>이전 ''ArtMap.db'' 데이터를 발견했습니다. 새 형식으로 변환합니다.</gradient>'
-CONVERT_ONCE_HINT: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>시간이 걸릴 수 있지만 한 번만 실행하면 됩니다.</gradient>'
-CONVERT_FLAT_DISABLE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>mapList.yml을 비활성화하지 못했습니다. 내보내기를 확인한 뒤 직접 삭제해 주세요.</gradient>'
-CONVERT_MAP_ACCESS_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>''<arg0>'' 작품은 지도 데이터를 읽을 수 없어 건너뜁니다.</gradient>'
-CONVERT_ALREADY_EXISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>''<arg0>'' 작품은 이미 데이터베이스에 있어 건너뜁니다.</gradient>'
-CONVERT_ARTWORK_START: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>''<arg0>'' 작품을 변환합니다.</gradient>'
-CONVERT_ARTWORK_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>''<arg0>'' 작품을 변환하지 못했습니다. 서버 로그를 확인하세요.</gradient>'
-CONVERT_DATABASE_ERROR: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>작품 데이터베이스를 읽지 못했습니다. 서버 로그를 확인하세요.</gradient>'
-CONVERT_V2_MOVE_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>ArtMap.db를 ArtMap.db.off로 옮기지 못했습니다. 내보내기를 확인한 뒤 직접 옮겨 주세요.</gradient>'
-REPAIR_SCAN_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>작품 검사를 대기열에 넣었습니다. 진행 상황은 로그에서 확인하세요.</gradient>'
-REPAIR_REPAIR_QUEUED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>작품 복구를 대기열에 넣었습니다. 진행 상황은 로그에서 확인하세요.</gradient>'
-REPAIR_ARTWORK_REPAIRED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품을 복구했습니다.</gradient>'
-REPAIR_ARTWORK_FAILED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>작품 복구에 실패했습니다. 로그를 확인하세요.</gradient>'
-REPAIR_ARTWORK_CORRUPTED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>작품 데이터가 손상되어 있습니다.</gradient>'
-REPAIR_ARTWORK_OK: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품 상태가 정상입니다.</gradient>'
-PAGE_SYNTAX_INVALID: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>페이지 링크가 완전하지 않습니다. 검색을 다시 실행하세요.</gradient>'
-PAGE_FORMAT_INVALID: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>페이지 링크가 올바르지 않습니다. 검색을 다시 실행하세요.</gradient>'
-PAGE_PLAYER_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>검색을 연 플레이어가 더 이상 접속 중이 아닙니다.</gradient>'
-PAGE_EXPIRED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>검색 페이지가 만료되었습니다. 다시 검색해 주세요.</gradient>'
-GIVE_UNSAVED_NOT_FOUND: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>해당 ID의 임시 저장 작품이 없습니다.</gradient>'
-GIVE_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art give \<플레이어> \<easel|canvas|paintbrush|unsaved:id|artwork:제목> [수량]을 사용하세요.</gradient>'
-ARTIST_HEADS_LOADING: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>작가 머리 아이콘 <arg0>개를 아직 불러오는 중입니다. 임시 아이콘이 보일 수 있습니다.</gradient>'
-ERROR_ON_EASEL: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D98C8C:#D6B56D>이 이젤에 손상된 지도가 있습니다. 다시 그리려면 이젤을 제거하세요.</gradient>'
-PAINTBRUSH_FORCED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>이 작업은 붓을 사용해 주세요.</gradient>'
-PAINTBRUSH_DISABLED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>붓 저장은 비활성화되어 있습니다. /art save를 사용하세요.</gradient>'
-SEARCH_USAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>/art search [--mine|--player \<플레이어>] \<제목>을 사용하세요.</gradient>'
+RESTORED_SUCCESSFULY: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9><arg0> 작품을 지도 ID <arg1>로 복구했습니다.</gradient>"
+SAVE_ARTWORK: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>먼저 작품을 저장해 주세요.</gradient>"
+SAVE_ARTWORK_2: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>정말 버리려면 저장하지 않고 이젤을 웅크리고 우클릭하세요.</gradient>"
+GENERIC_ERROR: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>문제가 발생했습니다. 스태프에게 문의해 주세요.</gradient>"
+EXPORT_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art export <-all|-artist|-title> [이름] <파일>.json으로 작품을 내보내세요.</gradient>"
+EXPORT_START: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>작품 <arg0>개를 내보내는 중입니다.</gradient>"
+EXPORT_COMPLETE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>작품 <arg0>개를 내보냈습니다.</gradient>"
+EXPORT_EXISTS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>이미 같은 이름의 내보내기 파일이 있습니다. 다른 이름을 사용하세요.</gradient>"
+EXPORT_MISSING_MAP: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D><arg0>에는 저장된 지도 데이터가 없어 건너뛰었습니다.</gradient>"
+IMPORT_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art import <-all|-artist|-title> [이름] <파일>.json으로 작품을 가져오세요.</gradient>"
+TEST_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art test <-create> <개수>로 테스트 작품을 생성합니다. 관리자 전용입니다.</gradient>"
+IMPORT_FILE_MISSING: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>가져오기 파일을 찾을 수 없습니다.</gradient>"
+IMPORT_AVAILABLE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>가져올 수 있는 작품이 <arg0>개 있습니다.</gradient>"
+IMPORT_QUEUED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>가져오기를 대기열에 넣었습니다. 작품별 오류는 콘솔에서 확인하세요.</gradient>"
+CONVERT_FLAT_NEEDED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>이전 flat 데이터베이스 변환이 필요합니다.</gradient>"
+CONVERT_V2_NEEDED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>이전 V2 데이터베이스 변환이 필요합니다.</gradient>"
+CONVERT_FLAT_FORCED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>flat 데이터베이스 내보내기를 강제로 실행합니다.</gradient>"
+CONVERT_V2_FORCED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>V2 데이터베이스 내보내기를 강제로 실행합니다.</gradient>"
+CONVERT_IMPORT_HINT: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>위에 표시된 내보내기 파일명으로 /art import -all <filename>을 실행하세요.</gradient>"
+CONVERT_NOT_NEEDED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>변환이 필요 없거나 실패했습니다. 예상과 다르면 콘솔을 확인하세요.</gradient>"
+CONVERT_UPGRADE_NOTICE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>이전 ArtMap 데이터베이스 변환이 필요합니다. /art convert를 사용하세요.</gradient>"
+CONVERT_EXPORT_EMPTY: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D98C8C:#D6B56D>내보낼 작품이 없습니다.</gradient>"
+CONVERT_EXPORT_COMPLETE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>작품 <arg0>개를 <arg1> 파일로 내보냈습니다.</gradient>"
+CONVERT_EXPORT_WRITE_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>내보내기 파일을 쓰지 못했습니다. 서버 로그를 확인하세요.</gradient>"
+CONVERT_EXPORT_CREATE_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>변환 내보내기를 만들지 못했습니다. 서버 로그를 확인하세요.</gradient>"
+CONVERT_FLAT_START: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>이전 'mapList.yml' 데이터를 발견했습니다. 새 형식으로 변환합니다.</gradient>"
+CONVERT_V2_START: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>이전 'ArtMap.db' 데이터를 발견했습니다. 새 형식으로 변환합니다.</gradient>"
+CONVERT_ONCE_HINT: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>시간이 걸릴 수 있지만 한 번만 실행하면 됩니다.</gradient>"
+CONVERT_FLAT_DISABLE_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>mapList.yml을 비활성화하지 못했습니다. 내보내기를 확인한 뒤 직접 삭제해 주세요.</gradient>"
+CONVERT_MAP_ACCESS_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>'<arg0>' 작품은 지도 데이터를 읽을 수 없어 건너뜁니다.</gradient>"
+CONVERT_ALREADY_EXISTS: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE717</font> <gradient:#D6B56D:#C8D6E5>'<arg0>' 작품은 이미 데이터베이스에 있어 건너뜁니다.</gradient>"
+CONVERT_ARTWORK_START: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>'<arg0>' 작품을 변환합니다.</gradient>"
+CONVERT_ARTWORK_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>'<arg0>' 작품을 변환하지 못했습니다. 서버 로그를 확인하세요.</gradient>"
+CONVERT_DATABASE_ERROR: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>작품 데이터베이스를 읽지 못했습니다. 서버 로그를 확인하세요.</gradient>"
+CONVERT_V2_MOVE_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>ArtMap.db를 ArtMap.db.off로 옮기지 못했습니다. 내보내기를 확인한 뒤 직접 옮겨 주세요.</gradient>"
+REPAIR_SCAN_QUEUED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>작품 검사를 대기열에 넣었습니다. 진행 상황은 로그에서 확인하세요.</gradient>"
+REPAIR_REPAIR_QUEUED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>작품 복구를 대기열에 넣었습니다. 진행 상황은 로그에서 확인하세요.</gradient>"
+REPAIR_ARTWORK_REPAIRED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>작품을 복구했습니다.</gradient>"
+REPAIR_ARTWORK_FAILED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>작품 복구에 실패했습니다. 로그를 확인하세요.</gradient>"
+REPAIR_ARTWORK_CORRUPTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>작품 데이터가 손상되어 있습니다.</gradient>"
+REPAIR_ARTWORK_OK: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>작품 상태가 정상입니다.</gradient>"
+PAGE_SYNTAX_INVALID: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>페이지 링크가 완전하지 않습니다. 검색을 다시 실행하세요.</gradient>"
+PAGE_FORMAT_INVALID: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>페이지 링크가 올바르지 않습니다. 검색을 다시 실행하세요.</gradient>"
+PAGE_PLAYER_NOT_FOUND: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>검색을 연 플레이어가 더 이상 접속 중이 아닙니다.</gradient>"
+PAGE_EXPIRED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>검색 페이지가 만료되었습니다. 다시 검색해 주세요.</gradient>"
+GIVE_UNSAVED_NOT_FOUND: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>해당 ID의 임시 저장 작품이 없습니다.</gradient>"
+GIVE_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art give \\<플레이어> \\<easel|canvas|paintbrush|unsaved:id|artwork:제목> [수량]을 사용하세요.</gradient>"
+ARTIST_HEADS_LOADING: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>작가 머리 아이콘 <arg0>개를 아직 불러오는 중입니다. 임시 아이콘이 보일 수 있습니다.</gradient>"
+ERROR_ON_EASEL: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE712</font> <gradient:#D98C8C:#D6B56D>이 이젤에 손상된 지도가 있습니다. 다시 그리려면 이젤을 제거하세요.</gradient>"
+PAINTBRUSH_FORCED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>이 작업은 붓을 사용해 주세요.</gradient>"
+PAINTBRUSH_DISABLED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>붓 저장은 비활성화되어 있습니다. /art save를 사용하세요.</gradient>"
+SEARCH_USAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>/art search [--mine|--player \\<플레이어>] \\<제목>을 사용하세요.</gradient>"
 SEARCH_PREVIEW_BUTTON: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>미리보기</gradient>'
 SEARCH_PREVIEW_HOVER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>이 작품을 미리 보려면 클릭하세요.</gradient>'
 SEARCH_GIVE_BUTTON: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>받기</gradient>'
@@ -102,7 +102,7 @@ SEARCH_ARTIST_HOVER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</grad
 SEARCH_ARTISTS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작가</gradient>'
 SEARCH_ARTWORKS: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품</gradient>'
 SEARCH_TITLE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>작품 검색</gradient>'
-SEARCH_TRUNCATED: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#D6B56D:#C8D6E5>처음 <arg0>개 결과만 표시해요. 더 보려면 검색어를 좁혀 주세요.</gradient>'
+SEARCH_TRUNCATED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#D6B56D:#C8D6E5>처음 <arg0>개 결과만 표시해요. 더 보려면 검색어를 좁혀 주세요.</gradient>"
 SEARCH_PAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>페이지</gradient>'
 SEARCH_PAGE_SEPERATOR: ' / '
 SEARCH_BY: ' 제작자 '
@@ -124,7 +124,7 @@ BUTTON_RENAME_TEXT: '<gradient:#8FC7FF:#B8E6C9>클릭해서 이름을 바꿉니�
 BUTTON_ACCEPT_NAME: '<gradient:#8FC7FF:#B8E6C9>확인</gradient>'
 BUTTON_ACCEPT_TEXT: '<gradient:#8FC7FF:#B8E6C9>클릭해서 확정합니다.</gradient>'
 TITLE_QUESTION: '<gradient:#8FC7FF:#B8E6C9>제목은?</gradient>'
-RENAMED: '<gradient:#8FC7FF:#B8E6C9>이름을 변경했습니다</gradient>'
+RENAMED: "<font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>이름을 변경했습니다</gradient>"
 BUTTON_CLOSE: '<gradient:#8FC7FF:#B8E6C9>닫기</gradient>'
 BUTTON_BACK: '<gradient:#8FC7FF:#B8E6C9>뒤로</gradient>'
 RECIPE_BUTTON: '<gradient:#8FC7FF:#B8E6C9>좌클릭해서 제작법 보기</gradient>'
@@ -142,7 +142,7 @@ ITEM_NAME_FEATHER: '<gradient:#8FC7FF:#B8E6C9>밝게</gradient>'
 ITEM_NAME_COAL: '<gradient:#8FC7FF:#B8E6C9>어둡게</gradient>'
 ITEM_NAKE_FEATHER: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>깃털</gradient>'
 ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>스포이드</gradient>'
-ITEM_SPONGE_MESSAGE: '<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <gradient:#8FC7FF:#B8E6C9>색을 가져왔습니다</gradient>'
+ITEM_SPONGE_MESSAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>색을 가져왔습니다</gradient>"
 ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>다음</gradient>'
 ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>이전</gradient>'
 HELP_GETTING_STARTED: |-

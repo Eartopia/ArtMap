@@ -23,7 +23,6 @@ import me.Fupery.ArtMap.api.IArtMap;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 
-
 public enum Lang implements LangSet<String> {
 
     COMMAND_SAVE, COMMAND_DELETE, COMMAND_PREVIEW, COMMAND_RESTORE, COMMAND_BACKUP, COMMAND_LOOKUP, COMMAND_EXPORT, COMMAND_IMPORT, COMMAND_REPAIR, COMMAND_CLEAR, HELP, GENERIC_ERROR,
@@ -113,7 +112,7 @@ public enum Lang implements LangSet<String> {
     @Override
     public String get() {
         CommandSender sender = RENDER_CONTEXT.get();
-        return sender == null ? message : localize(sender, name(), message);
+        return sender == null ? plainFallback(message) : localize(sender, name(), message);
     }
 
     public String get(CommandSender sender) {
@@ -166,7 +165,7 @@ public enum Lang implements LangSet<String> {
         @Override
         public String get() {
             CommandSender sender = RENDER_CONTEXT.get();
-            return sender == null ? message : localize(sender, name(), message);
+            return sender == null ? plainFallback(message) : localize(sender, name(), message);
        }
 
         public String get(CommandSender sender) {
@@ -218,17 +217,8 @@ public enum Lang implements LangSet<String> {
             if (messages != null && sender instanceof Player) {
                 Player p = (Player) sender;
                 deliver(sender, () -> {
-                    String[] localized = localizeArray(sender, name(), messages);
-                    if(localized.length>1) {
-                        p.sendTitle(localized[0], localized[1], 20, 40 , 20);
-                    } else {
-                        //if the string is blank don't print anything
-                        if(localized[0].isEmpty()) {
-                            return;
-                        }
-                        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(localized[0]));
-                        //p.sendTitle("ArtMap", messages[0], 20, 40 , 20);
-                    }
+                    Component localized = localizeComponent(sender, name(), String.join("\n", messages), Collections.emptyMap());
+                    if (localized != null) sendActionBar(p, localized);
                 });
             }
         }
@@ -276,17 +266,21 @@ public enum Lang implements LangSet<String> {
     }
 
     private static String localize(CommandSender sender, String key, String fallback, Map<String, String> placeholders, Object... fallbackArgs) {
+        Component component = localizeComponent(sender, key, fallback, placeholders, fallbackArgs);
+        return component == null ? null : formatLegacyPlaceholders(LEGACY_SERIALIZER.serialize(component), fallbackArgs);
+    }
+
+    private static Component localizeComponent(CommandSender sender, String key, String fallback, Map<String, String> placeholders, Object... fallbackArgs) {
         if (i18n == null || javaPlugin == null) {
-            return formatFallback(fallback, fallbackArgs);
+            return LEGACY_SERIALIZER.deserialize(formatFallback(fallback, fallbackArgs));
         }
         if (!canRenderForSenderNow(sender)) {
-            return formatFallback(fallback, fallbackArgs);
+            return LEGACY_SERIALIZER.deserialize(formatFallback(fallback, fallbackArgs));
         }
         try {
-            Component component = i18n.translator().render(javaPlugin, sender, key, placeholders);
-            return formatLegacyPlaceholders(LEGACY_SERIALIZER.serialize(component), fallbackArgs);
+            return i18n.translator().render(javaPlugin, sender, key, placeholders);
         } catch (RuntimeException exception) {
-            return formatFallback(fallback, fallbackArgs);
+            return LEGACY_SERIALIZER.deserialize(formatFallback(fallback, fallbackArgs));
         }
     }
 
@@ -306,6 +300,20 @@ public enum Lang implements LangSet<String> {
             return template;
         }
         return formatLegacyPlaceholders(template, args);
+    }
+
+    private static String plainFallback(String message) {
+        if (message == null) {
+            return null;
+        }
+        return ChatColor.stripColor(stripMiniMessageTags(message))
+                .replaceAll("[\\uE700-\\uE7FF]", "")
+                .replaceAll(" {2,}", " ")
+                .strip();
+    }
+
+    private static String stripMiniMessageTags(String message) {
+        return message.replaceAll("<[^>]+>", "");
     }
 
     private static String formatLegacyPlaceholders(String template, Object... args) {
@@ -348,9 +356,48 @@ public enum Lang implements LangSet<String> {
 
     private static void sendLocalized(CommandSender sender, String key, String fallback, Map<String, String> placeholders, Object... fallbackArgs) {
         deliver(sender, () -> {
-            String text = localize(sender, key, fallback, placeholders, fallbackArgs);
-            if (text != null) sender.sendMessage(text);
+            if (sender instanceof Player) {
+                Component component = localizeComponent(sender, key, fallback, placeholders, fallbackArgs);
+                if (component != null) sendComponent(sender, component);
+            } else {
+                String text = plainText(localize(sender, key, fallback, placeholders, fallbackArgs));
+                if (text != null && !text.isEmpty()) sender.sendMessage(text);
+            }
         });
+    }
+
+    private static void sendComponent(CommandSender sender, Component component) {
+        try {
+            Method method = sender.getClass().getMethod("sendMessage", Component.class);
+            method.invoke(sender, component);
+            return;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // Spigot compile/runtime fallback. Paper/ShreddedPaper preserves the Component font path.
+        }
+        sender.sendMessage(LEGACY_SERIALIZER.serialize(component));
+    }
+
+    private static void sendActionBar(Player player, Component component) {
+        try {
+            Method method = player.getClass().getMethod("sendActionBar", Component.class);
+            method.invoke(player, component);
+            return;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            // Spigot compile/runtime fallback. Paper/ShreddedPaper preserves the Component font path.
+        }
+        player.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+                TextComponent.fromLegacyText(LEGACY_SERIALIZER.serialize(component)));
+    }
+
+    private static String plainText(String text) {
+        if (text == null) {
+            return "";
+        }
+        return ChatColor.stripColor(text)
+                .replaceAll("<[^>]+>", "")
+                .replaceAll("[\\uE700-\\uE7FF]", "")
+                .replaceAll(" {2,}", " ")
+                .strip();
     }
 
     private static void deliver(CommandSender sender, Runnable delivery) {
