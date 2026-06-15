@@ -9,7 +9,11 @@ import me.Fupery.ArtMap.api.Painting.Pixel;
 
 public abstract class Brush {
 
+    public static final int MIN_BRUSH_SIZE = 1;
+    public static final int MAX_BRUSH_SIZE = 5;
+
     protected int cooldownMilli = 150;
+    protected int brushSize = MIN_BRUSH_SIZE;
     private CanvasRenderer canvas;
     protected Player player;
 
@@ -33,6 +37,18 @@ public abstract class Brush {
 
     protected int getCooldown() {
         return cooldownMilli;
+    }
+
+    public void setBrushSize(int brushSize) {
+        this.brushSize = clampBrushSize(brushSize);
+    }
+
+    protected int getBrushSize() {
+        return brushSize;
+    }
+
+    public static int clampBrushSize(int brushSize) {
+        return Math.max(MIN_BRUSH_SIZE, Math.min(MAX_BRUSH_SIZE, brushSize));
     }
 
     protected void addPixel(int x, int y, byte colour) {

@@ -145,6 +145,22 @@ ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>スポイト</gradient>'
 ITEM_SPONGE_MESSAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>色を取得しました</gradient>"
 ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>次へ</gradient>'
 ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>戻る</gradient>'
+ARTKIT_PANEL_OPEN: '<gradient:#8FC7FF:#B8E6C9>ツール</gradient>'
+ARTKIT_PANEL_CLOSE: '<gradient:#8FC7FF:#B8E6C9>閉じる</gradient>'
+ARTKIT_PANEL_OPENED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>ツールパネルを開きました。</gradient>"
+ARTKIT_PANEL_CLOSED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>ツールパネルを閉じました。</gradient>"
+ARTKIT_SELECTED_TOOL: '<gradient:#8FC7FF:#B8E6C9>選択: <arg0></gradient>'
+ARTKIT_NO_TOOL: '<gradient:#8FC7FF:#B8E6C9>なし</gradient>'
+ARTKIT_BRUSH_SIZE: '<gradient:#8FC7FF:#B8E6C9>太さ <arg0></gradient>'
+ARTKIT_BRUSH_SIZE_CHANGED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>太さを<arg0>にしました。</gradient>"
+ARTKIT_TOOL_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9><arg0>を選びました。</gradient>"
+ARTKIT_FILL_COLOR_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>塗りつぶし色をオフハンドに用意しました。</gradient>"
+ARTKIT_TOOL_TINT: '<gradient:#8FC7FF:#B8E6C9>明るく</gradient>'
+ARTKIT_TOOL_SHADE: '<gradient:#8FC7FF:#B8E6C9>暗く</gradient>'
+ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>回転</gradient>'
+ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>塗りつぶし</gradient>'
+ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>スポイト</gradient>'
+ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>保存</gradient>'
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱はじめに⊰
   ❉Eartopia Artへようこそ！❉

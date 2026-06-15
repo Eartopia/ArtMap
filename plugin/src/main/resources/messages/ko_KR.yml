@@ -145,6 +145,22 @@ ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>스포이드</gradient>'
 ITEM_SPONGE_MESSAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>색을 가져왔습니다</gradient>"
 ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>다음</gradient>'
 ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>이전</gradient>'
+ARTKIT_PANEL_OPEN: '<gradient:#8FC7FF:#B8E6C9>도구</gradient>'
+ARTKIT_PANEL_CLOSE: '<gradient:#8FC7FF:#B8E6C9>닫기</gradient>'
+ARTKIT_PANEL_OPENED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>도구 패널을 열었어요.</gradient>"
+ARTKIT_PANEL_CLOSED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>도구 패널을 닫았어요.</gradient>"
+ARTKIT_SELECTED_TOOL: '<gradient:#8FC7FF:#B8E6C9>선택: <arg0></gradient>'
+ARTKIT_NO_TOOL: '<gradient:#8FC7FF:#B8E6C9>없음</gradient>'
+ARTKIT_BRUSH_SIZE: '<gradient:#8FC7FF:#B8E6C9>굵기 <arg0></gradient>'
+ARTKIT_BRUSH_SIZE_CHANGED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>굵기를 <arg0>로 바꿨어요.</gradient>"
+ARTKIT_TOOL_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9><arg0> 도구를 선택했어요.</gradient>"
+ARTKIT_FILL_COLOR_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>채우기 색상을 보조 손에 준비했어요.</gradient>"
+ARTKIT_TOOL_TINT: '<gradient:#8FC7FF:#B8E6C9>밝게</gradient>'
+ARTKIT_TOOL_SHADE: '<gradient:#8FC7FF:#B8E6C9>어둡게</gradient>'
+ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>회전</gradient>'
+ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>채우기</gradient>'
+ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>스포이드</gradient>'
+ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>저장</gradient>'
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱시작하기⊰
   ❉Eartopia Art에 오신 것을 환영합니다!❉

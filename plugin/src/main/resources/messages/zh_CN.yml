@@ -145,6 +145,22 @@ ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>取色器</gradient>'
 ITEM_SPONGE_MESSAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>已拾取颜色</gradient>"
 ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>下一页</gradient>'
 ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>上一页</gradient>'
+ARTKIT_PANEL_OPEN: '<gradient:#8FC7FF:#B8E6C9>工具</gradient>'
+ARTKIT_PANEL_CLOSE: '<gradient:#8FC7FF:#B8E6C9>关闭工具</gradient>'
+ARTKIT_PANEL_OPENED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>已打开工具面板。</gradient>"
+ARTKIT_PANEL_CLOSED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>已关闭工具面板。</gradient>"
+ARTKIT_SELECTED_TOOL: '<gradient:#8FC7FF:#B8E6C9>已选：<arg0></gradient>'
+ARTKIT_NO_TOOL: '<gradient:#8FC7FF:#B8E6C9>未选择</gradient>'
+ARTKIT_BRUSH_SIZE: '<gradient:#8FC7FF:#B8E6C9>粗细 <arg0></gradient>'
+ARTKIT_BRUSH_SIZE_CHANGED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>画笔粗细已设为 <arg0>。</gradient>"
+ARTKIT_TOOL_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>已选择 <arg0>。</gradient>"
+ARTKIT_FILL_COLOR_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>填充颜色已放到副手。</gradient>"
+ARTKIT_TOOL_TINT: '<gradient:#8FC7FF:#B8E6C9>提亮</gradient>'
+ARTKIT_TOOL_SHADE: '<gradient:#8FC7FF:#B8E6C9>加深</gradient>'
+ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>旋转</gradient>'
+ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>填充</gradient>'
+ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>吸管</gradient>'
+ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>保存</gradient>'
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱开始使用⊰
   ❉欢迎使用 Eartopia Art！❉

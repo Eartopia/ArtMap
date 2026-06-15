@@ -1,6 +1,6 @@
 package me.Fupery.ArtMap.Painting.Brushes;
 
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.bukkit.Material;
@@ -13,12 +13,11 @@ import me.Fupery.ArtMap.Painting.CachedPixel;
 import me.Fupery.ArtMap.Painting.CanvasRenderer;
 
 public class Dropper extends Brush {
-    private ArrayList<CachedPixel> dirtyPixels;
+    private CachedPixel lastStrokePixel;
     private Byte dye = null;
 
     public Dropper(CanvasRenderer renderer, Player player) {
         super(renderer, player);
-        this.dirtyPixels = new ArrayList<>();
     }
 
     @Override
@@ -32,7 +31,7 @@ public class Dropper extends Brush {
             }
         } else {
             if (dye == null) {
-                return dirtyPixels;
+                return Collections.emptyList();
             }
             if (strokeTime > 250) {
                 clean();
@@ -41,23 +40,21 @@ public class Dropper extends Brush {
 
             if (pixel != null) {
 
-                if (dirtyPixels.size() > 0) {
+                if (lastStrokePixel != null) {
 
-                    CachedPixel lastFlowPixel = dirtyPixels.get(dirtyPixels.size() - 1);
-
-                    if (lastFlowPixel.getDye() != dye) {
+                    if (lastStrokePixel.getDye() != dye) {
                         clean();
                     } else {
-                        flowBrush(lastFlowPixel.getX(), lastFlowPixel.getY(), pixel[0], pixel[1], dye);
-                        dirtyPixels.add(new CachedPixel(pixel[0], pixel[1], dye));
-                        return dirtyPixels;
+                        flowBrush(lastStrokePixel.getX(), lastStrokePixel.getY(), pixel[0], pixel[1], dye);
+                        lastStrokePixel = new CachedPixel(pixel[0], pixel[1], dye);
+                        return Collections.emptyList();
                     }
                 }
-                getPixelAt(pixel[0], pixel[1]).setColour(dye);;
-                dirtyPixels.add(new CachedPixel(pixel[0], pixel[1], dye));
+                applyFootprint(pixel[0], pixel[1], dye, null);
+                lastStrokePixel = new CachedPixel(pixel[0], pixel[1], dye);
             }
         }
-        return dirtyPixels;
+        return Collections.emptyList();
     }
 
     public Byte getColour() { 
@@ -71,7 +68,7 @@ public class Dropper extends Brush {
 
     @Override
     public void clean() {
-        dirtyPixels.clear();
+        lastStrokePixel = null;
     }
 
     private void flowBrush(int x, int y, int x2, int y2, Byte dye) {
@@ -107,10 +104,10 @@ public class Dropper extends Brush {
         }
         int numerator = longest >> 1;
 
+        boolean[][] visited = new boolean[getAxisLength()][getAxisLength()];
+
         for (int i = 0; i <= longest; i++) {
-            if (!dirtyPixels.contains(new CachedPixel(x, y, dye))) {
-                getPixelAt(x, y).setColour(dye);
-            }
+            applyFootprint(x, y, dye, visited);
             numerator += shortest;
 
             if (!(numerator < longest)) {
@@ -121,6 +118,29 @@ public class Dropper extends Brush {
             } else {
                 x += dx2;
                 y += dy2;
+            }
+        }
+    }
+
+    private void applyFootprint(int centerX, int centerY, byte dye, boolean[][] visited) {
+        int minOffset = -((getBrushSize() - 1) / 2);
+        int maxOffset = getBrushSize() / 2;
+        int axisLength = getAxisLength();
+
+        for (int xOffset = minOffset; xOffset <= maxOffset; xOffset++) {
+            for (int yOffset = minOffset; yOffset <= maxOffset; yOffset++) {
+                int x = centerX + xOffset;
+                int y = centerY + yOffset;
+                if (x < 0 || y < 0 || x >= axisLength || y >= axisLength) {
+                    continue;
+                }
+                if (visited != null) {
+                    if (visited[x][y]) {
+                        continue;
+                    }
+                    visited[x][y] = true;
+                }
+                getPixelAt(x, y).setColour(dye);
             }
         }
     }

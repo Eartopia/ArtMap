@@ -6,6 +6,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
@@ -26,8 +27,14 @@ class InventoryInteractListener implements RegisteredListener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        checkPreviewing((Player) event.getWhoClicked(), event);
-        checkArtKitPagination(((Player) event.getWhoClicked()), event.getCurrentItem(), event);
+        if (!(event.getWhoClicked() instanceof Player)) {
+            return;
+        }
+        Player player = (Player) event.getWhoClicked();
+        checkPreviewing(player, event);
+        if (checkArtKitInteraction(player, event)) {
+            return;
+        }
         
         //prevent Artkit items from going into inventories they shouldn't like
         //ender chest and crafting table but allow it in creative mode
@@ -47,6 +54,24 @@ class InventoryInteractListener implements RegisteredListener {
 			event.getSlotType() == InventoryType.SlotType.ARMOR){
 			event.setCancelled(true);
 		}
+    }
+
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) {
+            return;
+        }
+        Player player = (Player) event.getWhoClicked();
+        ArtSession session = ArtMap.instance().getArtistHandler().getCurrentSession(player);
+        if (session == null || !session.isInArtKit()) {
+            return;
+        }
+        for (int slot : event.getInventorySlots()) {
+            if (session.isPanelControlSlot(slot)) {
+                event.setCancelled(true);
+                return;
+            }
+        }
     }
 
     @EventHandler
@@ -87,38 +112,36 @@ class InventoryInteractListener implements RegisteredListener {
         }
     }
 
-	private void checkArtKitPagination(Player player, ItemStack itemStack, Cancellable event) {
-		if (ArtMap.instance().getArtistHandler().containsPlayer(player)) {
-			if (hasArtKitKey(itemStack, ArtSession.ARTKIT_NEXT_KEY, ArtSession.LEGACY_ARTKIT_NEXT_KEY)) {
-				event.setCancelled(true);
-				ArtMap.instance().getArtistHandler().getCurrentSession(player).nextKitPage(player);
-			}
-			if (hasArtKitKey(itemStack, ArtSession.ARTKIT_BACK_KEY, ArtSession.LEGACY_ARTKIT_BACK_KEY)) {
-				event.setCancelled(true);
-				ArtMap.instance().getArtistHandler().getCurrentSession(player).prevKitPage(player);
-			}
-		}
-	}
+    private boolean checkArtKitInteraction(Player player, InventoryClickEvent event) {
+        if (!ArtMap.instance().getArtistHandler().containsPlayer(player)) {
+            return false;
+        }
+        ArtSession session = ArtMap.instance().getArtistHandler().getCurrentSession(player);
+        if (session == null || !session.isInArtKit()) {
+            return false;
+        }
+        if (session.handleArtKitClick(player, event.getCurrentItem(), event.getSlot(), event.getClick(), event.getCursor())) {
+            event.setCancelled(true);
+            return true;
+        }
+        return false;
+    }
 
     private boolean isKitDrop(Player player, ItemStack itemStack) {
         if (ArtMap.instance().getArtistHandler().containsPlayer(player)) {
 			if (ItemUtils.hasKey(itemStack, ArtItem.KIT_KEY)
-					|| hasArtKitKey(itemStack, ArtSession.ARTKIT_NEXT_KEY, ArtSession.LEGACY_ARTKIT_NEXT_KEY)
-					|| hasArtKitKey(itemStack, ArtSession.ARTKIT_BACK_KEY, ArtSession.LEGACY_ARTKIT_BACK_KEY)) {
+					|| ArtSession.isArtKitControl(itemStack)) {
 				return true;
 			}
         }
         return false;
     }
 
-	private boolean hasArtKitKey(ItemStack itemStack, String key, String legacyKey) {
-		return ItemUtils.hasKey(itemStack, key) || ItemUtils.hasKey(itemStack, legacyKey);
-	}
-
     @Override
     public void unregister() {
         PlayerItemHeldEvent.getHandlerList().unregister(this);
         InventoryClickEvent.getHandlerList().unregister(this);
+        InventoryDragEvent.getHandlerList().unregister(this);
         PlayerDropItemEvent.getHandlerList().unregister(this);
     }
 }

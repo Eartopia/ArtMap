@@ -1,12 +1,8 @@
 package me.Fupery.ArtMap.Painting;
 
 import java.io.IOException;
-import java.lang.ref.WeakReference;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
@@ -14,6 +10,7 @@ import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -40,6 +37,32 @@ public class ArtSession implements IArtSession {
     public static final String ARTKIT_NEXT_KEY = "artkit_next";
     public static final String LEGACY_ARTKIT_BACK_KEY = "Artkit:Back";
     public static final String LEGACY_ARTKIT_NEXT_KEY = "Artkit:Next";
+    public static final String ARTKIT_PANEL_OPEN_KEY = "artkit_panel_open";
+    public static final String ARTKIT_PANEL_CLOSE_KEY = "artkit_panel_close";
+    public static final String ARTKIT_PANEL_STATUS_KEY = "artkit_panel_status";
+    public static final String ARTKIT_BRUSH_SIZE_KEY = "artkit_brush_size";
+    public static final String ARTKIT_TOOL_TINT_KEY = "artkit_tool_tint";
+    public static final String ARTKIT_TOOL_SHADE_KEY = "artkit_tool_shade";
+    public static final String ARTKIT_TOOL_ROTATE_KEY = "artkit_tool_rotate";
+    public static final String ARTKIT_TOOL_FILL_KEY = "artkit_tool_fill";
+    public static final String ARTKIT_TOOL_DROPPER_KEY = "artkit_tool_dropper";
+    public static final String ARTKIT_TOOL_SAVE_KEY = "artkit_tool_save";
+    private static final int CLOSED_DYES_PER_PAGE = 18;
+    private static final int OPEN_DYES_PER_PAGE = 16;
+    private static final int[] CLOSED_DYE_SLOTS = {
+            9, 10, 11, 12, 13, 14, 15, 16, 17,
+            18, 19, 20, 21, 22, 23, 24, 25, 26
+    };
+    private static final int[] OPEN_DYE_SLOTS = {
+            9, 10, 11, 12, 13, 14, 15, 16,
+            18, 19, 20, 21, 22, 23, 24, 25
+    };
+    private static final String[] ARTKIT_CONTROL_KEYS = {
+            ARTKIT_BACK_KEY, LEGACY_ARTKIT_BACK_KEY, ARTKIT_NEXT_KEY, LEGACY_ARTKIT_NEXT_KEY,
+            ARTKIT_PANEL_OPEN_KEY, ARTKIT_PANEL_CLOSE_KEY, ARTKIT_PANEL_STATUS_KEY, ARTKIT_BRUSH_SIZE_KEY,
+            ARTKIT_TOOL_TINT_KEY, ARTKIT_TOOL_SHADE_KEY, ARTKIT_TOOL_ROTATE_KEY, ARTKIT_TOOL_FILL_KEY,
+            ARTKIT_TOOL_DROPPER_KEY, ARTKIT_TOOL_SAVE_KEY
+    };
 
     private final CanvasRenderer canvas;
     private final Brush DYE;
@@ -56,6 +79,9 @@ public class ArtSession implements IArtSession {
     private boolean active = false;
     private boolean dirty = true;
     private int artkitPage = 0;
+    private boolean toolPanelOpen = false;
+    private int brushSize = Brush.MIN_BRUSH_SIZE;
+    private ArtKitTool selectedTool = null;
 
     ArtSession(Player player, Easel easel, Map map, int yawOffset) {
         this.easel = easel;
@@ -67,6 +93,7 @@ public class ArtSession implements IArtSession {
         FILL = new Fill(canvas, player, (Dropper) DROPPER);
         FLIP = new Flip(canvas, player);
         this.map = map;
+        applyBrushSize();
     }
 
     public boolean start(Player player) throws SQLException, IOException {
@@ -137,6 +164,11 @@ public class ArtSession implements IArtSession {
 	private void addKit(Player player) {
         PlayerInventory pInv = player.getInventory();
         this.inventory = pInv.getContents();
+        this.artkitPage = 0;
+        this.toolPanelOpen = false;
+        this.brushSize = Brush.MIN_BRUSH_SIZE;
+        this.selectedTool = null;
+        applyBrushSize();
         pInv.setStorageContents(this.getArtKit(player, 0));
         // restore hotbar
         if (artkitHotbars.containsKey(player.getUniqueId())) {
@@ -208,6 +240,32 @@ public class ArtSession implements IArtSession {
      */
     public boolean isInArtKit() {
         return this.inventory != null;
+    }
+
+    public boolean isToolPanelOpen() {
+        return toolPanelOpen;
+    }
+
+    public boolean isPanelControlSlot(int slot) {
+        if (!toolPanelOpen) {
+            return slot == 28;
+        }
+        switch (slot) {
+            case 17:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34:
+            case 35:
+                return true;
+            default:
+                return false;
+        }
     }
 
     public Easel getEasel() {
@@ -293,91 +351,271 @@ public class ArtSession implements IArtSession {
     }
 
     /* Artkit */
-    private static WeakReference<List<ItemStack[]>> kitReference = new WeakReference<>(new LinkedList<>());
 
     private int numPages() {
         int numDyes = ArtMap.instance().getDyePalette().getDyes(DyeType.DYE).length;
-        return (int) Math.ceil(numDyes / 18d);
+        return Math.max(1, (int) Math.ceil(numDyes / (double) dyesPerPage()));
     }
 
 	// 27 inv slots + 9 hotbar slots = 36 slots
 	private ItemStack[] getArtKit(Player player, int page) {
-			// check the cache
-			if (kitReference.get() != null && !kitReference.get().isEmpty()) {
-				return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
-			}
-			synchronized(kitReference) {
-				if (kitReference.get() != null && !kitReference.get().isEmpty()) {
-					return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
-				}
-			kitReference = new WeakReference<>(new LinkedList<>());
-			Palette palette = ArtMap.instance().getDyePalette();
-			int numDyes = palette.getDyes(DyeType.DYE).length;
-			int pages = (int) Math.ceil(numDyes / 18d);
-			for (int pg = 0; pg < pages; pg++) {
-				ItemStack[] itemStack = new ItemStack[36]; // 27 inv slots
-				Arrays.fill(itemStack, new ItemStack(Material.AIR));
+        this.artkitPage = Math.max(0, Math.min(page, numPages() - 1));
+        Palette palette = ArtMap.instance().getDyePalette();
+        ArtDye[] dyes = palette.getDyes(DyeType.DYE);
+        int[] dyeSlots = toolPanelOpen ? OPEN_DYE_SLOTS : CLOSED_DYE_SLOTS;
+        ItemStack[] itemStack = new ItemStack[36];
+        for (int i = 0; i < itemStack.length; i++) {
+            itemStack[i] = new ItemStack(Material.AIR);
+        }
 
-				for (int j = 0; j < 18; j++) {
-					if (((pg * 18) + j) >= numDyes) {
-						break;
-					}
-					ArtDye dye = palette.getDyes(DyeType.DYE)[(pg * 18) + j];
-					itemStack[j + 9] = ItemUtils.addKey(dye.toItem(), ArtItem.KIT_KEY);
-				}
+        for (int j = 0; j < dyeSlots.length; j++) {
+            int dyeIndex = (this.artkitPage * dyesPerPage()) + j;
+            if (dyeIndex >= dyes.length) {
+                break;
+            }
+            itemStack[dyeSlots[j]] = ItemUtils.addKey(dyes[dyeIndex].toItem(), ArtItem.KIT_KEY);
+        }
 
-				// if not first page add back button
-				if (pg != 0) {
-					ItemStack back = new ItemStack(Material.MAGENTA_GLAZED_TERRACOTTA);
-					ItemMeta meta = back.getItemMeta();
-					meta.setDisplayName(Lang.ARTKIT_PREV.get());
-					back.setItemMeta(meta);
-					itemStack[27] = ItemUtils.addKey(back, ARTKIT_BACK_KEY);
-				}
-				// if not last page add next button
-				if (pg < pages - 1) {
-					ItemStack next = new ItemStack(Material.MAGENTA_GLAZED_TERRACOTTA);
-					ItemMeta meta = next.getItemMeta();
-					meta.setDisplayName(Lang.ARTKIT_NEXT.get());
-					next.setItemMeta(meta);
-					itemStack[35] = ItemUtils.addKey(next, ARTKIT_NEXT_KEY);
-				}
+        if (this.artkitPage != 0) {
+            itemStack[27] = makeButton(Material.MAGENTA_GLAZED_TERRACOTTA, Lang.ARTKIT_PREV.get(player), ARTKIT_BACK_KEY);
+        }
+        if (this.artkitPage < numPages() - 1) {
+            itemStack[35] = makeButton(Material.MAGENTA_GLAZED_TERRACOTTA, Lang.ARTKIT_NEXT.get(player), ARTKIT_NEXT_KEY);
+        }
 
-				itemStack[29] = ArtMaterial.FEATHER.getItem();
-				itemStack[30] = ArtMaterial.COAL.getItem();
-				itemStack[31] = ArtMaterial.COMPASS.getItem();
-				itemStack[32] = ArtMaterial.PAINTBUCKET.getItem();
-				itemStack[33] = ArtMaterial.SPONGE.getItem();
-				if(!ArtMap.instance().getConfiguration().DISABLE_PAINTBRUSH) {
-					itemStack[34] = ArtMaterial.PAINT_BRUSH.getItem();
-				}
-				kitReference.get().add(itemStack);
-			}
-			}
+        itemStack[28] = makeButton(Material.LIME_GLAZED_TERRACOTTA,
+                (toolPanelOpen ? Lang.ARTKIT_PANEL_CLOSE : Lang.ARTKIT_PANEL_OPEN).get(player),
+                toolPanelOpen ? ARTKIT_PANEL_CLOSE_KEY : ARTKIT_PANEL_OPEN_KEY);
+        itemStack[29] = makeToolSlot(player, ArtKitTool.TINT);
+        itemStack[30] = makeToolSlot(player, ArtKitTool.SHADE);
+        itemStack[31] = makeToolSlot(player, ArtKitTool.ROTATE);
+        itemStack[32] = makeToolSlot(player, ArtKitTool.FILL);
+        itemStack[33] = makeToolSlot(player, ArtKitTool.DROPPER);
+        if (!ArtMap.instance().getConfiguration().DISABLE_PAINTBRUSH) {
+            itemStack[34] = makeToolSlot(player, ArtKitTool.SAVE);
+        }
+        if (toolPanelOpen) {
+            itemStack[17] = makeButton(Material.NAME_TAG, selectedToolStatus(player), ARTKIT_PANEL_STATUS_KEY);
+            itemStack[26] = makeButton(Material.REDSTONE, Lang.ARTKIT_BRUSH_SIZE.format(player, brushSize),
+                    ARTKIT_BRUSH_SIZE_KEY);
+        }
 
-			return localizeArtKitNavigation(player, cloneArtKitPage(kitReference.get().get(page)));
+        return itemStack;
 	    }
 
-	private ItemStack[] cloneArtKitPage(ItemStack[] page) {
-		ItemStack[] clone = new ItemStack[page.length];
-		for (int i = 0; i < page.length; i++) {
-			clone[i] = page[i] == null ? null : page[i].clone();
-		}
-		return clone;
-	}
+    public boolean handleArtKitClick(Player player, ItemStack itemStack, int slot, ClickType click, ItemStack cursor) {
+        if (!isInArtKit()) {
+            return false;
+        }
+        if (itemStack == null || itemStack.getType() == Material.AIR) {
+            return false;
+        }
 
-	private ItemStack[] localizeArtKitNavigation(Player player, ItemStack[] kit) {
-		localizeArtKitButton(player, kit, 27, Lang.ARTKIT_PREV);
-		localizeArtKitButton(player, kit, 35, Lang.ARTKIT_NEXT);
-		return kit;
-	}
+        if (isArtKitControl(itemStack)) {
+            if (!isExpectedArtKitControlSlot(itemStack, slot)) {
+                return true;
+            }
+            if (!isSimpleClick(click) || !isEmpty(cursor)) {
+                return true;
+            }
+            if (hasAnyArtKitKey(itemStack, ARTKIT_NEXT_KEY, LEGACY_ARTKIT_NEXT_KEY)) {
+                nextKitPage(player);
+                return true;
+            }
+            if (hasAnyArtKitKey(itemStack, ARTKIT_BACK_KEY, LEGACY_ARTKIT_BACK_KEY)) {
+                prevKitPage(player);
+                return true;
+            }
+            if (ItemUtils.hasKey(itemStack, ARTKIT_PANEL_OPEN_KEY)) {
+                setToolPanelOpen(player, true);
+                Lang.ARTKIT_PANEL_OPENED.send(player);
+                return true;
+            }
+            if (ItemUtils.hasKey(itemStack, ARTKIT_PANEL_CLOSE_KEY)) {
+                setToolPanelOpen(player, false);
+                Lang.ARTKIT_PANEL_CLOSED.send(player);
+                return true;
+            }
+            if (ItemUtils.hasKey(itemStack, ARTKIT_BRUSH_SIZE_KEY)) {
+                if (click.isLeftClick()) {
+                    setBrushSize(player, brushSize + 1);
+                } else if (click.isRightClick()) {
+                    setBrushSize(player, brushSize - 1);
+                }
+                return true;
+            }
 
-	private void localizeArtKitButton(Player player, ItemStack[] kit, int slot, Lang message) {
-		if (slot >= kit.length || kit[slot] == null || kit[slot].getType() == Material.AIR) {
-			return;
-		}
-		ItemMeta meta = kit[slot].getItemMeta();
-		meta.setDisplayName(message.get(player));
-		kit[slot].setItemMeta(meta);
-	}
+            ArtKitTool clickedTool = ArtKitTool.fromMarker(itemStack);
+            if (clickedTool != null) {
+                selectTool(player, clickedTool);
+            }
+            return true;
+        }
+
+        if (isFillDyeShortcut(itemStack, click)) {
+            if (!isEmpty(cursor)) {
+                return true;
+            }
+            ItemStack dye = itemStack.clone();
+            dye.setAmount(1);
+            player.getInventory().setItemInOffHand(dye);
+            Lang.ARTKIT_FILL_COLOR_SELECTED.send(player);
+            return true;
+        }
+
+        return false;
+    }
+
+    public static boolean isArtKitControl(ItemStack itemStack) {
+        return hasAnyArtKitKey(itemStack, ARTKIT_CONTROL_KEYS);
+    }
+
+    private int dyesPerPage() {
+        return toolPanelOpen ? OPEN_DYES_PER_PAGE : CLOSED_DYES_PER_PAGE;
+    }
+
+    private ItemStack makeToolSlot(Player player, ArtKitTool tool) {
+        return toolPanelOpen ? makeToolButton(player, tool) : makeToolItem(player, tool);
+    }
+
+    private ItemStack makeToolButton(Player player, ArtKitTool tool) {
+        return ItemUtils.addKey(makeToolItem(player, tool), tool.markerKey);
+    }
+
+    private ItemStack makeToolItem(Player player, ArtKitTool tool) {
+        ItemStack item = tool.material.getItem();
+        localizeItemName(player, item, tool.nameKey);
+        return item;
+    }
+
+    private ItemStack makeButton(Material material, String displayName, String key) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.setDisplayName(displayName);
+            item.setItemMeta(meta);
+        }
+        return ItemUtils.addKey(item, key);
+    }
+
+    private void localizeItemName(Player player, ItemStack item, Lang name) {
+        if (item == null || item.getType() == Material.AIR || !item.hasItemMeta()) {
+            return;
+        }
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(name.get(player));
+        item.setItemMeta(meta);
+    }
+
+    private String selectedToolStatus(Player player) {
+        if (selectedTool == null) {
+            return Lang.ARTKIT_SELECTED_TOOL.format(player, Lang.ARTKIT_NO_TOOL.get(player));
+        }
+        return Lang.ARTKIT_SELECTED_TOOL.format(player, selectedTool.nameKey.get(player));
+    }
+
+    private void setToolPanelOpen(Player player, boolean open) {
+        this.toolPanelOpen = open;
+        this.artkitPage = Math.min(this.artkitPage, numPages() - 1);
+        updateKitPage(player);
+    }
+
+    private void setBrushSize(Player player, int brushSize) {
+        int clamped = Brush.clampBrushSize(brushSize);
+        if (this.brushSize != clamped) {
+            this.brushSize = clamped;
+            applyBrushSize();
+        }
+        Lang.ARTKIT_BRUSH_SIZE_CHANGED.send(player, this.brushSize);
+        updateKitPage(player);
+    }
+
+    private void applyBrushSize() {
+        DYE.setBrushSize(brushSize);
+        DROPPER.setBrushSize(brushSize);
+    }
+
+    private void selectTool(Player player, ArtKitTool tool) {
+        this.selectedTool = tool;
+        ItemStack toolItem = tool.material.getItem();
+        localizeItemName(player, toolItem, tool.nameKey);
+        player.getInventory().setItem(player.getInventory().getHeldItemSlot(), toolItem);
+        Lang.ARTKIT_TOOL_SELECTED.send(player, tool.nameKey.get(player));
+        updateKitPage(player);
+    }
+
+    private boolean isFillDyeShortcut(ItemStack itemStack, ClickType click) {
+        return toolPanelOpen
+                && selectedTool == ArtKitTool.FILL
+                && click == ClickType.RIGHT
+                && ItemUtils.hasKey(itemStack, ArtItem.KIT_KEY)
+                && ArtMap.instance().getDyePalette().getDye(itemStack) != null;
+    }
+
+    private boolean isExpectedArtKitControlSlot(ItemStack itemStack, int slot) {
+        if (hasAnyArtKitKey(itemStack, ARTKIT_BACK_KEY, LEGACY_ARTKIT_BACK_KEY)) {
+            return slot == 27;
+        }
+        if (hasAnyArtKitKey(itemStack, ARTKIT_NEXT_KEY, LEGACY_ARTKIT_NEXT_KEY)) {
+            return slot == 35;
+        }
+        if (ItemUtils.hasKey(itemStack, ARTKIT_PANEL_OPEN_KEY)) {
+            return !toolPanelOpen && slot == 28;
+        }
+        if (ItemUtils.hasKey(itemStack, ARTKIT_PANEL_CLOSE_KEY)) {
+            return toolPanelOpen && slot == 28;
+        }
+        if (ItemUtils.hasKey(itemStack, ARTKIT_PANEL_STATUS_KEY)) {
+            return toolPanelOpen && slot == 17;
+        }
+        if (ItemUtils.hasKey(itemStack, ARTKIT_BRUSH_SIZE_KEY)) {
+            return toolPanelOpen && slot == 26;
+        }
+        return toolPanelOpen && slot >= 29 && slot <= 34 && ArtKitTool.fromMarker(itemStack) != null;
+    }
+
+    private boolean isSimpleClick(ClickType click) {
+        return click == ClickType.LEFT || click == ClickType.RIGHT;
+    }
+
+    private static boolean isEmpty(ItemStack itemStack) {
+        return itemStack == null || itemStack.getType() == Material.AIR || itemStack.getAmount() <= 0;
+    }
+
+    private static boolean hasAnyArtKitKey(ItemStack itemStack, String... keys) {
+        for (String key : keys) {
+            if (ItemUtils.hasKey(itemStack, key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private enum ArtKitTool {
+        TINT(ArtMaterial.FEATHER, Lang.ARTKIT_TOOL_TINT, ARTKIT_TOOL_TINT_KEY),
+        SHADE(ArtMaterial.COAL, Lang.ARTKIT_TOOL_SHADE, ARTKIT_TOOL_SHADE_KEY),
+        ROTATE(ArtMaterial.COMPASS, Lang.ARTKIT_TOOL_ROTATE, ARTKIT_TOOL_ROTATE_KEY),
+        FILL(ArtMaterial.PAINTBUCKET, Lang.ARTKIT_TOOL_FILL, ARTKIT_TOOL_FILL_KEY),
+        DROPPER(ArtMaterial.SPONGE, Lang.ARTKIT_TOOL_DROPPER, ARTKIT_TOOL_DROPPER_KEY),
+        SAVE(ArtMaterial.PAINT_BRUSH, Lang.ARTKIT_TOOL_SAVE, ARTKIT_TOOL_SAVE_KEY);
+
+        private final ArtMaterial material;
+        private final Lang nameKey;
+        private final String markerKey;
+
+        ArtKitTool(ArtMaterial material, Lang nameKey, String markerKey) {
+            this.material = material;
+            this.nameKey = nameKey;
+            this.markerKey = markerKey;
+        }
+
+        private static ArtKitTool fromMarker(ItemStack itemStack) {
+            for (ArtKitTool tool : values()) {
+                if (ItemUtils.hasKey(itemStack, tool.markerKey)) {
+                    return tool;
+                }
+            }
+            return null;
+        }
+    }
 	}

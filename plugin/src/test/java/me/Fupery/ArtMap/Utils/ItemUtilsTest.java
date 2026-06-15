@@ -18,6 +18,8 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.junit.Test;
 
+import me.Fupery.ArtMap.Painting.ArtSession;
+
 public class ItemUtilsTest {
 
     @Test
@@ -65,5 +67,19 @@ public class ItemUtilsTest {
         when(meta.getLore()).thenReturn(Collections.singletonList("artkit_next"));
 
         assertTrue(ItemUtils.hasKey(item, "artkit_next"));
+    }
+
+    @Test
+    public void artKitControlReadsPanelMarkers() {
+        ItemStack item = mock(ItemStack.class);
+        ItemMeta meta = mock(ItemMeta.class);
+        PersistentDataContainer container = mock(PersistentDataContainer.class);
+        when(item.hasItemMeta()).thenReturn(true);
+        when(item.getItemMeta()).thenReturn(meta);
+        when(meta.getPersistentDataContainer()).thenReturn(container);
+        when(container.has(eq(new NamespacedKey("artmap", "marker_artkit_panel_open")),
+                eq(PersistentDataType.BYTE))).thenReturn(true);
+
+        assertTrue(ArtSession.isArtKitControl(item));
     }
 }

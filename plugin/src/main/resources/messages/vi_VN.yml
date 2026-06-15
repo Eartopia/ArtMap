@@ -145,6 +145,22 @@ ITEM_NAME_SPONGE: '<gradient:#8FC7FF:#B8E6C9>Ống hút màu</gradient>'
 ITEM_SPONGE_MESSAGE: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>Đã lấy màu</gradient>"
 ARTKIT_NEXT: '<gradient:#8FC7FF:#B8E6C9>Tiếp</gradient>'
 ARTKIT_PREV: '<gradient:#8FC7FF:#B8E6C9>Trước</gradient>'
+ARTKIT_PANEL_OPEN: '<gradient:#8FC7FF:#B8E6C9>Công cụ</gradient>'
+ARTKIT_PANEL_CLOSE: '<gradient:#8FC7FF:#B8E6C9>Đóng công cụ</gradient>'
+ARTKIT_PANEL_OPENED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>Đã mở bảng công cụ.</gradient>"
+ARTKIT_PANEL_CLOSED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>Đã đóng bảng công cụ.</gradient>"
+ARTKIT_SELECTED_TOOL: '<gradient:#8FC7FF:#B8E6C9>Đang chọn: <arg0></gradient>'
+ARTKIT_NO_TOOL: '<gradient:#8FC7FF:#B8E6C9>Chưa chọn</gradient>'
+ARTKIT_BRUSH_SIZE: '<gradient:#8FC7FF:#B8E6C9>Cỡ <arg0></gradient>'
+ARTKIT_BRUSH_SIZE_CHANGED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>Đã đặt cỡ nét thành <arg0>.</gradient>"
+ARTKIT_TOOL_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>Đã chọn <arg0>.</gradient>"
+ARTKIT_FILL_COLOR_SELECTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>Màu tô đã sẵn sàng ở tay phụ.</gradient>"
+ARTKIT_TOOL_TINT: '<gradient:#8FC7FF:#B8E6C9>Làm sáng</gradient>'
+ARTKIT_TOOL_SHADE: '<gradient:#8FC7FF:#B8E6C9>Làm tối</gradient>'
+ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>Xoay</gradient>'
+ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>Tô màu</gradient>'
+ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>Ống hút màu</gradient>'
+ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>Lưu</gradient>'
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱Bắt đầu⊰
   ❉Chào mừng đến với Eartopia Art!❉
