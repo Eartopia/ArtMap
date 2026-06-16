@@ -161,6 +161,9 @@ ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>Xoay</gradient>'
 ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>Tô màu</gradient>'
 ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>Ống hút màu</gradient>'
 ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>Lưu</gradient>'
+RECORD_COVER_STARTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>Hãy vẽ ở phần nhãn giữa của đĩa.</gradient>"
+RECORD_COVER_SAVED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>Đã lưu hình trên đĩa.</gradient>"
+RECORD_COVER_PICTURE_INCLUDED_LORE: "<font:eartopia:ui>\uE720</font> <gradient:#d8e7ff:#ffffff>Hình: có</gradient>"
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱Bắt đầu⊰
   ❉Chào mừng đến với Eartopia Art!❉

@@ -1,6 +1,7 @@
 package me.Fupery.ArtMap.Painting;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.EartopiaRecordCoverItem;
 import me.Fupery.ArtMap.IO.Database.Map;
 import me.Fupery.ArtMap.api.Painting.ICanvasRenderer;
 import me.Fupery.ArtMap.api.Painting.Pixel;
@@ -21,12 +22,18 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
 	private final Map map;
 	private byte[][] pixelBuffer;
 	private boolean[][] dirtyPixelMask;
-	private ConcurrentLinkedQueue<byte[]> dirtyPixels;
+    private ConcurrentLinkedQueue<byte[]> dirtyPixels;
     private AtomicBoolean active;
     private Cursor cursor;
+    private final boolean recordCoverMode;
 
     CanvasRenderer(Map map, int yawOffset) {
+        this(map, yawOffset, false);
+    }
+
+    CanvasRenderer(Map map, int yawOffset, boolean recordCoverMode) {
         this.map = map;
+        this.recordCoverMode = recordCoverMode;
         PixelTableManager pixelTable = ArtMap.instance().getPixelTable();
         if (pixelTable == null) {
             resolutionFactor = 0;
@@ -71,6 +78,13 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
 
 	//adds pixel at location
 	public synchronized void addPixel(int x, int y, byte colour) {
+        if (recordCoverMode && !EartopiaRecordCoverItem.isPaintableBufferPixel(x, y, resolutionFactor)) {
+            return;
+        }
+        setPixel(x, y, colour);
+	}
+
+    private synchronized void setPixel(int x, int y, byte colour) {
 		pixelBuffer[x][y] = colour;
 		if (!dirtyPixelMask[x][y]) {
 			dirtyPixelMask[x][y] = true;
@@ -140,7 +154,7 @@ public class CanvasRenderer extends MapRenderer implements ICanvasRenderer {
 
                 px = x / resolutionFactor;
                 py = y / resolutionFactor;
-                addPixel(px, py, colours[x + (y * 128)]);
+                setPixel(px, py, colours[x + (y * 128)]);
             }
         }
     }

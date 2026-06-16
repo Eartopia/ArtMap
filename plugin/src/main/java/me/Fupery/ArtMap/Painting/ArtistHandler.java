@@ -84,6 +84,11 @@ public class ArtistHandler implements IArtistHandler {
 			return false;
 		}
 
+		if (session.isRecordCoverSession()) {
+			ArtMap.instance().getScheduler().runEntity(sender, () -> finishRecordCover(sender, session));
+			return true;
+		}
+
 		// handle click with paint brush in main hand causes save
 		if (sender.isInsideVehicle() && ArtMap.instance().getArtistHandler().containsPlayer(sender)) {
 				ArtMap.instance().getScheduler().runEntity(sender, () -> {
@@ -195,6 +200,47 @@ public class ArtistHandler implements IArtistHandler {
 			artists.put(player.getUniqueId(), session);
 			session.setActive(true);
 		}
+	}
+
+	public boolean addRecordCoverPlayer(final Player player, Easel easel, Map map, int yawOffset, ItemStack recordItem)
+			throws ReflectiveOperationException, SQLException, IOException {
+		ArtSession session = new ArtSession(player, easel, map, yawOffset, recordItem);
+		if (session.start(player)) {
+			ArtMap.instance().getProtocolManager().getPacketReceiver().injectPlayer(player);
+			artists.put(player.getUniqueId(), session);
+			session.setActive(true);
+			Lang.RECORD_COVER_STARTED.send(player);
+			return true;
+		}
+		return false;
+	}
+
+	public void finishRecordCover(Player sender, ArtSession session) {
+		if (sender == null || session == null || !session.isRecordCoverSession()) {
+			return;
+		}
+		UUID playerId = sender.getUniqueId();
+		Easel easel = session.getEasel();
+		ArtMap.instance().getScheduler().runRegion(easel.getLocation(), () -> {
+			try {
+				if (artists.get(playerId) != session) {
+					return;
+				}
+				ItemStack finished = session.finishRecordCoverOnEasel(sender);
+				artists.remove(playerId, session);
+				easel.playEffect(EaselEffect.SAVE_ARTWORK);
+				ArtMap.instance().getScheduler().runEntity(sender, () -> {
+					try {
+						session.finishRecordCoverForPlayer(sender, finished);
+					} finally {
+						ArtMap.instance().getProtocolManager().getPacketReceiver().uninjectPlayer(sender);
+					}
+				});
+			} catch (Exception e) {
+				ArtMap.instance().getScheduler().runEntity(sender, () -> Lang.GENERIC_ERROR.send(sender));
+				ArtMap.instance().getLogger().log(Level.SEVERE, "Error saving record cover!", e);
+			}
+		});
 	}
 
 	public Easel getEasel(Player player) {

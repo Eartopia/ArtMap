@@ -161,6 +161,9 @@ ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>회전</gradient>'
 ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>채우기</gradient>'
 ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>스포이드</gradient>'
 ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>저장</gradient>'
+RECORD_COVER_STARTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>레코드판 가운데 라벨에 그림을 그려 주세요.</gradient>"
+RECORD_COVER_SAVED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>레코드판 그림을 저장했습니다.</gradient>"
+RECORD_COVER_PICTURE_INCLUDED_LORE: "<font:eartopia:ui>\uE720</font> <gradient:#d8e7ff:#ffffff>그림: 포함</gradient>"
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱시작하기⊰
   ❉Eartopia Art에 오신 것을 환영합니다!❉

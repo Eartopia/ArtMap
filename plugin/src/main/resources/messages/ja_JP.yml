@@ -161,6 +161,9 @@ ARTKIT_TOOL_ROTATE: '<gradient:#8FC7FF:#B8E6C9>回転</gradient>'
 ARTKIT_TOOL_FILL: '<gradient:#8FC7FF:#B8E6C9>塗りつぶし</gradient>'
 ARTKIT_TOOL_DROPPER: '<gradient:#8FC7FF:#B8E6C9>スポイト</gradient>'
 ARTKIT_TOOL_SAVE: '<gradient:#8FC7FF:#B8E6C9>保存</gradient>'
+RECORD_COVER_STARTED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE721</font> <gradient:#8FC7FF:#B8E6C9>レコード中央のラベル部分に絵を描いてください。</gradient>"
+RECORD_COVER_SAVED: "<gray>[</gray><gradient:#8FC7FF:#B8E6C9>Eartopia Art</gradient><gray>]</gray> <font:eartopia:ui>\uE716</font> <gradient:#8FC7FF:#B8E6C9>レコードの絵を保存しました。</gradient>"
+RECORD_COVER_PICTURE_INCLUDED_LORE: "<font:eartopia:ui>\uE720</font> <gradient:#d8e7ff:#ffffff>絵: あり</gradient>"
 HELP_GETTING_STARTED: |-
   <gradient:#D6B56D:#C8D6E5>⊱はじめに⊰
   ❉Eartopia Artへようこそ！❉

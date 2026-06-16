@@ -63,6 +63,10 @@ class CommandSave extends AsyncCommand {
                     Lang.NOT_RIDING_EASEL.send(player);
                     return;
                 }
+                if (session.isRecordCoverSession()) {
+                    ArtMap.instance().getArtistHandler().finishRecordCover(player, session);
+                    return;
+                }
                 Canvas canvas = Canvas.getCanvas(easel.getItem()).orElseThrow(()-> new ArtMapException("Could not retrieve canvas!"));
                 int mapId = canvas.getMapId();
                 Integer originalId = canvas instanceof Canvas.CanvasCopy

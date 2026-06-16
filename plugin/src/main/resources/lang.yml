@@ -186,6 +186,9 @@ ARTKIT_TOOL_ROTATE: "Rotate"
 ARTKIT_TOOL_FILL: "Fill"
 ARTKIT_TOOL_DROPPER: "Eyedropper"
 ARTKIT_TOOL_SAVE: "Save"
+RECORD_COVER_STARTED: "Paint the center label of the record."
+RECORD_COVER_SAVED: "Saved the record picture."
+RECORD_COVER_PICTURE_INCLUDED_LORE: "Picture: included"
 #---------------------------------------[Menu Buttons]---------------------------------------#
 HELP_GETTING_STARTED:
   - "§6§l⊱§e§lGetting Started§6§l⊰"

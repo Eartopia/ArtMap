@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.EartopiaRecordCoverItem;
 import me.Fupery.ArtMap.api.Config.Lang;
 import me.Fupery.ArtMap.IO.MapArt;
 import me.Fupery.ArtMap.IO.Database.Map;
@@ -73,6 +74,53 @@ public final class EaselEvent {
 					return;
 				}
 				ItemStack itemInHand = player.getInventory().getItemInMainHand();
+				if (EartopiaRecordCoverItem.isBlankRecord(itemInHand)) {
+					Map map = null;
+					try {
+						map = ArtMap.instance().getArtDatabase().createMap();
+						byte defaultColour = ArtMap.instance().getDyePalette().getDefaultColour().getColour();
+						byte[] template = EartopiaRecordCoverItem.template(defaultColour);
+						map.setMap(template, true);
+						ArtMap.instance().getArtDatabase().saveInProgressArt(map, template);
+					} catch (Exception e) {
+						cleanupTemporaryRecordMap(map);
+						Lang.GENERIC_ERROR.send(player);
+						ArtMap.instance().getLogger().log(Level.SEVERE, "Error creating record cover map!", e);
+						return;
+					}
+					if (map == null) {
+						Lang.GENERIC_ERROR.send(player);
+						return;
+					}
+					ItemStack recordItem = EartopiaRecordCoverItem.prepareForPainting(itemInHand);
+					map.update(player);
+					ItemStack removedRecord = null;
+					try {
+						removedRecord = mountCanvas(itemInHand, new Canvas(map, player.getName()));
+						boolean started = ArtMap.instance().getArtistHandler().addRecordCoverPlayer(player, easel, map,
+								EaselPart.getYawOffset(easel.getFacing()), recordItem);
+						if (!started) {
+							throw new IllegalStateException("Record cover session did not start");
+						}
+					} catch (Exception e) {
+						if (removedRecord != null) {
+							ItemUtils.giveItem(player, removedRecord);
+						}
+						try {
+							easel.removeItem();
+						} catch (SQLException | ArtMapException cleanupError) {
+							ArtMap.instance().getLogger().log(Level.WARNING, "Failed to clean up record cover canvas after start failure.", cleanupError);
+						}
+						try {
+							ArtMap.instance().getArtDatabase().deleteInProgressArt(map);
+						} catch (Exception cleanupError) {
+							ArtMap.instance().getLogger().log(Level.FINE, "Failed to delete temporary record cover map.", cleanupError);
+						}
+						Lang.GENERIC_ERROR.send(player);
+						ArtMap.instance().getLogger().log(Level.SEVERE, "Failure starting record cover session!", e);
+					}
+					return;
+				}
 				ArtMaterial material = ArtMaterial.getCraftItemType(itemInHand);
 
 				if (material == ArtMaterial.CANVAS) {
@@ -139,10 +187,22 @@ public final class EaselEvent {
 		}
 	}
 
-	private void mountCanvas(ItemStack itemInHand, Canvas canvas) {
+	private ItemStack mountCanvas(ItemStack itemInHand, Canvas canvas) {
 		easel.mountCanvas(canvas);
 		ItemStack removed = itemInHand.clone();
 		removed.setAmount(1);
 		player.getInventory().removeItem(removed);
+		return removed;
+	}
+
+	private void cleanupTemporaryRecordMap(Map map) {
+		if (map == null) {
+			return;
+		}
+		try {
+			ArtMap.instance().getArtDatabase().deleteInProgressArt(map);
+		} catch (Exception cleanupError) {
+			ArtMap.instance().getLogger().log(Level.FINE, "Failed to delete temporary record cover map.", cleanupError);
+		}
 	}
 }

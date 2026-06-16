@@ -51,7 +51,7 @@ public enum Lang implements LangSet<String> {
     SEARCH_PAGE_SEPERATOR, SEARCH_BY, ITEM_SPONGE_MESSAGE, ARTKIT_NEXT, ARTKIT_PREV, ARTKIT_PANEL_OPEN, ARTKIT_PANEL_CLOSE,
     ARTKIT_PANEL_OPENED, ARTKIT_PANEL_CLOSED, ARTKIT_SELECTED_TOOL, ARTKIT_NO_TOOL, ARTKIT_BRUSH_SIZE, ARTKIT_BRUSH_SIZE_CHANGED,
     ARTKIT_TOOL_SELECTED, ARTKIT_FILL_COLOR_SELECTED, ARTKIT_TOOL_TINT, ARTKIT_TOOL_SHADE, ARTKIT_TOOL_ROTATE, ARTKIT_TOOL_FILL,
-    ARTKIT_TOOL_DROPPER, ARTKIT_TOOL_SAVE;
+    ARTKIT_TOOL_DROPPER, ARTKIT_TOOL_SAVE, RECORD_COVER_STARTED, RECORD_COVER_SAVED, RECORD_COVER_PICTURE_INCLUDED_LORE;
 
     public static final String PREFIX = LegacyStyle.gradient("[Eartopia Art] ") + ChatColor.RESET;
     private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.legacySection();
@@ -124,6 +124,10 @@ public enum Lang implements LangSet<String> {
 
     public String format(CommandSender sender, Object... args) {
         return localize(sender, name(), message, placeholderMap(args), args);
+    }
+
+    public Component component(CommandSender sender, Object... args) {
+        return localizeComponent(sender, name(), message, placeholderMap(args), args);
     }
 
     public static String style(String raw) {

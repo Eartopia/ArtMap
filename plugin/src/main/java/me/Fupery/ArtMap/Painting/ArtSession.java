@@ -16,6 +16,7 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import me.Fupery.ArtMap.ArtMap;
+import me.Fupery.ArtMap.EartopiaRecordCoverItem;
 import me.Fupery.ArtMap.api.Colour.ArtDye;
 import me.Fupery.ArtMap.api.Colour.DyeType;
 import me.Fupery.ArtMap.api.Colour.Palette;
@@ -71,6 +72,8 @@ public class ArtSession implements IArtSession {
     private final Brush DROPPER;
     private final Easel easel;
     private final Map map;
+    private final boolean recordCoverSession;
+    private final ItemStack recordCoverItem;
     private Brush currentBrush;
     private long lastStroke;
     private ItemStack[] inventory;
@@ -84,8 +87,14 @@ public class ArtSession implements IArtSession {
     private ArtKitTool selectedTool = null;
 
     ArtSession(Player player, Easel easel, Map map, int yawOffset) {
+        this(player, easel, map, yawOffset, null);
+    }
+
+    ArtSession(Player player, Easel easel, Map map, int yawOffset, ItemStack recordCoverItem) {
         this.easel = easel;
-        canvas = new CanvasRenderer(map, yawOffset);
+        this.recordCoverSession = recordCoverItem != null;
+        this.recordCoverItem = recordCoverItem == null ? null : EartopiaRecordCoverItem.prepareForPainting(recordCoverItem);
+        canvas = new CanvasRenderer(map, yawOffset, recordCoverSession);
         currentBrush = null;
         lastStroke = System.currentTimeMillis();
         DYE = new Dye(canvas, player);
@@ -272,14 +281,23 @@ public class ArtSession implements IArtSession {
         return easel;
     }
 
+    public boolean isRecordCoverSession() {
+        return recordCoverSession;
+    }
+
     public void end(Player player) throws SQLException, IOException {
         try {
             //player.leaveVehicle();
+            if (recordCoverSession) {
+                ItemStack finished = finishRecordCoverOnEasel(player);
+                finishRecordCoverForPlayer(player, finished);
+            } else {
 				player.teleport(player.getLocation().add(0, 0.25, 0 ));
-            removeKit(player);
-            easel.removeUser();
-            canvas.stop();
-            persistMap(true);
+                removeKit(player);
+                easel.removeUser();
+                canvas.stop();
+                persistMap(true);
+            }
             active = false;
         } catch (Exception e) {
             Lang.GENERIC_ERROR.send(player);
@@ -298,6 +316,36 @@ public class ArtSession implements IArtSession {
     public void finishSavedArtworkForPlayer(Player player) {
         player.teleport(player.getLocation().add(0, 0.25, 0));
         removeKit(player);
+    }
+
+    public ItemStack finishRecordCoverOnEasel(Player player) throws SQLException, IOException, NoSuchFieldException,
+            IllegalAccessException {
+        byte[] mapData = canvas.getMap();
+        ItemStack finished = recordCoverItem == null ? null : EartopiaRecordCoverItem.withCover(
+                recordCoverItem,
+                mapData,
+                Lang.RECORD_COVER_PICTURE_INCLUDED_LORE.component(player)
+        );
+        try {
+            ArtMap.instance().getArtDatabase().deleteInProgressArt(this.map);
+        } catch (Exception ignored) {
+            // The temporary map is best-effort cleanup only; the record item holds the durable cover.
+        }
+        easel.removeUser();
+        easel.setItem(new ItemStack(Material.AIR));
+        canvas.stop();
+        dirty = false;
+        active = false;
+        return finished;
+    }
+
+    public void finishRecordCoverForPlayer(Player player, ItemStack finished) {
+        player.teleport(player.getLocation().add(0, 0.25, 0));
+        removeKit(player);
+        if (finished != null) {
+            ItemUtils.giveItem(player, finished);
+            Lang.RECORD_COVER_SAVED.send(player);
+        }
     }
 
     public void persistMap(boolean resetRenderer) throws SQLException, IOException, NoSuchFieldException,
